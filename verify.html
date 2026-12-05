@@ -93,6 +93,12 @@ table.grid.navy th{background:var(--navy); color:#E8EDF3;}
 .hit{color:var(--red); font-weight:900;}
 .axis-row{display:flex; flex-wrap:wrap; gap:3px 14px; font-size:12.5px; margin:3px 0;}
 .axis-row.fin{font-weight:900;}
+.article{border:2px solid var(--ink); margin-top:10px; padding:7px 12px 9px; background:var(--paper-plate);}
+.article .a-band{font-weight:900; font-size:11px; letter-spacing:.25em; color:var(--red); border-bottom:1px solid var(--ink); padding-bottom:2px; margin-bottom:5px;}
+.article .a-title{font-family:var(--mincho); font-weight:800; font-size:clamp(18px,4.2vw,26px); line-height:1.35;}
+.article .a-lead{font-weight:700; font-size:13px; line-height:1.75; margin-top:4px;}
+.article .a-body p{font-size:12.8px; line-height:1.85; margin-top:6px; text-indent:1em; text-align:justify;}
+.article .a-meta{font-size:10.5px; color:var(--ink2); margin-top:6px; text-align:right;}
 .disclaimer{border:1.5px solid var(--ink); padding:6px 9px; font-size:11px; line-height:1.75; margin-top:16px;}
 .disclaimer-title{font-weight:900; color:var(--red); margin-right:6px;}
 .colophon{border-top:5px double var(--ink); margin-top:10px; padding-top:5px; font-size:10.5px; color:var(--ink2); line-height:1.6;}
@@ -153,6 +159,14 @@ body{background:#fff;}
 <p class="headline-lead" id="hlLead"></p>
 <div class="banner" id="collectBanner" style="display:none"></div>
 </div>
+</section>
+
+<section class="article" id="articleWrap" style="display:none">
+<div class="a-band">検 証 記 事</div>
+<div class="a-title" id="artTitle"></div>
+<p class="a-lead" id="artLead"></p>
+<div class="a-body" id="artBody"></div>
+<div class="a-meta" id="artMeta"></div>
 </section>
 
 <h2 class="sec">総合成績<span class="en">確定成績</span></h2>
@@ -275,8 +289,45 @@ return `<section class="race"><div class="race-head"><span class="rno num">${r.r
 <span class="profit num ${prof>0?"plus":(prof<0?"minus":"")}">${prof>=0?"+":""}${Number(prof).toLocaleString("ja-JP")}円</span></div>
 <div class="race-detail"><div class="result-line">結果：${top3}</div>${axis}${lines}</div></section>`;
 }
+/* 朝刊（data.json）から「朝の一面トップ」を朝刊と同じ規則で特定する */
+function adaptForecast(r){
+const names = {};
+(r.horses || []).forEach(h => { names[h.horse_no] = h.name || h.horse || "";});
+const t5 = (r.top5 || []).map(h => ({no: h.horse_no, name: h.name || h.horse || names[h.horse_no] || ("馬番" + h.horse_no), score: h.score}));
+return {kind: inferKind(r), course: r.course || "?", raceNo: r.race_no, name: r.name || "", confidence: r.race_confidence_score, top5: t5, finished:!!r.is_finished};
+}
+function isSpecialName(name){ return /(記念|ステークス|カップ|賞)$/.test(name || "") &&!/(組)$/.test(name || ""); }
+function fScoreGap(r){ return (r.top5.length >= 2 && r.top5[0].score!= null && r.top5[1].score!= null)? (r.top5[0].score - r.top5[1].score): -Infinity; }
+function morningTop(races){
+const spTop = pool => pool.filter(r => isSpecialName(r.name)).sort((a,b) => (b.confidence||0) - (a.confidence||0))[0];
+const gapTop = races.slice().sort((a,b) => fScoreGap(b) - fScoreGap(a))[0];
+const feature = spTop(races.filter(r => r.kind === "中央")) || (gapTop && fScoreGap(gapTop) >= 5? gapTop: null) || spTop(races);
+if (feature) return feature;
+const pool = races.filter(r => r.top5.length);
+const live = pool.filter(r =>!r.finished);
+const src = live.length? live: pool;
+return src.slice().sort((a,b) => ((b.confidence||0) - (a.confidence||0)) || (fScoreGap(b) - fScoreGap(a)))[0] || null;
+}
+/* 日替わり記事（daily_article.json） */
+async function loadArticle(date, edition){
+try{
+const res = await fetch("daily_article.json" + cacheBust());
+if (!res.ok) return;
+const j = await res.json();
+const a = j && j.articles && j.articles[date] && j.articles[date][edition];
+if (!a) return;
+$("#artTitle").textContent = a.title || "";
+$("#artLead").textContent = a.lead || "";
+$("#artBody").innerHTML = (a.body || []).map(p => `<p>${esc(p)}</p>`).join("");
+$("#artMeta").textContent = a.generated_at? `記事生成：${a.generated_at}`: "";
+$("#articleWrap").style.display = "block";
+}catch(e){ /* 記事が無い日は欄ごと出さない */ }
+}
 async function main(){
 const hist = await fetch(DATA_BASE + "history.json" + cacheBust()).then(r=>{ if(!r.ok) throw new Error("history.json取得失敗"); return r.json();});
+let forecast = null, overrideJson = null;
+try{ forecast = await fetch(DATA_BASE + "data.json" + cacheBust()).then(r => r.ok? r.json(): null); }catch(e){}
+try{ overrideJson = await fetch("headline_override.json" + cacheBust()).then(r => r.ok? r.json(): null); }catch(e){}
 const snaps = Object.values(hist.snapshots || {});
 const dates = [...new Set(snaps.map(s=>s.date).filter(Boolean))].sort();
 const date = dates[dates.length-1];
@@ -297,13 +348,45 @@ $("#totalWrap").innerHTML = totalTable(aAll, aChuo, aChiho);
 const prodJudge = settled.filter(r => r.prodAxis && r.finishes && r.finishes.length >= 3);
 const prodTop3 = prodJudge.filter(r=>r.prodFin!= null && r.prodFin <= 3).length;
 const top3rate = prodJudge.length? (prodTop3/prodJudge.length*100): null;
+/* 大見出しは「朝刊の一面トップがどうなったか」を主役にする。特定できない場合のみ総括見出しに落とす */
+const summaryLead = `確定した${settled.length}鞍について、本番モデルの買い目の結果と、シャドウ（純粋能力・事後EV）の答え合わせを中央と地方に分けて検証する。シャドウの数値は検証参考値（実運用外）。`;
+let topDone = false;
+if (forecast && forecast.race_date === date){
+const top = morningTop((forecast.races || []).map(adaptForecast));
+const axis = top && top.top5[0];
+if (top && axis){
+const row = day.find(r => r.course === top.course && r.raceNo === top.raceNo);
+const ov = overrideJson? ((overrideJson.overrides || {})[date] || overrideJson[date] || null): null;
+const morningQuote = (ov && ov.main)? ov.main: `◎${axis.name}、揺るぎない軸か`;
+$("#hlKicker").textContent = `${top.course}${top.raceNo}R ${top.name} ― 朝刊トップの答え合わせ`;
+if (row && row.settled && row.prodFin!= null){
+const fin = row.prodFin;
+if (fin === 1) $("#hlMain").innerHTML = `◎${esc(axis.name)}、<span class="pop">1着</span> ― 朝の本命が${esc(top.name)}を制す`;
+else if (fin <= 3) $("#hlMain").innerHTML = `◎${esc(axis.name)}、<span class="pop">${fin}着</span> ― ${esc(top.name)}、朝の軸は馬券圏内`;
+else $("#hlMain").innerHTML = `◎${esc(axis.name)}、<span class="pop">${fin >= 99? "着外": fin + "着"}</span>に沈む ― ${esc(top.name)}、朝の本命は届かず`;
+const top3txt = (row.finishes || []).slice(0,3).map((no,i) => `${i+1}着 ${no} ${esc(row.names[no] || "")}`).join("、");
+const hitLines = row.lines.filter(l => l.hit);
+const prof = row.profit!= null? row.profit: (row.ret - row.cost);
+const betTxt = hitLines.length? `買い目は${hitLines.map(l => esc(l.label)).join("、")}が的中し、この一戦は${prof >= 0? "+": ""}${Number(prof).toLocaleString("ja-JP")}円`: `買い目${row.lines.length}点は全て不的中、この一戦は${Number(prof).toLocaleString("ja-JP")}円`;
+$("#hlLead").textContent = `朝刊の一面は「${morningQuote}」と打った。結果は${top3txt}。本命◎${axis.name}は${fin >= 99? "着外": fin + "着"}、${betTxt}。当日全体では確定${settled.length}鞍で回収率${aAll.roi!= null? aAll.roi.toFixed(1): "―"}%、本番の軸の3着内率は${top3rate!= null? top3rate.toFixed(1): "―"}%だった。総合成績は下段の表で。`;
+topDone = true;
+} else {
+$("#hlMain").innerHTML = `${esc(top.course)}${top.raceNo}R ${esc(top.name)} ― ◎${esc(axis.name)}の結果は集計前`;
+$("#hlLead").textContent = `朝刊の一面は「${morningQuote}」。この一戦の確定結果はまだ集計前です。${summaryLead}`;
+topDone = true;
+}
+}
+}
+if (!topDone){
 let mainHtml;
 if (aAll.roi!= null && aAll.roi >= 100) mainHtml = `<span class="hl">的中速報</span> 回収率<span class="pop">${aAll.roi.toFixed(0)}%</span> ― 軸的中<span class="pop">${aAll.winHits}鞍</span>の夜`;
 else if (top3rate!= null) mainHtml = `${dObj.mo}月${dObj.d}日の答え合わせ ― 本番の軸、<span class="pop">${top3rate.toFixed(0)}%</span>が3着内`;
 else mainHtml = `${dObj.mo}月${dObj.d}日の答え合わせ ― 集計前`;
 $("#hlMain").innerHTML = mainHtml;
 $("#hlKicker").textContent = "夜刊・検証号";
-$("#hlLead").textContent = `確定した${settled.length}鞍について、本番モデルの買い目の結果と、シャドウ（純粋能力・事後EV）の答え合わせを中央と地方に分けて検証する。シャドウの数値は検証参考値（実運用外）。`;
+$("#hlLead").textContent = summaryLead;
+}
+loadArticle(date, "evening");
 $("#betTypeWrap").innerHTML = betTypeTable(settled);
 $("#axisWrap").innerHTML = axisCheck(settled);
 const kinds = ["中央","地方"].filter(k=>day.some(r=>r.kind===k));

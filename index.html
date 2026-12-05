@@ -171,6 +171,12 @@ table.yday td.roi.hot{color:var(--red);}
 .result-line{font-weight:900; font-size:13px; background:var(--hitbg); border:1.5px solid var(--ink); padding:3px 8px; margin:4px 0;}
 .hit{color:var(--red); font-weight:900;}
 /* 奥付・免責 */
+.article{border:2px solid var(--ink); margin-top:10px; padding:7px 12px 9px; background:var(--paper-plate);}
+.article .a-band{font-weight:900; font-size:11px; letter-spacing:.25em; color:var(--red); border-bottom:1px solid var(--ink); padding-bottom:2px; margin-bottom:5px;}
+.article .a-title{font-family:var(--mincho); font-weight:800; font-size:clamp(18px,4.2vw,26px); line-height:1.35;}
+.article .a-lead{font-weight:700; font-size:13px; line-height:1.75; margin-top:4px;}
+.article .a-body p{font-size:12.8px; line-height:1.85; margin-top:6px; text-indent:1em; text-align:justify;}
+.article .a-meta{font-size:10.5px; color:var(--ink2); margin-top:6px; text-align:right;}
 .disclaimer{border:1.5px solid var(--ink); padding:6px 9px; font-size:11px; line-height:1.75; margin-top:16px;}
 .disclaimer-title{font-weight:900; color:var(--red); margin-right:6px;}
 .colophon{border-top:5px double var(--ink); margin-top:10px; padding-top:5px; font-size:10.5px; color:var(--ink2); line-height:1.6;}
@@ -236,6 +242,14 @@ body{background:#fff;}
 <p class="headline-lead" id="hlLead"></p>
 <table class="subheads" id="subheads"></table>
 </div>
+</section>
+
+<section class="article" id="articleWrap" style="display:none">
+<div class="a-band">一 面 記 事</div>
+<div class="a-title" id="artTitle"></div>
+<p class="a-lead" id="artLead"></p>
+<div class="a-body" id="artBody"></div>
+<div class="a-meta" id="artMeta"></div>
 </section>
 
 <h2 class="sec">本日の勝負レース<span class="en">本紙特選</span></h2>
@@ -442,6 +456,21 @@ return `<section class="race">
 <div class="race-detail">${resultLine(r)}${markGrid(r)}${ticketsBlock(r)}</div>
 </section>`;
 }
+/* 日替わり記事（daily_article.json） */
+async function loadArticle(date, edition){
+try{
+const res = await fetch("daily_article.json" + cacheBust());
+if (!res.ok) return;
+const j = await res.json();
+const a = j && j.articles && j.articles[date] && j.articles[date][edition];
+if (!a) return;
+$("#artTitle").textContent = a.title || "";
+$("#artLead").textContent = a.lead || "";
+$("#artBody").innerHTML = (a.body || []).map(p=>`<p>${esc(p)}</p>`).join("");
+$("#artMeta").textContent = a.generated_at? `記事生成：${a.generated_at}`: "";
+$("#articleWrap").style.display = "block";
+}catch(e){ /* 記事が無い日は欄ごと出さない */ }
+}
 async function loadOverride(){
 try{ const res = await fetch("headline_override.json" + cacheBust()); if(!res.ok) return null; return await res.json();}
 catch(e){ return null;}
@@ -502,6 +531,7 @@ document.querySelectorAll(".race-head").forEach(h=>h.addEventListener("click",()
 tabsEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ tabsEl.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); renderKind(b.dataset.kind);}));
 if (kinds.length) renderKind(kinds[0]);
 $("#colophon").innerHTML = `馬玄新聞（BAGEN）予想号 ― 発行：馬玄データ解析社。本紙は公開データ（data.json）を読み込んで自動生成した表示専用紙面です。予測モデル「BAGEN 34.23 EXPERT」は完全凍結されており、本紙の表示ロジックからモデルへ影響することはありません。馬柱の純粋・EV列はシャドウ検証中の参考値で、実運用の買い目ではありません。データ生成時刻：${esc(data.generated_at || "―")} ／ <a href="verify.html">夜の検証号</a>で当日の答え合わせを行います。`;
+loadArticle(raceDate, "morning");
 if (new URLSearchParams(location.search).get("autocapture") === "1") runCapture(true);
 }
 function downloadCanvas(canvas, name){
