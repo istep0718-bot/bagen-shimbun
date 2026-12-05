@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>馬玄新聞 検証号｜BAGEN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+--paper:#E9E0C8; --paper-plate:#FBF3DF; --ink:#191919; --ink2:#3B3B38;
+--red:#B3271E; --navy:#1E3A5F; --ochre:#A87F14;
+--rule:#191919; --rule-soft:#9A927C; --shadbg:#E2E6EA; --hitbg:#F2EBD2;
+--mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+--gothic:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:#CFC5A9; color:var(--ink); font-family:var(--gothic); font-size:13.5px; line-height:1.5;}
+.num{font-variant-numeric:tabular-nums;}
+a{color:var(--navy);}
+.toolstrip{max-width:1060px; margin:0 auto; padding:4px 10px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
+.toolstrip.t-label{font-family:var(--mincho); font-weight:800; font-size:12px; letter-spacing:.1em; margin-right:2px;}
+.toolstrip button,.toolstrip a{font-family:var(--gothic); font-size:11.5px; font-weight:700; color:var(--ink); background:transparent; border:1px solid var(--ink); padding:3px 10px; cursor:pointer; text-decoration:none; line-height:1.4;}
+.toolstrip button:hover,.toolstrip a:hover{background:var(--ink); color:var(--paper);}
+.toolstrip.sp{flex:1;}
+#frontpage{background:var(--paper); padding:0 10px 12px; max-width:1060px; margin:0 auto; border-left:1px solid var(--rule-soft); border-right:1px solid var(--rule-soft);}
+.masthead{border-top:4px solid var(--ink); border-bottom:5px double var(--ink); padding:4px 0 6px;}
+.mh-top{display:flex; justify-content:space-between; gap:8px; font-size:10.5px; font-weight:700; border-bottom:1px solid var(--ink); padding:2px 0 3px; flex-wrap:wrap;}
+.mh-main{display:flex; align-items:stretch; gap:10px; margin-top:5px;}
+.mh-side{flex:0 0 148px; font-size:9.8px; line-height:1.65; font-weight:700; color:var(--ink2); display:flex; flex-direction:column; justify-content:center;}
+.mh-side b{color:var(--ink);}
+.mh-side.row{border-bottom:1px dotted var(--rule-soft); padding:1px 0;}
+.mh-side.row:last-child{border-bottom:none;}
+.mh-logo{flex:1; background:var(--paper-plate); border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); outline:1px solid var(--ink); outline-offset:2px; padding:4px 6px; display:flex; align-items:center; justify-content:center;}
+.mh-logo img{display:block; width:100%; max-width:520px; height:auto; mix-blend-mode:multiply;}
+.mh-bottom{display:flex; justify-content:space-between; gap:8px; font-size:10.5px; font-weight:700; border-top:1px solid var(--ink); margin-top:5px; padding-top:3px; flex-wrap:wrap;}
+.badge-frozen{background:var(--ink); color:var(--paper); padding:0 6px; font-size:10px; font-weight:900;}
+.headline-block{position:relative; overflow:hidden; border-bottom:3px solid var(--ink); padding:8px 2px 8px;}
+.headline-block .wm{position:absolute; right:-16px; top:0; height:100%; width:52%; object-fit:cover; opacity:.13; z-index:0;
+-webkit-mask-image:linear-gradient(to right, transparent 0, #000 14%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+-webkit-mask-composite:source-in;
+mask-image:linear-gradient(to right, transparent 0, #000 14%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+mask-composite:intersect;}
+.headline-inner{position:relative; z-index:1;}
+.band-black{background:var(--ink); color:var(--paper); font-weight:900; padding:3px 10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.band-black.b-main{font-family:var(--mincho); font-weight:800; font-size:clamp(16px,3.6vw,23px); letter-spacing:.04em;}
+.band-black.b-sub{font-size:11px; font-weight:700;}
+.stamp{display:inline-block; border:3px solid var(--red); color:var(--red); font-weight:900; font-size:17px; padding:0 9px; transform:rotate(-6deg); background:rgba(251,243,223,.65); letter-spacing:.18em; line-height:1.35;}
+.kicker-row{display:flex; align-items:center; gap:10px; margin:7px 0 2px; flex-wrap:wrap;}
+.kicker{font-weight:900; font-size:clamp(13px,3vw,17px); color:var(--red); letter-spacing:.06em;}
+.hl-bigtext{font-family:var(--mincho); font-weight:800; font-size:clamp(26px,5.8vw,46px); line-height:1.25;}
+.hl-bigtext.pop{color:var(--red); text-shadow:2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink), 4px 4px 0 rgba(25,25,25,.5);}
+.hl-bigtext.hl{text-decoration:underline; text-decoration-color:var(--red); text-decoration-thickness:5px; text-underline-offset:4px;}
+.headline-lead{margin-top:6px; font-size:12.3px; max-width:760px;}
+.banner{background:var(--hitbg); border:1.5px solid var(--ink); padding:4px 9px; font-weight:900; font-size:12.5px; margin-top:7px;}
+.sec{background:var(--ink); color:var(--paper); font-family:var(--mincho); font-weight:800; font-size:clamp(17px,4vw,23px); padding:3px 10px; margin:14px 0 0; display:flex; align-items:center; gap:10px;}
+.sec::before{content:""; width:10px; height:10px; background:var(--red); flex:0 0 auto;}
+.sec.en{font-family:var(--gothic); font-size:10px; font-weight:700; letter-spacing:.25em; margin-left:auto; color:#CFC8B4;}
+table.grid{width:100%; border-collapse:collapse; font-size:12.5px;}
+table.grid th, table.grid td{border:1px solid var(--ink); padding:3px 7px; text-align:right;}
+table.grid th{background:var(--ink); color:var(--paper); text-align:center; font-size:11.5px;}
+table.grid td:first-child, table.grid th:first-child{text-align:left; font-weight:900;}
+table.grid td.roi{font-family:var(--mincho); font-weight:800; font-size:20px;}
+table.grid td.roi.hot{color:var(--red);}
+table.grid tr.all td{background:rgba(179,39,30,.06); font-weight:700;}
+table.grid.navy th{background:var(--navy); color:#E8EDF3;}
+.shadow-box{border:2px solid var(--navy); margin-top:6px;}
+.shadow-box.sb-head{background:var(--navy); color:#E8EDF3; font-weight:900; font-size:13px; padding:3px 9px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+.shadow-box.sb-body{padding:6px 8px 8px; font-size:12.5px;}
+.badge-prod{background:var(--red); color:#FFF7E8; font-size:10px; padding:0 6px; font-weight:900;}
+.badge-shad{background:var(--navy); color:#E8EDF3; font-size:10px; padding:0 6px; font-weight:900;}
+.muted{color:#6E6752; font-size:11.5px;}
+.tabs{display:flex; gap:0; margin:10px 0 0; border:2px solid var(--ink);}
+.tabs button{flex:1; min-height:38px; font-family:var(--gothic); font-weight:900; font-size:14.5px; border:none; border-right:2px solid var(--ink); background:transparent; cursor:pointer; color:var(--ink);}
+.tabs button:last-child{border-right:none;}
+.tabs button.active{background:var(--ink); color:var(--paper);}
+.course-band{background:var(--ink); color:var(--paper); font-family:var(--mincho); font-weight:800; font-size:17px; padding:2px 10px; margin-top:12px; display:flex; gap:10px; align-items:center;}
+.course-band.cnt{font-family:var(--gothic); font-size:11px; font-weight:700;}
+.race{border-bottom:2px solid var(--ink); padding:5px 0 7px;}
+.race-head{display:flex; flex-wrap:wrap; gap:3px 9px; align-items:center; cursor:pointer; padding:1px 0;}
+.race-head.rno{background:var(--ink); color:var(--paper); font-weight:900; padding:0 8px; font-size:13.5px;}
+.race-head.rname{font-weight:900; font-size:15.5px; font-family:var(--mincho);}
+.race-head.rmeta{font-size:11.3px; color:var(--ink2); font-weight:700;}
+.profit{margin-left:auto; font-weight:900; font-size:13.5px;}
+.profit.plus{color:var(--red);}
+.profit.minus{color:var(--navy);}
+.race-detail{display:none; padding-top:5px;}
+.race.open.race-detail{display:block;}
+.result-line{font-weight:900; font-size:13px; background:var(--hitbg); border:1.5px solid var(--ink); padding:3px 8px; margin:4px 0;}
+.lines-list{list-style:none; font-size:12.5px;}
+.lines-list li{padding:1px 0; border-bottom:1px dotted var(--rule-soft);}
+.hit{color:var(--red); font-weight:900;}
+.axis-row{display:flex; flex-wrap:wrap; gap:3px 14px; font-size:12.5px; margin:3px 0;}
+.axis-row.fin{font-weight:900;}
+.disclaimer{border:1.5px solid var(--ink); padding:6px 9px; font-size:11px; line-height:1.75; margin-top:16px;}
+.disclaimer-title{font-weight:900; color:var(--red); margin-right:6px;}
+.colophon{border-top:5px double var(--ink); margin-top:10px; padding-top:5px; font-size:10.5px; color:var(--ink2); line-height:1.6;}
+.loading{padding:30px 0; text-align:center; font-weight:900; font-size:16px;}
+.err{background:#F3D9D2; border:2px solid var(--red); padding:8px; font-weight:700; margin:10px 0;}
+@media (max-width:760px){
+.mh-side{display:none;}
+body{font-size:13px;}
+}
+@media print{
+.toolstrip,.tabs{display:none!important;}
+.race-detail{display:block!important;}
+body{background:#fff;}
+#frontpage{max-width:none; border:none;}
+.race{break-inside:avoid;}
+@page{margin:10mm;}
+}
+</style>
+</head>
+<body>
+<div class="toolstrip">
+<span class="t-label">馬玄新聞</span>
+<button id="btnPng" type="button">誌面PNGを保存</button>
+<button id="btnPdf" type="button">PDF・印刷</button>
+<span class="sp"></span>
+<a href="index.html">← 朝の予想号</a>
+</div>
+
+<div id="frontpage">
+<header class="masthead">
+<div class="mh-top"><span id="metaDate">----年--月--日</span><span>夜刊・検証号</span><span>1部 無料（Web版）</span></div>
+<div class="mh-main">
+<div class="mh-side">
+<div class="row">発行：<b>馬玄データ解析社</b></div>
+<div class="row">編集：検証班／データ班</div>
+<div class="row">予測モデル：<b>34.23 [FROZEN]</b></div>
+<div class="row">本紙は表示専用紙面</div>
+<div class="row">中央・地方 分離紙面</div>
+</div>
+<div class="mh-logo"><img src="assets/logo-b-alpha.png" alt="馬玄新聞" width="1640" height="407"></div>
+<div class="mh-side">
+<div class="row">区分：<b>検証号（夜刊）</b></div>
+<div class="row">朝の予想の答え合わせ</div>
+<div class="row">シャドウ検証：別枠で明記</div>
+<div class="row">前方検証：11月29日以降</div>
+<div class="row">的中・利益は保証しません</div>
+</div>
+</div>
+<div class="mh-bottom"><span id="issueDateLine"></span><span>馬玄新聞 ― データで駆ける競馬紙</span><span class="badge-frozen">Model 34.23 [FROZEN]</span></div>
+</header>
+
+<section class="headline-block">
+<img class="wm" src="assets/cyber-horse-wm-feather.png" alt="">
+<div class="headline-inner">
+<div class="band-black"><span class="b-main">答え合わせ</span><span class="b-sub">本番の成績とシャドウ検証を分けて検証</span></div>
+<div class="kicker-row"><span class="stamp">検証</span><span class="kicker" id="hlKicker">読み込み中…</span></div>
+<div class="hl-bigtext" id="hlMain"></div>
+<p class="headline-lead" id="hlLead"></p>
+<div class="banner" id="collectBanner" style="display:none"></div>
+</div>
+</section>
+
+<h2 class="sec">総合成績<span class="en">確定成績</span></h2>
+<div id="totalWrap"></div>
+
+<h2 class="sec">買い目別の結果<span class="en">券種ごと</span></h2>
+<div id="betTypeWrap"></div>
+
+<h2 class="sec">軸の答え合わせ<span class="en">軸の比較</span></h2>
+<div id="axisWrap"></div>
+
+<h2 class="sec">レース別・結果検証<span class="en">全レース</span></h2>
+<div class="tabs" id="kindTabs"></div>
+<div id="raceList"><div class="loading">検証面を印刷中…（データ取得中）</div></div>
+
+<div class="disclaimer"><span class="disclaimer-title">【ご注意・免責】</span>本紙に掲載する内容は、公開データに基づく「予想」および個人の見解であり、的中や利益を保証するものではありません。馬券の購入は、ご自身の判断と責任において行ってください。シャドウ検証の数値は検証中の参考値であり、実運用を推奨するものではありません。</div>
+<footer class="colophon" id="colophon"></footer>
+</div>
+
+<script>
+const DATA_BASE = "https://istep0718-bot.github.io/bagen-keiba/";
+const CHUO_COURSES = ["札幌","函館","福島","新潟","東京","中山","中京","京都","阪神","小倉"];
+const TYPE_LABEL = {win:"単勝", place:"複勝", quinella:"馬連", exacta:"馬単", wide:"ワイド", trio:"3連複", trifecta:"3連単"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtYen = n => (n == null || isNaN(n))? "―": "¥" + Number(n).toLocaleString("ja-JP");
+const pct = (a,b) => b > 0? (a/b*100).toFixed(1) + "%": "―";
+const cacheBust = () => "?v=" + Date.now();
+
+function inferKind(s){
+if (s.kind === "中央" || s.kind === "地方") return s.kind;
+if (s.course && CHUO_COURSES.includes(s.course)) return "中央";
+if (s.course) return "地方";
+return "不明";
+}
+function adaptSnap(s){
+const fp = s.frozen_prediction || {};
+const names = {};
+(fp.all_horses || []).forEach(h => { names[h.horse_no] = h.name || h.horse;});
+(fp.top5 || []).forEach(h => { if(!names[h.horse_no]) names[h.horse_no] = h.name;});
+const prodAxis = (fp.top5 && fp.top5[0])? {no: fp.top5[0].horse_no, name: fp.top5[0].name || names[fp.top5[0].horse_no] || ""}: null;
+let pureAxis = null;
+if (Array.isArray(s.last_top6) && s.last_top6.length){
+const best = s.last_top6.slice().sort((a,b)=>(b.form_score?? -Infinity)-(a.form_score?? -Infinity))[0];
+if (best && best.form_score!= null) pureAxis = {no: best.horse_no, name: names[best.horse_no] || "", form: best.form_score};
+}
+const finPos = no => { if (!Array.isArray(s.result_finishes) || no == null) return null; const i = s.result_finishes.indexOf(no); return i >= 0? i+1: 99;};
+return {
+kind: inferKind(s), course: s.course || "?", raceNo: s.race_no, name: s.name || "", postTime: s.post_time || "",
+settled:!!s.settlement_complete, cost: s.cost || 0, ret: s.all_bet_return || 0, profit: s.race_profit,
+winHit:!!s.win_hit, finishes: s.result_finishes || null, lines: s.settled_lines || [],
+names, prodAxis, pureAxis, finPos,
+prodFin: prodAxis? finPos(prodAxis.no): null,
+pureFin: pureAxis? finPos(pureAxis.no): null,
+postOdds: s.post_odds || null
+};
+}
+function agg(rows){
+const stake = rows.reduce((s,x)=>s+x.cost,0), ret = rows.reduce((s,x)=>s+x.ret,0);
+return {n: rows.length, stake, ret, profit: ret-stake, roi: stake>0? ret/stake*100: null, winHits: rows.filter(x=>x.winHit).length};
+}
+function totalTable(aAll, aChuo, aChiho){
+const row = (label, a, cls) => `<tr class="${cls||""}"><td>${label}</td><td class="roi num ${a.roi!=null&&a.roi>=100?"hot":""}">${a.roi!=null?a.roi.toFixed(1):"―"}<small style="font-size:11px">%</small></td><td class="num">${a.n}鞍</td><td class="num">${fmtYen(a.stake)}</td><td class="num">${fmtYen(a.ret)}</td><td class="num">${a.profit>=0?"+":""}${a.profit.toLocaleString("ja-JP")}円</td><td class="num">${a.winHits}鞍（${pct(a.winHits,a.n)}）</td></tr>`;
+return `<table class="grid"><tr><th>区分</th><th>回収率</th><th>確定レース</th><th>投資</th><th>回収</th><th>収支</th><th>軸（単勝）的中</th></tr>${row("全体", aAll, "all")}${row("中央", aChuo)}${row("地方", aChiho)}</table>`;
+}
+function betTypeTable(settled){
+const by = {};
+settled.forEach(r => r.lines.forEach(l => {
+const t = l.type || "other";
+by[t] = by[t] || {n:0, hits:0, stake:0, ret:0};
+by[t].n++; if (l.hit) by[t].hits++; by[t].stake += l.stake_yen || 0; by[t].ret += l.return_yen || 0;
+}));
+const order = ["win","quinella","wide","trio","trifecta","exacta","place","other"];
+const rows = order.filter(t=>by[t]).map(t => { const b = by[t]; return `<tr><td>${TYPE_LABEL[t]||t}</td><td class="num">${b.n}</td><td class="num">${b.hits}</td><td class="num">${pct(b.hits,b.n)}</td><td class="num">${fmtYen(b.stake)}</td><td class="num">${fmtYen(b.ret)}</td><td class="num">${b.stake>0?(b.ret/b.stake*100).toFixed(1)+"%":"―"}</td></tr>`;}).join("");
+if (!rows) return '<p class="muted">精算済みの買い目がありません（集計前）</p>';
+return `<table class="grid"><tr><th>券種</th><th>点数</th><th>的中</th><th>的中率</th><th>投資</th><th>回収</th><th>回収率</th></tr>${rows}</table>`;
+}
+function axisCheck(settled){
+const judgeable = settled.filter(r => r.prodAxis && r.finishes && r.finishes.length >= 3);
+const pureJudgeable = judgeable.filter(r => r.pureAxis);
+const excluded = judgeable.length - pureJudgeable.length;
+const per = rows => {
+const pj = rows.filter(r => r.pureAxis && r.finishes && r.finishes.length >= 3);
+const pb = rows.filter(r => r.prodAxis && r.finishes && r.finishes.length >= 3);
+return {
+prodN: pb.length, prodTop3: pb.filter(r=>r.prodFin!= null && r.prodFin <= 3).length,
+pureN: pj.length, pureTop3: pj.filter(r=>r.pureFin!= null && r.pureFin <= 3).length,
+excl: pb.length - pj.length
+};
+};
+const rowHtml = (label, rows) => { const p = per(rows); return `<tr><td>${label}</td><td class="num">${p.prodN}</td><td class="num">${pct(p.prodTop3,p.prodN)}</td><td class="num">${p.pureN}</td><td class="num">${pct(p.pureTop3,p.pureN)}</td><td class="num">${p.excl}鞍</td></tr>`;};
+let html = `<div class="shadow-box"><div class="sb-head"><span class="badge-shad">シャドウ検証中</span> 純粋能力シャドウとの比較 <span style="font-weight:700; font-size:11px">※検証参考値（実運用外）／前方検証は2026-11-29以降のみ集計し、seedとは合算しません</span></div><div class="sb-body">`;
+html += `<table class="grid navy"><tr><th>区分</th><th>本番軸 対象</th><th>本番軸 3着内率</th><th>純粋軸 対象</th><th>純粋軸 3着内率</th><th>純粋軸 判定不能（除外）</th></tr>`;
+html += rowHtml("全体", settled) + rowHtml("中央", settled.filter(r=>r.kind==="中央")) + rowHtml("地方", settled.filter(r=>r.kind==="地方"));
+html += `</table>`;
+html += `<p class="muted" style="margin-top:4px">純粋能力の軸は last_top6 の form_score 最大の馬（オッズ・人気を含まない順位）。判定不能 ${excluded}鞍は form_score が記録されていないため除外しました（除外率 ${pct(excluded, judgeable.length)}／残り判定可能 ${pureJudgeable.length}鞍）。</p>`;
+const bands = {"3倍未満": [], "3〜10倍": [], "10倍以上": [], "オッズ不明": []};
+judgeable.forEach(r => {
+const o = r.postOdds && r.postOdds.win_odds;
+if (o == null) bands["オッズ不明"].push(r);
+else if (o < 3) bands["3倍未満"].push(r);
+else if (o < 10) bands["3〜10倍"].push(r);
+else bands["10倍以上"].push(r);
+});
+html += `<div style="margin-top:8px"><b>事後オッズEVの答え合わせ</b>（本番軸の確定単勝オッズ帯 × 3着内率）</div>`;
+html += `<table class="grid navy"><tr><th>確定オッズ帯</th><th>対象</th><th>本番軸 3着内</th><th>3着内率</th></tr>`;
+Object.keys(bands).forEach(k => { const rs = bands[k]; const t3 = rs.filter(r=>r.prodFin!= null && r.prodFin <= 3).length; html += `<tr><td>${k}</td><td class="num">${rs.length}</td><td class="num">${t3}</td><td class="num">${pct(t3, rs.length)}</td></tr>`;});
+html += `</table><p class="muted" style="margin-top:4px">事後EVはレース確定後にオッズと結果を突き合わせる検証です。本番の買い目・成績とは別枠の参考値として扱います。</p></div></div>`;
+return html;
+}
+function raceBlock(r){
+const top3 = (r.finishes && r.finishes.length)? r.finishes.slice(0,3).map((no,i)=>`${i+1}着 ${no} ${esc(r.names[no]||"")}`).join(" ／ "): "集計前";
+const lines = r.lines.length? `<ul class="lines-list">${r.lines.map(l=>`<li class="${l.hit?"hit":""}">${l.hit?"的中 ":""}${esc(l.label)}${l.hit?` → <span class="num">${fmtYen(l.return_yen)}</span>`:""}</li>`).join("")}</ul>`: '<p class="muted">精算情報は集計前です</p>';
+const finTxt = f => f == null? "―": (f >= 99? "着外": f + "着");
+const axis = `<div class="axis-row"><span><span class="badge-prod">本番</span> 軸 ${r.prodAxis? `${r.prodAxis.no} ${esc(r.prodAxis.name)}`: "―"} → <span class="fin">${finTxt(r.prodFin)}</span></span>
+<span><span class="badge-shad">純粋</span> 軸 ${r.pureAxis? `${r.pureAxis.no} ${esc(r.pureAxis.name)}`: "集計前"} → <span class="fin">${r.pureAxis? finTxt(r.pureFin): "―"}</span></span></div>`;
+const prof = r.profit!= null? r.profit: (r.ret - r.cost);
+return `<section class="race"><div class="race-head"><span class="rno num">${r.raceNo}R</span><span class="rname">${esc(r.course)} ${esc(r.name)}</span>
+<span class="rmeta">${esc(r.postTime)} ／ 投資 <span class="num">${fmtYen(r.cost)}</span> → 回収 <span class="num">${fmtYen(r.ret)}</span></span>
+<span class="profit num ${prof>0?"plus":(prof<0?"minus":"")}">${prof>=0?"+":""}${Number(prof).toLocaleString("ja-JP")}円</span></div>
+<div class="race-detail"><div class="result-line">結果：${top3}</div>${axis}${lines}</div></section>`;
+}
+async function main(){
+const hist = await fetch(DATA_BASE + "history.json" + cacheBust()).then(r=>{ if(!r.ok) throw new Error("history.json取得失敗"); return r.json();});
+const snaps = Object.values(hist.snapshots || {});
+const dates = [...new Set(snaps.map(s=>s.date).filter(Boolean))].sort();
+const date = dates[dates.length-1];
+const day = snaps.filter(s=>s.date===date).map(adaptSnap);
+const settled = day.filter(r=>r.settled);
+const dm = /^(\d{4})-(\d{2})-(\d{2})/.exec(date || "");
+const dObj = dm? {y:+dm[1], mo:+dm[2], d:+dm[3], wd:["日","月","火","水","木","金","土"][new Date(Date.UTC(+dm[1], +dm[2]-1, +dm[3])).getUTCDay()]}: {y:"", mo:"", d:"", wd:""};
+const dateLabel = `${dObj.y}年${dObj.mo}月${dObj.d}日（${dObj.wd}）`;
+$("#metaDate").textContent = dateLabel;
+$("#issueDateLine").textContent = `${dateLabel} の結果を検証`;
+if (settled.length < day.length){
+const b = $("#collectBanner");
+b.style.display = "block";
+b.textContent = `集計中：${day.length}鞍中 ${settled.length}鞍が確定。未確定分は「集計前」として表示しています（夜の確定後に全鞍が揃います）。`;
+}
+const aAll = agg(settled), aChuo = agg(settled.filter(r=>r.kind==="中央")), aChiho = agg(settled.filter(r=>r.kind==="地方"));
+$("#totalWrap").innerHTML = totalTable(aAll, aChuo, aChiho);
+const prodJudge = settled.filter(r => r.prodAxis && r.finishes && r.finishes.length >= 3);
+const prodTop3 = prodJudge.filter(r=>r.prodFin!= null && r.prodFin <= 3).length;
+const top3rate = prodJudge.length? (prodTop3/prodJudge.length*100): null;
+let mainHtml;
+if (aAll.roi!= null && aAll.roi >= 100) mainHtml = `<span class="hl">的中速報</span> 回収率<span class="pop">${aAll.roi.toFixed(0)}%</span> ― 軸的中<span class="pop">${aAll.winHits}鞍</span>の夜`;
+else if (top3rate!= null) mainHtml = `${dObj.mo}月${dObj.d}日の答え合わせ ― 本番の軸、<span class="pop">${top3rate.toFixed(0)}%</span>が3着内`;
+else mainHtml = `${dObj.mo}月${dObj.d}日の答え合わせ ― 集計前`;
+$("#hlMain").innerHTML = mainHtml;
+$("#hlKicker").textContent = "夜刊・検証号";
+$("#hlLead").textContent = `確定した${settled.length}鞍について、本番モデルの買い目の結果と、シャドウ（純粋能力・事後EV）の答え合わせを中央と地方に分けて検証する。シャドウの数値は検証参考値（実運用外）。`;
+$("#betTypeWrap").innerHTML = betTypeTable(settled);
+$("#axisWrap").innerHTML = axisCheck(settled);
+const kinds = ["中央","地方"].filter(k=>day.some(r=>r.kind===k));
+if (day.some(r=>r.kind==="不明")) kinds.push("不明");
+const tabsEl = $("#kindTabs");
+tabsEl.innerHTML = kinds.map((k,i)=>`<button type="button" data-kind="${k}" class="${i===0?"active":""}">${k}（確定${settled.filter(r=>r.kind===k).length}／${day.filter(r=>r.kind===k).length}鞍）</button>`).join("");
+function renderKind(k){
+const list = day.filter(r=>r.kind===k).sort((a,b)=> (a.course<b.course?-1:a.course>b.course?1:a.raceNo-b.raceNo));
+const courses = [...new Set(list.map(r=>r.course))];
+$("#raceList").innerHTML = courses.map(c=>`<div class="course-band">${esc(c)}競馬場<span class="cnt">${list.filter(r=>r.course===c).length}鞍</span></div>` + list.filter(r=>r.course===c).map(r => r.settled? raceBlock(r): `<section class="race"><div class="race-head"><span class="rno num">${r.raceNo}R</span><span class="rname">${esc(r.course)} ${esc(r.name)}</span><span class="rmeta">集計前</span></div></section>`).join("")).join("");
+document.querySelectorAll(".race-head").forEach(h=>h.addEventListener("click",()=>h.parentElement.classList.toggle("open")));
+}
+tabsEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ tabsEl.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); renderKind(b.dataset.kind);}));
+if (kinds.length) renderKind(kinds[0]);
+$("#colophon").innerHTML = `馬玄新聞（BAGEN）検証号 ― 発行：馬玄データ解析社。本紙は公開データ（history.json）を読み込んで自動生成した表示専用紙面です。予測モデル「BAGEN 34.23 EXPERT」は完全凍結。本番の成績とシャドウ検証の参考値は紙面上で明確に分離しています。シャドウの前方検証は2026-11-29以降のレースのみで集計し、それ以前のseed値とは合算しません。データ更新時刻：${esc(hist.updated_at || "―")} ／ <a href="index.html">朝の予想号</a>`;
+if (new URLSearchParams(location.search).get("autocapture") === "1") runCapture(true);
+}
+function downloadCanvas(canvas, name){
+const a = document.createElement("a");
+a.download = name; a.href = canvas.toDataURL("image/png"); a.click();
+}
+async function runCapture(report){
+const el = document.querySelector("#frontpage");
+if (typeof html2canvas!== "function"){ if(report) document.title = "CAPTURE_NOLIB"; return;}
+const canvas = await html2canvas(el, {scale:2, backgroundColor:"#E9E0C8", useCORS:true, logging:false});
+if (report){
+const div = document.createElement("div");
+div.id = "capture-report";
+div.textContent = `CAPTURE_OK w=${canvas.width} h=${canvas.height} bytes=${canvas.toDataURL("image/png").length}`;
+document.body.appendChild(div);
+document.title = "CAPTURE_OK";
+} else {
+downloadCanvas(canvas, "bagen-newspaper-verify.png");
+}
+}
+document.querySelector("#btnPng").addEventListener("click", ()=>runCapture(false));
+document.querySelector("#btnPdf").addEventListener("click", ()=>window.print());
+main().catch(e=>{
+$("#raceList").innerHTML = `<div class="err">データの取得に失敗しました：${esc(e.message)}。通信環境を確認して再読み込みしてください。</div>`;
+$("#hlKicker").textContent = "発行できませんでした";
+});
+</script>
+</body>
+</html>
