@@ -327,9 +327,10 @@ $("#articleWrap").style.display = "block";
 }
 async function main(){
 const hist = await fetch(DATA_BASE + "history.json" + cacheBust()).then(r=>{ if(!r.ok) throw new Error("history.json取得失敗"); return r.json();});
-let forecast = null, overrideJson = null;
+let forecast = null, overrideJson = null, verification = null;
 try{ forecast = await fetch(DATA_BASE + "data.json" + cacheBust()).then(r => r.ok? r.json(): null); }catch(e){}
 try{ overrideJson = await fetch("headline_override.json" + cacheBust()).then(r => r.ok? r.json(): null); }catch(e){}
+try{ verification = await fetch("verification.json" + cacheBust()).then(r => r.ok? r.json(): null); }catch(e){}
 const snaps = Object.values(hist.snapshots || {});
 const dates = [...new Set(snaps.map(s=>s.date).filter(Boolean))].sort();
 const date = dates[dates.length-1];
@@ -353,6 +354,26 @@ const top3rate = prodJudge.length? (prodTop3/prodJudge.length*100): null;
 /* 大見出しは「朝刊の一面トップがどうなったか」を主役にする。特定できない場合のみ総括見出しに落とす */
 const summaryLead = `確定した${settled.length}鞍について、本番モデルの買い目の結果と、シャドウ（純粋能力・事後EV）の答え合わせを中央と地方に分けて検証する。シャドウの数値は検証参考値（実運用外）。`;
 let topDone = false;
+/* 見出し選定ルールv2：朝固定pickの照合結果（verification.json）が当日の分あれば最優先で使う（再選定は一切しない） */
+if (verification && verification.race_date === date){
+const mp = verification.morning_pick || {};
+const ev = verification.evaluation || {};
+const rs = verification.result || {};
+const status = verification.verification_status;
+$("#hlKicker").textContent = status === "no_headline_race"? "夜刊・検証号（朝刊は総括展望）": `${mp.race_label || ""} ― 朝刊トップの答え合わせ（朝固定・ルールv2照合）`;
+$("#hlMain").innerHTML = esc(verification.evening_headline_suggestion || "");
+if (status === "settled"){
+const roi = rs.roi_pct!= null? Number(rs.roi_pct).toFixed(1): "―";
+const prof = rs.race_profit_yen!= null? `${rs.race_profit_yen >= 0? "+": ""}${Number(rs.race_profit_yen).toLocaleString("ja-JP")}円`: "―";
+const top3txt = (rs.top3 || []).map(x=>`${x.rank}着 ${x.horse_no} ${esc(x.name || "")}`).join("、");
+$("#hlLead").textContent = `朝刊の一面は「${mp.suggested_title || ""}」と打った。結果は${top3txt}。夜刊検証（ルールv2）の2軸判定は「${ev.overall_verdict || ""}」 ― ◎の着順は${ev.axis_eval || ""}、買い目は投資${rs.cost_yen!= null? Number(rs.cost_yen).toLocaleString("ja-JP"): "―"}円→回収${rs.all_bet_return_yen!= null? Number(rs.all_bet_return_yen).toLocaleString("ja-JP"): "―"}円（収支${prof}／回収率${roi}%）${rs.ticket_consistency === "differs_from_morning_pick"? "。なお朝固定の買い目と夜の精算買い目には差分があった（数値は精算値をそのまま転記）": ""}。当日全体では確定${settled.length}鞍で回収率${aAll.roi!= null? aAll.roi.toFixed(1): "―"}%、本番の軸の3着内率は${top3rate!= null? top3rate.toFixed(1): "―"}%だった。総合成績は下段の表で。`;
+} else if (status === "no_headline_race"){
+$("#hlLead").textContent = summaryLead;
+} else {
+$("#hlLead").textContent = `朝刊の一面トップ（${mp.race_label || ""} ◎${mp.axis_name || ""}）は、別レースへ差し替えずそのまま記録する（ルールv2）。${summaryLead}`;
+}
+topDone = true;
+}
 if (forecast && forecast.race_date === date){
 const top = morningTop((forecast.races || []).map(adaptForecast));
 const axis = top && top.top5[0];

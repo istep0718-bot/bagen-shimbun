@@ -1,0 +1,147 @@
+{
+  "schema_version": "headline_pick.v2",
+  "rule": "v2",
+  "race_date": "2026-12-09",
+  "data_generated_at": "2026-12-09T07:11:30+09:00",
+  "picked_at": "2026-12-09T09:32:19+09:00",
+  "pick_mode": "race",
+  "headline": {
+    "tier": "S",
+    "tier_label": "断然・筆頭軸",
+    "stamp": "筆頭軸",
+    "base_tier": "S",
+    "tier_demoted_for_pure_mismatch": false,
+    "low_odds_caution": true,
+    "grade_caution": false,
+    "pure_mismatch_caution": false,
+    "cautions": [
+      "単勝1.3倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+    ],
+    "selection_reason": "Tier S（断然・筆頭軸） / 指数差14.80",
+    "suggested_title": "【筆頭軸】園田5R HUKドリームチャレンジC3 ◎クレスコロッキー、指数差14.80で抜けた評価（低配当注意）"
+  },
+  "race": {
+    "race_id": "202650120905",
+    "kind": "地方",
+    "course": "園田",
+    "race_no": 5,
+    "name": "HUKドリームチャレンジC3",
+    "post_time": "12:35",
+    "surface": "ダート",
+    "distance_m": 1870,
+    "runner_count": 12,
+    "race_confidence_score": 89.0,
+    "race_grade": "注目レース",
+    "is_featured_race": false,
+    "feature_priority_v2": 0,
+    "score_gap": 14.8,
+    "axis": {
+      "horse_no": 10,
+      "name": "クレスコロッキー",
+      "score": 23.9,
+      "odds": 1.3,
+      "odds_free_rank": 1
+    },
+    "second": {
+      "horse_no": 8,
+      "name": "ヤシロボーイ",
+      "score": 9.1,
+      "odds": 11.5
+    },
+    "pure_axis": {
+      "horse_no": 10,
+      "name": "クレスコロッキー",
+      "matches_axis": true
+    },
+    "tickets": {
+      "pattern_type": "B",
+      "cost_yen": 1500,
+      "lines": [
+        "単勝 10 (200円)",
+        "馬連 8-10 (200円)",
+        "馬連 5-10 (300円)",
+        "3連複 5-8-10 (400円)",
+        "3連複 4-8-10 (200円)",
+        "ワイド 4-10 (100円)",
+        "3連単 10→4→8 (100円)"
+      ]
+    }
+  },
+  "featured_chuo_note": null,
+  "selection_summary": {
+    "total_races": 48,
+    "eligible_races_gap_ge_3": 27,
+    "candidates_top": [
+      {
+        "race_id": "202650120905",
+        "kind": "地方",
+        "race_label": "園田5R HUKドリームチャレンジC3",
+        "axis_no": 10,
+        "axis_name": "クレスコロッキー",
+        "axis_odds": 1.3,
+        "score_gap": 14.8,
+        "race_confidence_score": 89.0,
+        "race_grade": "注目レース",
+        "pure_axis_match": true,
+        "feature_priority_v2": 0,
+        "tier": "S"
+      },
+      {
+        "race_id": "202650120901",
+        "kind": "地方",
+        "race_label": "園田1R C3三",
+        "axis_no": 9,
+        "axis_name": "フッカツラヴ",
+        "axis_odds": 1.3,
+        "score_gap": 14.52,
+        "race_confidence_score": 93.0,
+        "race_grade": "超おすすめ",
+        "pure_axis_match": true,
+        "feature_priority_v2": 0,
+        "tier": "S"
+      },
+      {
+        "race_id": "202643120908",
+        "kind": "地方",
+        "race_label": "船橋8R 脱兎之勢ダッシュ(C1)",
+        "axis_no": 7,
+        "axis_name": "ベルモンド",
+        "axis_odds": 1.6,
+        "score_gap": 10.87,
+        "race_confidence_score": 100.0,
+        "race_grade": "データ不足・様子見",
+        "pure_axis_match": true,
+        "feature_priority_v2": 0,
+        "tier": "S"
+      },
+      {
+        "race_id": "202648120904",
+        "kind": "地方",
+        "race_label": "名古屋4R 道宏&亜実 結婚お祝い記念(C)",
+        "axis_no": 7,
+        "axis_name": "ティンブロポップ",
+        "axis_odds": 2.2,
+        "score_gap": 6.71,
+        "race_confidence_score": 100.0,
+        "race_grade": "データ不足・様子見",
+        "pure_axis_match": true,
+        "feature_priority_v2": 1,
+        "tier": "A"
+      },
+      {
+        "race_id": "202650120911",
+        "kind": "地方",
+        "race_label": "園田11R 園田金盃 重賞",
+        "axis_no": 10,
+        "axis_name": "ゴッドフェンサー",
+        "axis_odds": 2.7,
+        "score_gap": 5.59,
+        "race_confidence_score": 96.0,
+        "race_grade": "注目レース",
+        "pure_axis_match": true,
+        "feature_priority_v2": 1,
+        "tier": "A"
+      }
+    ]
+  }
+}

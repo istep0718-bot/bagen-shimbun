@@ -349,6 +349,25 @@ mainHtml = `<div class="hl-bigtext">${esc(raceDate)} ― 凍結モデルが導�
 return {kicker:"朝刊・予想号", stamp, band, mainHtml, override:false, feature: hero || null,
 subChuo: groupHeadline(chuo).text, subChiho: groupHeadline(races.filter(r=>r.kind==="地方")).text};
 }
+/* 見出し選定ルールv2：朝に固定した headline_pick.json から見出しを組む（当日の固定pickが無い日は buildHeadline にフォールバック） */
+function buildHeadlineFromPick(pick, races){
+const subChuo = groupHeadline(races.filter(r=>r.kind==="中央")).text;
+const subChiho = groupHeadline(races.filter(r=>r.kind==="地方")).text;
+if (!pick || pick.pick_mode !== "race" || !pick.race){
+const total = (pick && pick.selection_summary && pick.selection_summary.total_races) || races.length;
+return {kicker:"朝刊・予想号", stamp:"総括", band:"本紙の結論", override:false, feature:null,
+mainHtml:`<div class="hl-bigtext">本日全${total}鞍は混戦模様 ― 凍結モデル34.23の結論</div>`, subChuo, subChiho,
+leadExtra:"見出し選定ルールv2では全レースが指数差3.0未満のため、本日は個別の看板レースを立てず総括展望とする。"};
+}
+const pr = pick.race, ph = pick.headline || {};
+const gap = pr.score_gap!= null? Number(pr.score_gap).toFixed(2): "―";
+const feature = races.find(r=>String(r.id) === String(pr.race_id)) || null;
+const mainHtml = `<div class="hl-horse-line"><span class="hl-horse">◎${esc(pr.axis? pr.axis.name: "")}</span><span class="hl-tail">、揺るぎない軸か</span></div><div class="ami-band">指数差 <span class="big">${gap}</span> ― ${esc(ph.tier_label || "")}（Tier ${esc(ph.tier || "")}）／ 本日 <span class="big">${races.length}</span> 鞍を徹底攻略 ― 凍結モデル34.23の結論</div>`;
+const cautions = (ph.cautions || []).join(" ");
+return {kicker:"朝刊・予想号", stamp: ph.stamp || "筆頭軸", band:`【${pr.name}】${pr.course}${pr.race_no}R`, override:false, feature,
+mainHtml, subChuo, subChiho,
+leadExtra: cautions? `一面の看板は見出し選定ルールv2で朝に固定した（日中に指数が変動しても差し替えない）。${cautions}。`: "一面の看板は見出し選定ルールv2で朝に固定した（日中に指数が変動しても差し替えない）。"};
+}
 /* 印グリッド：本紙（本番）／純粋（検証中）／EV（検証中）を1表に統合 */
 function gridRows(r){
 const prodIdx = {};
@@ -477,10 +496,15 @@ async function loadOverride(){
 try{ const res = await fetch("headline_override.json" + cacheBust()); if(!res.ok) return null; return await res.json();}
 catch(e){ return null;}
 }
+async function loadHeadlinePick(){
+try{ const res = await fetch("headline_pick.json" + cacheBust()); if(!res.ok) return null; return await res.json();}
+catch(e){ return null;}
+}
 async function main(){
-const [data, overrideJson] = await Promise.all([
+const [data, overrideJson, pickJson] = await Promise.all([
 fetch(DATA_BASE + "data.json" + cacheBust()).then(r=>{ if(!r.ok) throw new Error("data.json取得失敗"); return r.json();}),
-loadOverride()
+loadOverride(),
+loadHeadlinePick()
 ]);
 const races = (data.races || []).map(adaptRace);
 const raceDate = data.race_date || "";
@@ -497,16 +521,18 @@ $("#issueNoSide").textContent = `第${issueNo}号`;
 const prevDate = dates.filter(d=>d<raceDate).pop() || null;
 const yRows = prevDate? hist.filter(x=>x.date===prevDate && x.settlement_complete).map(x=>({kind: x.kind==="中央"||x.kind==="地方"? x.kind: inferKind(x), cost:x.cost, ret:x.all_bet_return, winHit:!!x.win_hit})): [];
 const yAll = yRows.length? {roi: (yRows.reduce((s,x)=>s+(x.cost||0),0) > 0)? yRows.reduce((s,x)=>s+(x.ret||0),0)/yRows.reduce((s,x)=>s+(x.cost||0),0)*100: null}: null;
-// 見出し
+// 見出し：手動差し替え（override）＞ 朝固定pick（ルールv2・当日の日付が一致する場合）＞ 従来の自動生成
 const ov = overrideJson? ( (overrideJson.overrides||{})[raceDate] || overrideJson[raceDate] || null): null;
-const hl = buildHeadline(races, yAll, ov, dateLabel);
+const hl = ov? buildHeadline(races, yAll, ov, dateLabel)
+: (pickJson && pickJson.race_date === raceDate)? buildHeadlineFromPick(pickJson, races)
+: buildHeadline(races, yAll, null, dateLabel);
 $("#hlKicker").textContent = hl.kicker;
 $("#hlStamp").textContent = hl.stamp;
 $("#hlBand").textContent = hl.override? hl.band: hl.band;
 $("#hlBandSub").textContent = hl.override? "": "馬玄データ解析社・特報班";
 $("#hlMain").innerHTML = hl.mainHtml;
 const nChuo = races.filter(r=>r.kind==="中央").length, nChiho = races.filter(r=>r.kind==="地方").length;
-$("#hlLead").textContent = `本日は中央${nChuo}鞍・地方${nChiho}鞍。凍結モデル34.23の軸と買い目を中央と地方に分けて一面に並べた。馬柱の「純粋」「EV」列はシャドウ検証中につき実運用外の参考表示（紺色の列）。`;
+$("#hlLead").textContent = `本日は中央${nChuo}鞍・地方${nChiho}鞍。凍結モデル34.23の軸と買い目を中央と地方に分けて一面に並べた。馬柱の「純粋」「EV」列はシャドウ検証中につき実運用外の参考表示（紺色の列）。${hl.leadExtra? " " + hl.leadExtra: ""}`;
 $("#subheads").innerHTML = hl.override
 ? `<tr><td class="tag chuo" style="background:var(--red)">特報</td><td>${esc(hl.sub)}</td></tr>`
 : `<tr><td class="tag chuo">中央</td><td>${esc(hl.subChuo)}</td></tr><tr><td class="tag chiho">地方</td><td>${esc(hl.subChiho)}</td></tr>`;
