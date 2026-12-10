@@ -1,0 +1,443 @@
+#!/usr/bin/env python3
+"""馬玄新聞 GitHub Actions用 生成スクリプト（朝刊/夜刊）。
+
+朝刊(morning): data.json を取得 → select_headline.py（ルールv2）で見出しを朝固定
+  → テンプレートで一面記事を生成 → daily_article.json の morning を更新。
+夜刊(evening): history.json を取得 → verify_evening.py で朝固定pickを照合（再選定なし）
+  → テンプレートで検証記事を生成 → daily_article.json の evening を更新。
+
+予想モデル本体（BAGEN 34.23）には一切触れない。数値は取得データからのみ拾う。
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+JST = timezone(timedelta(hours=9))
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = Path(__file__).resolve().parent
+DATA_URL = "https://istep0718-bot.github.io/bagen-keiba/data.json"
+HISTORY_URL = "https://istep0718-bot.github.io/bagen-keiba/history.json"
+WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"]
+
+
+def now_jst() -> datetime:
+    return datetime.now(JST)
+
+
+def today_jst() -> str:
+    return now_jst().strftime("%Y-%m-%d")
+
+
+def fetch_json(url: str) -> Any:
+    req = urllib.request.Request(url, headers={"User-Agent": "bagen-shimbun-actions"})
+    with urllib.request.urlopen(req, timeout=120) as res:
+        return json.loads(res.read().decode("utf-8"))
+
+
+def fmt_int(n: Optional[float]) -> str:
+    if n is None:
+        return "―"
+    return f"{int(round(float(n))):,}"
+
+
+def fmt_sign_yen(n: Optional[float]) -> str:
+    if n is None:
+        return "―"
+    v = int(round(float(n)))
+    return f"{'+' if v >= 0 else '−'}{abs(v):,}円"
+
+
+def fmt_num(x: Optional[float], digits: int = 2) -> str:
+    if x is None:
+        return "―"
+    return f"{float(x):.{digits}f}"
+
+
+def date_label_jp(date_str: str) -> str:
+    try:
+        d = datetime.strptime(date_str, "%Y-%m-%d")
+        return f"{d.month}月{d.day}日"
+    except Exception:
+        return date_str
+
+
+def load_daily_article() -> Dict[str, Any]:
+    p = ROOT / "daily_article.json"
+    if p.exists():
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(d, dict) and isinstance(d.get("articles"), dict):
+                return d
+        except Exception:
+            pass
+    return {"articles": {}}
+
+
+def save_daily_article(d: Dict[str, Any]) -> None:
+    d["updated_at"] = now_jst().isoformat()
+    (ROOT / "daily_article.json").write_text(
+        json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+
+def set_article(date: str, edition: str, article: Dict[str, Any]) -> None:
+    d = load_daily_article()
+    d.setdefault("articles", {}).setdefault(date, {})[edition] = article
+    save_daily_article(d)
+
+
+def history_snapshots(history: Any) -> List[Dict[str, Any]]:
+    if isinstance(history, dict) and isinstance(history.get("snapshots"), dict):
+        return [v for v in history["snapshots"].values() if isinstance(v, dict)]
+    if isinstance(history, dict) and isinstance(history.get("snapshots"), list):
+        return [v for v in history["snapshots"] if isinstance(v, dict)]
+    return []
+
+
+def day_summary(history: Any, date: str) -> Optional[Dict[str, Any]]:
+    snaps = [s for s in history_snapshots(history) if s.get("date") == date and s.get("settlement_complete")]
+    if not snaps:
+        return None
+    cost = sum(float(s.get("cost") or 0) for s in snaps)
+    ret = sum(float(s.get("all_bet_return") or 0) for s in snaps)
+    win_hits = sum(1 for s in snaps if s.get("win_hit"))
+    top3_hits = 0
+    for s in snaps:
+        fp = s.get("frozen_prediction") or {}
+        top5 = fp.get("top5") or []
+        finishes = s.get("result_finishes") or []
+        if top5 and finishes:
+            axis_no = top5[0].get("horse_no")
+            if axis_no in finishes[:3]:
+                top3_hits += 1
+    return {
+        "races": len(snaps),
+        "cost": cost,
+        "ret": ret,
+        "profit": ret - cost,
+        "roi": (ret / cost * 100) if cost > 0 else None,
+        "win_hits": win_hits,
+        "top3_hits": top3_hits,
+        "top3_rate": (top3_hits / len(snaps) * 100) if snaps else None,
+    }
+
+
+def course_breakdown(history: Any, date: str) -> List[Dict[str, Any]]:
+    snaps = [s for s in history_snapshots(history) if s.get("date") == date and s.get("settlement_complete")]
+    by: Dict[str, Dict[str, Any]] = {}
+    for s in snaps:
+        c = s.get("course") or "不明"
+        b = by.setdefault(c, {"course": c, "races": 0, "cost": 0.0, "ret": 0.0})
+        b["races"] += 1
+        b["cost"] += float(s.get("cost") or 0)
+        b["ret"] += float(s.get("all_bet_return") or 0)
+    out = []
+    for b in by.values():
+        b["profit"] = b["ret"] - b["cost"]
+        b["roi"] = (b["ret"] / b["cost"] * 100) if b["cost"] > 0 else None
+        out.append(b)
+    return out
+
+
+# ---------------------------------------------------------------- 朝刊
+
+def race_gap(race: Dict[str, Any]) -> Optional[float]:
+    t5 = race.get("top5") or []
+    if len(t5) >= 2 and t5[0].get("score") is not None and t5[1].get("score") is not None:
+        return float(t5[0]["score"]) - float(t5[1]["score"])
+    return None
+
+
+def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: Any) -> Dict[str, Any]:
+    races = data.get("races") or []
+    total = len(races)
+    venues = sorted({r.get("course") for r in races if r.get("course")})
+    chuo = [r for r in races if r.get("kind") == "中央"]
+    chiho = [r for r in races if r.get("kind") == "地方"]
+    grade_super = [r for r in races if r.get("race_grade") == "超おすすめ"]
+    grade_feature = [r for r in races if r.get("race_grade") == "注目レース"]
+    prev_date = None
+    dates = sorted({s.get("date") for s in history_snapshots(history) if s.get("date")})
+    past = [d for d in dates if d and d < today_jst()]
+    if past:
+        prev_date = past[-1]
+    prev_sum = day_summary(history, prev_date) if prev_date else None
+
+    def prev_paragraph() -> str:
+        base_tail = "凍結モデルは数字をいじらない分、その日の地力がそのまま紙面に出る。シャドウ（純粋能力・EV）の列は検証中の参考表示であり、本番の買い目とは分けて読んでほしい。答え合わせは今夜の検証号で。"
+        if prev_sum:
+            return (
+                f"前日（{date_label_jp(prev_date)}）は確定{prev_sum['races']}鞍で投資{fmt_int(prev_sum['cost'])}円に対し回収{fmt_int(prev_sum['ret'])}円、"
+                f"回収率{fmt_num(prev_sum['roi'], 1)}%、収支{fmt_sign_yen(prev_sum['profit'])}。軸の単勝的中は{prev_sum['win_hits']}鞍、"
+                f"3着内率は{fmt_num(prev_sum['top3_rate'], 1)}%（{prev_sum['top3_hits']}/{prev_sum['races']}鞍）だった。{base_tail}"
+            )
+        return base_tail
+
+    if pick.get("pick_mode") != "race" or not pick.get("race"):
+        title = f"本日全{total}鞍は混戦模様 ― 指数差3.0以上の看板レースなし"
+        lead = (
+            f"本日の一面は総括展望。凍結モデル34.23の選定ルールv2では、全{total}鞍を通じて2番手との指数差が3.0以上開いたレースがなく、"
+            f"看板レースは立てない日となった。{'・'.join(venues)}の{total}鞍を、印と買い目で追う。"
+        )
+        p2 = (
+            f"内訳は中央{len(chuo)}鞍・地方{len(chiho)}鞍。超おすすめは{len(grade_super)}鞍、注目レースは{len(grade_feature)}鞍。"
+            "指数差の小さい日は無理に軸を立てず、各レースの印の並びと買い目の妙味で読むのが本紙の姿勢だ。"
+        )
+        return {"title": title, "lead": lead, "body": [p2, prev_paragraph()], "generated_at": now_jst().isoformat()}
+
+    pr = pick["race"]
+    ph = pick.get("headline") or {}
+    axis = pr.get("axis") or {}
+    second = pr.get("second") or {}
+    gap = pr.get("score_gap")
+    live_race = next((r for r in races if str(r.get("id")) == str(pr.get("race_id"))), None)
+    t5 = (live_race or {}).get("top5") or []
+    third = t5[2] if len(t5) >= 3 else None
+
+    gaps = [race_gap(r) for r in races]
+    gaps = [g for g in gaps if g is not None]
+    is_max_gap = gap is not None and gaps and abs(max(gaps) - float(gap)) < 0.005
+
+    low_caution = bool(ph.get("low_odds_caution"))
+    title = (
+        f"指数差{fmt_num(gap)}、{pr.get('course')}{pr.get('race_no')}Rに{ph.get('tier_label') or '筆頭軸'} ― "
+        f"◎{axis.get('name')}" + ("、低配当注意で挑む" if low_caution else "")
+    )
+    day_ctx = (
+        f"中央開催はなく、地方{len(venues)}場{total}鞍の中で、"
+        if not chuo else
+        f"中央{len(chuo)}鞍・地方{len(chiho)}鞍の全{total}鞍の中で、"
+    )
+    lead = (
+        f"本日の一面は{pr.get('course')}{pr.get('race_no')}R・{pr.get('name')}。凍結モデル34.23は{axis.get('horse_no')}番{axis.get('name')}を本命に据えた。"
+        f"指数{fmt_num(axis.get('score'))}、信頼度{fmt_num(pr.get('race_confidence_score'), 1)}。"
+        f"{day_ctx}2番手との指数差{fmt_num(gap)}は{'当日最大の開きとなった' if is_max_gap else '看板に立つ開きとなった'}。"
+    )
+
+    p1_parts = [f"{axis.get('name')}の指数{fmt_num(axis.get('score'))}に対し、○{second.get('horse_no')}番{second.get('name')}は{fmt_num(second.get('score'))}"]
+    if third:
+        p1_parts.append(f"▲{third.get('horse_no')}番{third.get('name')}は{fmt_num(third.get('score'))}")
+    p1 = "、".join(p1_parts) + "。"
+    pure = pr.get("pure_axis") or {}
+    if pure.get("matches_axis"):
+        p1 += "純粋能力の軸とも一致する。"
+    elif pure:
+        p1 += "なお純粋能力の軸とは一致しておらず、その点は割り引いて読みたい。"
+    tk = pr.get("tickets") or {}
+    lines = tk.get("lines") or []
+    if lines:
+        p1 += f"買い目は{len(lines)}点、計{fmt_int(tk.get('cost_yen'))}円を軸中心に組み立てている。"
+    p1 += f"{pr.get('surface')}{pr.get('distance_m')}m、{pr.get('runner_count')}頭立て、{pr.get('post_time')}発走。"
+    for c in ph.get("cautions") or []:
+        p1 += f"注意点として、{c}。"
+
+    cands = ((pick.get("selection_summary") or {}).get("candidates_top") or [])
+    p2_parts = []
+    others = [c for c in cands if str(c.get("race_id")) != str(pr.get("race_id"))]
+    if others:
+        o = others[0]
+        p2_parts.append(
+            f"もう1つの勝負は{o.get('race_label')}。◎{o.get('axis_no')}番{o.get('axis_name')}、2番手との差{fmt_num(o.get('score_gap'))}、格付けはTier {o.get('tier')}。"
+        )
+    if grade_super:
+        ss = []
+        for r in grade_super[:3]:
+            rt5 = (r.get("top5") or [{}])
+            ax = rt5[0] if rt5 else {}
+            ss.append(f"{r.get('course')}{r.get('race_no')}R・{r.get('name')}の◎{ax.get('horse_no')}番{ax.get('name')}（信頼度{fmt_num(r.get('race_confidence_score'), 0)}）")
+        p2_parts.append(f"本日の超おすすめは{len(grade_super)}鞍で、{'、'.join(ss)}が並ぶ。")
+    p2_parts.append(
+        f"本日は{'・'.join(venues)}の全{total}鞍で、超おすすめ{len(grade_super)}鞍、注目レース{len(grade_feature)}鞍、残る{total - len(grade_super) - len(grade_feature)}鞍はデータ不足・様子見の扱いだ。"
+    )
+    p2 = "".join(p2_parts)
+
+    return {"title": title, "lead": lead, "body": [p1, p2, prev_paragraph()], "generated_at": now_jst().isoformat()}
+
+
+def run_morning() -> int:
+    today = today_jst()
+    no_wait = os.environ.get("SHIMBUN_NO_WAIT") == "1"
+    data = None
+    for attempt in range(7):
+        try:
+            data = fetch_json(DATA_URL)
+        except Exception as e:
+            print(f"data.json fetch failed (attempt {attempt + 1}): {e}", file=sys.stderr)
+            data = None
+        if data and data.get("race_date") == today:
+            break
+        if attempt < 6 and not no_wait:
+            print("data.json is not for today yet; waiting 5 minutes...", file=sys.stderr)
+            time.sleep(300)
+        data = data if (data and data.get("race_date") == today) else None
+        if no_wait:
+            break
+    if not data:
+        print("ERROR: today's data.json is not available; aborting without changes.", file=sys.stderr)
+        return 1
+    tmp = Path("/tmp/shimbun-data.json")
+    tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    out = ROOT / "headline_pick.json"
+    r = subprocess.run(
+        [sys.executable, str(SCRIPTS / "select_headline.py"), "--input", str(tmp), "--rule", "v2", "--output", str(out)],
+        capture_output=True, text=True,
+    )
+    if r.returncode != 0:
+        print("select_headline.py failed:", r.stdout, r.stderr, file=sys.stderr)
+        return 1
+    pick = json.loads(out.read_text(encoding="utf-8"))
+    if pick.get("race_date") != today:
+        print("ERROR: headline_pick.json race_date mismatch; aborting.", file=sys.stderr)
+        return 1
+    try:
+        history = fetch_json(HISTORY_URL)
+    except Exception as e:
+        print(f"history.json fetch failed (continuing without it): {e}", file=sys.stderr)
+        history = {}
+    article = build_morning_article(pick, data, history)
+    set_article(today, "morning", article)
+    print(f"morning published: {article['title']}")
+    return 0
+
+
+# ---------------------------------------------------------------- 夜刊
+
+def build_evening_article(v: Dict[str, Any], history: Any, pick: Dict[str, Any]) -> Dict[str, Any]:
+    mp = v.get("morning_pick") or {}
+    status = v.get("verification_status")
+    date = v.get("race_date") or today_jst()
+    label = mp.get("race_label") or "朝刊トップ"
+    closing = "モデル34.23は凍結のまま手を入れない。勝った日も負けた日も、朝の見出しと夜の結果を並べて検証し続けることが本紙の役割になる。"
+
+    if status == "no_headline_race":
+        title = "本日は看板レースなし ― 総括の日の検証"
+        lead = "本日は朝刊で看板レースを立てない総括の日だったため、検証号も個別レースの答え合わせは行わない。"
+        ds = v.get("day_summary_reference") or {}
+        p = ""
+        if ds.get("settled_races"):
+            p = (f"当日全体では{ds.get('settled_races')}鞍が確定し、投資{fmt_int(ds.get('total_cost_yen'))}円に対し回収{fmt_int(ds.get('total_return_yen'))}円、"
+                 f"回収率{fmt_num(ds.get('roi_pct'), 1)}%、収支{fmt_sign_yen(ds.get('total_profit_yen'))}だった。")
+        return {"title": title, "lead": lead, "body": [p, closing], "generated_at": now_jst().isoformat()}
+
+    if status in ("cancelled_or_unfetched", "pending"):
+        reason = "開催中止または結果未取得のため、答え合わせは実施できなかった" if status == "cancelled_or_unfetched" else "夜刊の照合時点では結果が未確定で、答え合わせは持ち越しとなった"
+        title = (f"{label}は開催中止・結果未取得 ― ◎{mp.get('axis_name')}の答え合わせは実施なし" if status == "cancelled_or_unfetched"
+                 else f"{label}は結果未確定 ― ◎{mp.get('axis_name')}の答え合わせは持ち越し")
+        lead = (
+            f"朝刊の一面トップに据えられた{label}は、{reason}。別レースへの差し替えはせず、朝の見出しはそのまま記録する。"
+            f"朝の指数は◎{mp.get('axis_no')}番{mp.get('axis_name')}が{fmt_num(mp.get('axis_score'))}、2番手との差{fmt_num(mp.get('score_gap'))}、格付けはTier {mp.get('tier')}だった。"
+        )
+        return {"title": title, "lead": lead, "body": [closing], "generated_at": now_jst().isoformat()}
+
+    res = v.get("result") or {}
+    ev = v.get("evaluation") or {}
+    top3 = res.get("top3") or []
+    top3_txt = "、".join(f"{t.get('rank')}着に{'◎' if t.get('horse_no') == mp.get('axis_no') else ''}{t.get('horse_no')}番{t.get('name')}" for t in top3)
+    profit = res.get("race_profit_yen")
+    title = v.get("evening_headline_suggestion") or f"{label}の答え合わせ"
+    lead = (
+        f"朝刊の一面トップに据えられた{label}は、◎{mp.get('axis_no')}番{mp.get('axis_name')}が{res.get('axis_finish_rank')}着。"
+        f"着順は{top3_txt}。買い目は{res.get('settled_line_count')}点のうち{res.get('hit_line_count')}点が的中して{fmt_int(res.get('all_bet_return_yen'))}円を回収し、"
+        f"この一戦の収支は{fmt_sign_yen(profit)}、回収率{fmt_num(res.get('roi_pct'), 1)}%。2軸判定は「{ev.get('overall_verdict')}」となった。"
+    )
+    hits = res.get("hit_lines") or []
+    hit_txt = "、".join(f"{h.get('label')}（{fmt_int(h.get('stake_yen'))}円→{fmt_int(h.get('return_yen'))}円）" for h in hits)
+    p1 = (
+        f"朝の指数は◎{mp.get('axis_name')}{fmt_num(mp.get('axis_score'))}、2番手との差{fmt_num(mp.get('score_gap'))}だった。"
+        f"結果は{top3_txt}。"
+        + (f"的中した買い目は{hit_txt}の{len(hits)}点で、投資{fmt_int(res.get('cost_yen'))}円に対し{fmt_int(res.get('all_bet_return_yen'))}円を回収、収支は{fmt_sign_yen(profit)}。" if hits else f"買い目は的中なく、投資{fmt_int(res.get('cost_yen'))}円は実らなかった。")
+    )
+    for c in mp.get("cautions") or []:
+        p1 += f"朝刊で触れた注意点（{c}）も含めての結果である。"
+
+    ds = v.get("day_summary_reference") or {}
+    p2 = ""
+    if ds.get("settled_races"):
+        p2 = (
+            f"当日全体では{ds.get('settled_races')}鞍が確定し、投資{fmt_int(ds.get('total_cost_yen'))}円に対し回収{fmt_int(ds.get('total_return_yen'))}円、"
+            f"回収率{fmt_num(ds.get('roi_pct'), 1)}%、収支{fmt_sign_yen(ds.get('total_profit_yen'))}。本番の軸の単勝的中は{ds.get('axis_win_hits')}鞍、"
+            f"3着内率は{fmt_num(ds.get('axis_top3_rate_pct'), 1)}%（{ds.get('axis_top3_hits')}/{ds.get('settled_races')}鞍）だった。"
+        )
+        cb = course_breakdown(history, date)
+        if len(cb) >= 2:
+            plus = [b for b in cb if (b.get("profit") or 0) > 0]
+            worst = min(cb, key=lambda b: b.get("profit") or 0)
+            if plus:
+                best = max(plus, key=lambda b: b.get("profit") or 0)
+                p2 += f"場別では{best['course']}が回収率{fmt_num(best.get('roi'), 1)}%とプラス（{fmt_sign_yen(best.get('profit'))}）。"
+            if worst and (worst.get("profit") or 0) < 0:
+                p2 += f"{worst['course']}は回収率{fmt_num(worst.get('roi'), 1)}%（{fmt_sign_yen(worst.get('profit'))}）と全体の足を引っ張った。"
+
+    p3_parts = []
+    cands = ((pick.get("selection_summary") or {}).get("candidates_top") or [])
+    others = [c for c in cands if str(c.get("race_id")) != str(mp.get("race_id"))]
+    if others:
+        o = others[0]
+        snaps = {str(s.get("race_id")): s for s in history_snapshots(history)}
+        s = snaps.get(str(o.get("race_id")))
+        if s and s.get("settlement_complete"):
+            finishes = s.get("result_finishes") or []
+            axis_no = o.get("axis_no")
+            rank = (finishes.index(axis_no) + 1) if axis_no in finishes else None
+            rank_txt = f"{rank}着" if rank else "着外"
+            p3_parts.append(
+                f"もう1つの勝負・{o.get('race_label')}は、◎{axis_no}番{o.get('axis_name')}が{rank_txt}、収支は{fmt_sign_yen(s.get('race_profit'))}だった。"
+            )
+    p3_parts.append(closing)
+    p3 = "".join(p3_parts)
+
+    body = [p for p in [p1, p2, p3] if p]
+    return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
+
+
+def run_evening() -> int:
+    today = today_jst()
+    pick_path = ROOT / "headline_pick.json"
+    if not pick_path.exists():
+        print("ERROR: headline_pick.json not found; aborting (no reselection).", file=sys.stderr)
+        return 1
+    pick = json.loads(pick_path.read_text(encoding="utf-8"))
+    if pick.get("race_date") != today:
+        print(f"ERROR: headline_pick.json race_date={pick.get('race_date')} != today {today}; aborting.", file=sys.stderr)
+        return 1
+    try:
+        history = fetch_json(HISTORY_URL)
+    except Exception as e:
+        print(f"ERROR: history.json fetch failed: {e}", file=sys.stderr)
+        return 1
+    tmp = Path("/tmp/shimbun-history.json")
+    tmp.write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
+    r = subprocess.run(
+        [sys.executable, str(SCRIPTS / "verify_evening.py"),
+         "--pick", str(pick_path), "--history", str(tmp),
+         "--output-json", str(ROOT / "verification.json"), "--output-md", str(ROOT / "VERIFICATION.md")],
+        capture_output=True, text=True,
+    )
+    if r.returncode != 0:
+        print("verify_evening.py failed:", r.stdout, r.stderr, file=sys.stderr)
+        return 1
+    v = json.loads((ROOT / "verification.json").read_text(encoding="utf-8"))
+    article = build_evening_article(v, history, pick)
+    set_article(today, "evening", article)
+    print(f"evening published: {article['title']}")
+    return 0
+
+
+def main() -> int:
+    if len(sys.argv) != 2 or sys.argv[1] not in ("morning", "evening"):
+        print("usage: generate.py [morning|evening]", file=sys.stderr)
+        return 2
+    return run_morning() if sys.argv[1] == "morning" else run_evening()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
