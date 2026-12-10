@@ -63,6 +63,9 @@ text-shadow:2px 2px 0 var(--ink);}
 .ami-band{margin-top:7px; border:1.5px solid var(--ink); padding:3px 8px; font-weight:900; font-size:clamp(14px,3.2vw,19px); text-align:center;
 background:repeating-linear-gradient(45deg, rgba(25,25,25,.13) 0 2px, rgba(25,25,25,0) 2px 10px);}
 .ami-band.big{font-size:1.45em; color:var(--red);}
+.edition-badge{display:inline-block; background:var(--ink); color:var(--paper); font-size:.62em; font-weight:900; padding:2px 8px; margin-right:8px; vertical-align:middle; letter-spacing:.08em;}
+.morning{display:block; font-size:10px; font-weight:700; color:var(--navy); white-space:nowrap;}
+.morning .down{color:var(--red);} .morning .up{color:var(--ochre);}
 .headline-lead{margin-top:6px; font-size:12.3px; font-weight:500; max-width:760px;}
 .subheads{width:100%; border-collapse:collapse; margin-top:8px; font-size:12.8px;}
 .subheads td{border:1px solid var(--ink); padding:3px 8px; font-weight:900;}
@@ -349,7 +352,7 @@ mainHtml = `<div class="hl-bigtext">${esc(raceDate)} ― 凍結モデルが導�
 return {kicker:"朝刊・予想号", stamp, band, mainHtml, override:false, feature: hero || null,
 subChuo: groupHeadline(chuo).text, subChiho: groupHeadline(races.filter(r=>r.kind==="地方")).text};
 }
-/* 見出し選定ルールv2：朝に固定した headline_pick.json から見出しを組む（当日の固定pickが無い日は buildHeadline にフォールバック） */
+/* 見出し選定ルールv2：朝に固定した headline_pick.json から見出しを組む（固定pickが無い日は自動選定に戻さず「準備中」表示にする。main側で処理） */
 function buildHeadlineFromPick(pick, races){
 const subChuo = groupHeadline(races.filter(r=>r.kind==="中央")).text;
 const subChiho = groupHeadline(races.filter(r=>r.kind==="地方")).text;
@@ -362,11 +365,12 @@ leadExtra:"見出し選定ルールv2では全レースが指数差3.0未満の�
 const pr = pick.race, ph = pick.headline || {};
 const gap = pr.score_gap!= null? Number(pr.score_gap).toFixed(2): "―";
 const feature = races.find(r=>String(r.id) === String(pr.race_id)) || null;
-const mainHtml = `<div class="hl-horse-line"><span class="hl-horse">◎${esc(pr.axis? pr.axis.name: "")}</span><span class="hl-tail">、揺るぎない軸か</span></div><div class="ami-band">指数差 <span class="big">${gap}</span> ― ${esc(ph.tier_label || "")}（Tier ${esc(ph.tier || "")}）／ 本日 <span class="big">${races.length}</span> 鞍を徹底攻略 ― 凍結モデル34.23の結論</div>`;
+const pickedTime = (pick.picked_at || "").slice(11,16);
+const mainHtml = `<div class="hl-horse-line"><span class="hl-horse">◎${esc(pr.axis? pr.axis.name: "")}</span><span class="hl-tail">、揺るぎない軸か</span></div><div class="ami-band"><span class="edition-badge">朝刊確定版${pickedTime? " " + pickedTime: ""}</span>指数差 <span class="big">${gap}</span> ― ${esc(ph.tier_label || "")}（Tier ${esc(ph.tier || "")}）／ 本日 <span class="big">${races.length}</span> 鞍を徹底攻略 ― 凍結モデル34.23の結論</div>`;
 const cautions = (ph.cautions || []).join(" ");
 return {kicker:"朝刊・予想号", stamp: ph.stamp || "筆頭軸", band:`【${pr.name}】${pr.course}${pr.race_no}R`, override:false, feature,
 mainHtml, subChuo, subChiho,
-leadExtra: cautions? `一面の看板は見出し選定ルールv2で朝に固定した（日中に指数が変動しても差し替えない）。${cautions}。`: "一面の看板は見出し選定ルールv2で朝に固定した（日中に指数が変動しても差し替えない）。"};
+leadExtra: (cautions? `一面の看板は見出し選定ルールv2で朝に固定した（日中に指数が変動しても差し替えない）。${cautions}。`: "一面の看板は見出し選定ルールv2で朝に固定した（日中に指数が変動しても差し替えない）。") + "記事と見出しの数値は朝刊確定時点の凍結値。馬柱は最新値で更新され、看板レースの◎の行には朝刊値と差分を併記する。"};
 }
 /* 印グリッド：本紙（本番）／純粋（検証中）／EV（検証中）を1表に統合 */
 function gridRows(r){
@@ -386,14 +390,21 @@ const h = r.all[no] || r.top5.find(x=>x.no===no) || {no, name:"馬番"+no};
 return {h, prod: (no in prodIdx)? MARKS[prodIdx[no]]: "", pure: (no in pureIdx)? MARKS[pureIdx[no]]: "", isEvTop:!!(evTop && evTop.no === no), isAxis: prodIdx[no] === 0};
 });
 }
-function markGrid(r, limit){
+function markGrid(r, limit, morning){
 const rows = gridRows(r);
 const use = limit? rows.slice(0, limit): rows;
 if (!use.length) return '<p class="muted">出走情報は集計前です</p>';
 const body = use.map(({h, prod, pure, isEvTop, isAxis})=>{
 const evCell = h.ev!= null? `${isEvTop? '<span class="star">☆</span>': ""}<span class="num">${Math.round(h.ev)}</span>`: "―";
 const fcls = (h.frame>=1 && h.frame<=8)? ` f${h.frame}`: "";
-return `<tr class="${isAxis?"axis":""}"><td class="waku num${fcls}">${h.frame?? "―"}</td><td class="no num">${h.no}</td><td class="nm">${esc(h.name)}</td><td class="mk p">${prod}</td><td class="mk s">${pure}</td><td class="ev">${evCell}</td><td class="jk">${esc(h.jockey||"")}</td><td class="sc num">${h.score!=null?Number(h.score).toFixed(2):"―"}</td><td class="od num">${h.odds!=null?Number(h.odds).toFixed(1):"―"}</td></tr>`;
+const scLive = h.score!=null?Number(h.score).toFixed(2):"―";
+const odLive = h.odds!=null?Number(h.odds).toFixed(1):"―";
+let scCell = scLive, odCell = odLive;
+if (morning && h.no === morning.no){
+if (morning.score!= null && h.score!= null){ const d = h.score - morning.score; scCell = `${scLive}<span class="morning">朝刊 ${Number(morning.score).toFixed(2)} <span class="${d<0?"down":d>0?"up":""}">(${d>0?"+":""}${d.toFixed(2)})</span></span>`;}
+if (morning.odds!= null && h.odds!= null){ const d = h.odds - morning.odds; odCell = `${odLive}<span class="morning">朝刊 ${Number(morning.odds).toFixed(1)}倍 <span class="${d>0?"up":d<0?"down":""}">(${d>0?"+":""}${d.toFixed(1)})</span></span>`;}
+}
+return `<tr class="${isAxis?"axis":""}"><td class="waku num${fcls}">${h.frame?? "―"}</td><td class="no num">${h.no}</td><td class="nm">${esc(h.name)}</td><td class="mk p">${prod}</td><td class="mk s">${pure}</td><td class="ev">${evCell}</td><td class="jk">${esc(h.jockey||"")}</td><td class="sc num">${scCell}</td><td class="od num">${odCell}</td></tr>`;
 }).join("");
 let note = "";
 if (r.pure && r.top5[0]){
@@ -426,15 +437,27 @@ const live = pool.filter(r=>!r.finished);
 const src = live.length? live: pool;
 return src.slice().sort((a,b)=>((b.confidence||0)-(a.confidence||0)) || (scoreGap(b)-scoreGap(a)))[0] || null;
 }
-function heroBlock(r){
+function heroBlock(r, morning){
 if (!r) return '<p class="muted" style="padding:6px 0">本日の対象レースがありません</p>';
 const axis = r.top5[0];
 return `<div class="hero">
 <div class="hero-band"><span class="h-tag">本日の主役</span><span class="h-race">${esc(r.course)}${r.raceNo}R ${esc(r.name)}</span><span class="h-when">${esc(r.kind)} ／ ${esc(r.postTime)}発走</span></div>
 ${axis? `<div class="hero-axis"><span class="mark">◎</span>${axis.no} ${esc(axis.name)} <span class="scorebox num">指数 ${axis.score!=null?Number(axis.score).toFixed(2):"―"} ／ 信頼度 ${r.confidence?? "―"}</span></div>`: ""}
 <div class="hero-meta">${esc(r.surface)}${r.distance?? ""}m ／ ${r.runners?? "―"}頭立て${r.weather? ` ／ 天候 ${esc(r.weather)}`: ""}${r.going? ` ／ 馬場 ${esc(r.going)}`: ""} ― 本命◎から3連複・3連単まで、本番モデルの買い目をこの一戦に集約する。</div>
-<div class="split"><div>${markGrid(r)}</div><div>${ticketsBlock(r)}</div></div>
+<div class="split"><div>${markGrid(r, undefined, morning)}</div><div>${ticketsBlock(r)}</div></div>
 </div>`;
+}
+/* ライブdata.jsonに看板レースが見つからない場合に、朝固定pickの凍結データだけで主役ブロックを組む（自動選定には絶対に戻さない） */
+function frozenHeroFromPick(pick){
+const pr = pick.race;
+const all = {}, top5 = [];
+if (pr.axis){ const h = {no: pr.axis.horse_no, name: pr.axis.name, jockey:"", odds: pr.axis.odds, score: pr.axis.score, frame: null, ofr: 1, ev: null}; all[h.no] = h; top5.push(h);}
+if (pr.second && (!pr.axis || pr.second.horse_no!== pr.axis.horse_no)){ const h = {no: pr.second.horse_no, name: pr.second.name, jockey:"", odds: pr.second.odds, score: pr.second.score, frame: null, ofr: null, ev: null}; if(!all[h.no]){ all[h.no] = h; top5.push(h);} }
+const pure = pr.pure_axis? (all[pr.pure_axis.horse_no] || {no: pr.pure_axis.horse_no, name: pr.axis? pr.axis.name: ""}): null;
+return {id: pr.race_id, kind: pr.kind || "", course: pr.course || "?", raceNo: pr.race_no, name: pr.name || "",
+postTime: pr.post_time || "", surface: pr.surface || "", distance: pr.distance_m, runners: pr.runner_count,
+weather:"", going:"", finished:false, confidence: pr.race_confidence_score, grade: pr.race_grade || "",
+top5, all, pure, tickets: pr.tickets? {lines: pr.tickets.lines || [], cost: pr.tickets.cost_yen}: null, finishes: null, settled: null, profit: null};
 }
 function subHeroBlock(r){
 const axis = r.top5[0];
@@ -521,11 +544,13 @@ $("#issueNoSide").textContent = `第${issueNo}号`;
 const prevDate = dates.filter(d=>d<raceDate).pop() || null;
 const yRows = prevDate? hist.filter(x=>x.date===prevDate && x.settlement_complete).map(x=>({kind: x.kind==="中央"||x.kind==="地方"? x.kind: inferKind(x), cost:x.cost, ret:x.all_bet_return, winHit:!!x.win_hit})): [];
 const yAll = yRows.length? {roi: (yRows.reduce((s,x)=>s+(x.cost||0),0) > 0)? yRows.reduce((s,x)=>s+(x.ret||0),0)/yRows.reduce((s,x)=>s+(x.cost||0),0)*100: null}: null;
-// 見出し：手動差し替え（override）＞ 朝固定pick（ルールv2・当日の日付が一致する場合）＞ 従来の自動生成
+// 見出し：手動差し替え（override）＞ 朝固定pick（ルールv2・当日の日付が一致する場合）。固定pickが無い日に自動選定へは絶対に戻さない（準備中表示にする）
 const ov = overrideJson? ( (overrideJson.overrides||{})[raceDate] || overrideJson[raceDate] || null): null;
+const hasPick = !!(pickJson && pickJson.race_date === raceDate);
 const hl = ov? buildHeadline(races, yAll, ov, dateLabel)
-: (pickJson && pickJson.race_date === raceDate)? buildHeadlineFromPick(pickJson, races)
-: buildHeadline(races, yAll, null, dateLabel);
+: hasPick? buildHeadlineFromPick(pickJson, races)
+: {kicker:"朝刊・予想号", stamp:"準備中", band:"本日の朝刊は準備中です", override:false, feature:null,
+mainHtml:`<div class="hl-bigtext">本日の朝刊は準備中です</div>`, subChuo:"", subChiho:"", leadExtra:""};
 $("#hlKicker").textContent = hl.kicker;
 $("#hlStamp").textContent = hl.stamp;
 $("#hlBand").textContent = hl.override? hl.band: hl.band;
@@ -533,16 +558,24 @@ $("#hlBandSub").textContent = hl.override? "": "馬玄データ解析社・特�
 $("#hlMain").innerHTML = hl.mainHtml;
 const nChuo = races.filter(r=>r.kind==="中央").length, nChiho = races.filter(r=>r.kind==="地方").length;
 $("#hlLead").textContent = `本日は中央${nChuo}鞍・地方${nChiho}鞍。凍結モデル34.23の軸と買い目を中央と地方に分けて一面に並べた。馬柱の「純粋」「EV」列はシャドウ検証中につき実運用外の参考表示（紺色の列）。${hl.leadExtra? " " + hl.leadExtra: ""}`;
-$("#subheads").innerHTML = hl.override
+$("#subheads").innerHTML = (!ov && !hasPick)? ""
+: hl.override
 ? `<tr><td class="tag chuo" style="background:var(--red)">特報</td><td>${esc(hl.sub)}</td></tr>`
 : `<tr><td class="tag chuo">中央</td><td>${esc(hl.subChuo)}</td></tr><tr><td class="tag chiho">地方</td><td>${esc(hl.subChiho)}</td></tr>`;
 // 勝負レース（主役＋中央・地方ピック）・昨日の成績
 const confTop = heroPick(races);
-const hero = hl.feature || confTop;
-const subHero = (confTop && hero && confTop !== hero)? confTop: null;
+const pickRaceMode = hasPick && pickJson.pick_mode === "race" && !!pickJson.race;
+let hero = null, subHero = null, morning = null;
+if (ov){ hero = hl.feature || confTop; subHero = (confTop && hero && confTop !== hero)? confTop: null; }
+else if (pickRaceMode){
+hero = hl.feature || frozenHeroFromPick(pickJson);
+subHero = (confTop && confTop !== hero)? confTop: null;
+if (hl.feature && pickJson.race.axis){ morning = {no: pickJson.race.axis.horse_no, score: pickJson.race.axis.score, odds: pickJson.race.axis.odds}; }
+}
+else if (hasPick){ hero = confTop; }
 const exclude = [hero, subHero].filter(Boolean);
-$("#heroWrap").innerHTML = heroBlock(hero) + (subHero? subHeroBlock(subHero): "");
-$("#picksWrap").innerHTML = pickBlock("中央", races, exclude) + pickBlock("地方", races, exclude);
+$("#heroWrap").innerHTML = hero? heroBlock(hero, morning) + (subHero? subHeroBlock(subHero): ""): '<p class="muted" style="padding:6px 0">本日の朝刊は準備中です</p>';
+$("#picksWrap").innerHTML = (ov || hasPick)? pickBlock("中央", races, exclude) + pickBlock("地方", races, exclude): "";
 const prevLabel = prevDate? (()=>{ const p=pD(prevDate); return p? `${p.mo}月${p.d}日`: prevDate;})(): "前日";
 $("#ydayWrap").innerHTML = ydayTable(yRows, prevLabel);
 // 全レース（中央／地方タブ）
@@ -558,7 +591,7 @@ document.querySelectorAll(".race-head").forEach(h=>h.addEventListener("click",()
 }
 tabsEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ tabsEl.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); renderKind(b.dataset.kind);}));
 if (kinds.length) renderKind(kinds[0]);
-$("#colophon").innerHTML = `馬玄新聞（BAGEN）予想号 ― 発行：馬玄データ解析社。本紙は公開データ（data.json）を読み込んで自動生成した表示専用紙面です。予測モデル「BAGEN 34.23 EXPERT」は完全凍結されており、本紙の表示ロジックからモデルへ影響することはありません。馬柱の純粋・EV列はシャドウ検証中の参考値で、実運用の買い目ではありません。データ生成時刻：${esc(data.generated_at || "―")} ／ <a href="verify.html">夜の検証号</a>で当日の答え合わせを行います。`;
+$("#colophon").innerHTML = `馬玄新聞（BAGEN）予想号 ― 発行：馬玄データ解析社。本紙は公開データ（data.json）を読み込んで自動生成した表示専用紙面です。予測モデル「BAGEN 34.23 EXPERT」は完全凍結されており、本紙の表示ロジックからモデルへ影響することはありません。馬柱の純粋・EV列はシャドウ検証中の参考値で、実運用の買い目ではありません。本紙の朝刊見出しは朝に確定し、日中は差し替えません。馬柱の指数・単勝は最新の公開データで更新され、看板レースの◎の行には朝刊確定時点の値と差分を併記しています。データ生成時刻：${esc(data.generated_at || "―")} ／ <a href="verify.html">夜の検証号</a>で当日の答え合わせを行います。`;
 loadArticle(raceDate, "morning");
 if (new URLSearchParams(location.search).get("autocapture") === "1") runCapture(true);
 }
