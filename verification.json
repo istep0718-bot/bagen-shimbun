@@ -1,11 +1,11 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-11T15:13:47+09:00",
+  "verified_at": "2026-12-11T22:06:12+09:00",
   "race_date": "2026-12-11",
-  "history_updated_at": "2026-12-11T15:01:09.476489+09:00",
+  "history_updated_at": "2026-12-11T22:00:59.117613+09:00",
   "rule": "v2",
-  "verification_status": "pending",
-  "include_in_headline_stats": false,
+  "verification_status": "settled",
+  "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
     "race_id": "202646121102",
@@ -22,33 +22,87 @@
     "suggested_title": "【筆頭軸】金沢2R C28 ◎イリノセラビア、指数差10.35で抜けた評価（低配当注意）",
     "cautions": [
       "単勝1.0倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+    ],
+    "tickets_lines": [
+      "単勝 5 (200円)",
+      "馬連 3-5 (200円)",
+      "馬連 2-5 (300円)",
+      "3連複 2-3-5 (400円)",
+      "3連複 3-4-5 (200円)",
+      "ワイド 4-5 (100円)",
+      "3連単 5→4→3 (100円)"
     ]
   },
   "result": {
-    "is_finished": false,
-    "settlement_complete": false,
-    "payout_confirmed": false,
-    "settlement_status": "結果精算待ち",
-    "result_finishes": [],
-    "note": "夜刊照合時点で未確定（発走前または払戻未確認）のため答え合わせ持ち越し"
+    "settlement_status": "払戻確認済み・精算完了",
+    "axis_finish_rank": 1,
+    "top3": [
+      {
+        "rank": 1,
+        "horse_no": 5,
+        "name": "イリノセラビア"
+      },
+      {
+        "rank": 2,
+        "horse_no": 4,
+        "name": "メイショウバリスタ"
+      },
+      {
+        "rank": 3,
+        "horse_no": 2,
+        "name": "スカイプレリュード"
+      }
+    ],
+    "cost_yen": 1500,
+    "all_bet_return_yen": 1720,
+    "race_profit_yen": 220,
+    "roi_pct": 114.7,
+    "win_hit": true,
+    "win_return_yen": 220,
+    "settled_line_count": 7,
+    "hit_line_count": 3,
+    "hit_lines": [
+      {
+        "label": "単勝 5 (200円)",
+        "type": "win",
+        "stake_yen": 200,
+        "return_yen": 220,
+        "payout_per_100": 110
+      },
+      {
+        "label": "馬連 4-5 (300円)",
+        "type": "quinella",
+        "stake_yen": 300,
+        "return_yen": 1320,
+        "payout_per_100": 440
+      },
+      {
+        "label": "ワイド 2-5 (100円)",
+        "type": "wide",
+        "stake_yen": 100,
+        "return_yen": 180,
+        "payout_per_100": 180
+      }
+    ],
+    "ticket_consistency": "differs_from_morning_pick"
   },
   "evaluation": {
-    "axis_eval": "未確定",
-    "ticket_eval": "未確定",
-    "overall_verdict": "夜刊照合時点で未確定（発走前または払戻未確認）のため答え合わせ持ち越し"
+    "axis_eval": "1着",
+    "ticket_eval": "黒字",
+    "overall_verdict": "完全的中（軸1着・買い目黒字）"
   },
-  "evening_headline_suggestion": "朝の看板 金沢2R C28（◎イリノセラビア）は夜刊時点で未確定 ― 確定後に答え合わせ",
+  "evening_headline_suggestion": "◎イリノセラビア、1着で買い目も+220円（回収率114.7%） ― 金沢2R C28",
   "day_summary_reference": {
     "race_date": "2026-12-11",
     "total_races_in_history": 47,
-    "settled_races": 15,
-    "unsettled_or_cancelled_races": 32,
-    "total_cost_yen": 22900,
-    "total_return_yen": 23170,
-    "total_profit_yen": 270,
-    "roi_pct": 101.2,
-    "axis_win_hits": 8,
-    "axis_top3_hits": 10,
-    "axis_top3_rate_pct": 66.7
+    "settled_races": 47,
+    "unsettled_or_cancelled_races": 0,
+    "total_cost_yen": 72900,
+    "total_return_yen": 92630,
+    "total_profit_yen": 19730,
+    "roi_pct": 127.1,
+    "axis_win_hits": 27,
+    "axis_top3_hits": 38,
+    "axis_top3_rate_pct": 80.9
   }
 }
