@@ -2,7 +2,7 @@ name: publish-shimbun
 
 on:
   schedule:
-    - cron: '0 23 * * *'   # 朝刊 08:00 JST
+    - cron: '7 23 * * *'   # 朝刊 08:00 JST
     - cron: '52 12 * * *'  # 夜刊 21:52 JST
   workflow_dispatch:
     inputs:
@@ -36,7 +36,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "0 23 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "7 23 * * *" ]; then
             echo "mode=morning" >> "$GITHUB_OUTPUT"
           else
             echo "mode=evening" >> "$GITHUB_OUTPUT"
