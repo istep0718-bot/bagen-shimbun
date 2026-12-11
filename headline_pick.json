@@ -2,8 +2,8 @@
   "schema_version": "headline_pick.v2",
   "rule": "v2",
   "race_date": "2026-12-11",
-  "data_generated_at": "2026-12-11T08:31:01.230114+09:00",
-  "picked_at": "2026-12-11T08:56:03+09:00",
+  "data_generated_at": "2026-12-11T09:01:14.091970+09:00",
+  "picked_at": "2026-12-11T09:19:17+09:00",
   "pick_mode": "race",
   "headline": {
     "tier": "S",
@@ -70,7 +70,7 @@
   "featured_chuo_note": null,
   "selection_summary": {
     "total_races": 47,
-    "eligible_races_gap_ge_3": 18,
+    "eligible_races_gap_ge_3": 16,
     "candidates_top": [
       {
         "race_id": "202646121102",
@@ -129,14 +129,14 @@
         "tier": "A"
       },
       {
-        "race_id": "202650121102",
+        "race_id": "202650121106",
         "kind": "地方",
-        "race_label": "園田2R C2三",
-        "axis_no": 7,
-        "axis_name": "タマゴ",
-        "axis_odds": 1.6,
-        "score_gap": 6.14,
-        "race_confidence_score": 75.0,
+        "race_label": "園田6R 2歳未勝利",
+        "axis_no": 10,
+        "axis_name": "コーズマツリ",
+        "axis_odds": 3.0,
+        "score_gap": 5.05,
+        "race_confidence_score": 80.0,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
