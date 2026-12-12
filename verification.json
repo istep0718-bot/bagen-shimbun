@@ -1,36 +1,36 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-11T22:06:12+09:00",
-  "race_date": "2026-12-11",
-  "history_updated_at": "2026-12-11T22:00:59.117613+09:00",
+  "verified_at": "2026-12-12T21:38:56+09:00",
+  "race_date": "2026-12-12",
+  "history_updated_at": "2026-12-12T21:30:46.293314+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202646121102",
-    "race_label": "金沢2R C28",
+    "race_id": "202655121207",
+    "race_label": "佐賀7R C2ー3組",
     "kind": "地方",
-    "axis_no": 5,
-    "axis_name": "イリノセラビア",
-    "axis_score": 24.5,
-    "axis_odds": 1.0,
-    "score_gap": 10.35,
-    "race_confidence_score": 70.0,
+    "axis_no": 9,
+    "axis_name": "ダイメイミラクル",
+    "axis_score": 30.37,
+    "axis_odds": 1.1,
+    "score_gap": 13.82,
+    "race_confidence_score": 80.0,
     "tier": "S",
     "stamp": "筆頭軸",
-    "suggested_title": "【筆頭軸】金沢2R C28 ◎イリノセラビア、指数差10.35で抜けた評価（低配当注意）",
+    "suggested_title": "【筆頭軸】佐賀7R C2ー3組 ◎ダイメイミラクル、指数差13.82で抜けた評価（低配当注意）",
     "cautions": [
-      "単勝1.0倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+      "単勝1.1倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
     ],
     "tickets_lines": [
-      "単勝 5 (200円)",
-      "馬連 3-5 (200円)",
-      "馬連 2-5 (300円)",
-      "3連複 2-3-5 (400円)",
-      "3連複 3-4-5 (200円)",
-      "ワイド 4-5 (100円)",
-      "3連単 5→4→3 (100円)"
+      "単勝 9 (200円)",
+      "馬連 6-9 (200円)",
+      "馬連 7-9 (300円)",
+      "3連複 6-7-9 (400円)",
+      "3連複 3-6-9 (200円)",
+      "ワイド 3-9 (100円)",
+      "3連単 9→3→6 (100円)"
     ]
   },
   "result": {
@@ -39,70 +39,56 @@
     "top3": [
       {
         "rank": 1,
-        "horse_no": 5,
-        "name": "イリノセラビア"
+        "horse_no": 9,
+        "name": "ダイメイミラクル"
       },
       {
         "rank": 2,
-        "horse_no": 4,
-        "name": "メイショウバリスタ"
+        "horse_no": 8,
+        "name": "オグリマックイーン"
       },
       {
         "rank": 3,
-        "horse_no": 2,
-        "name": "スカイプレリュード"
+        "horse_no": 1,
+        "name": "サンライズグレート"
       }
     ],
     "cost_yen": 1500,
-    "all_bet_return_yen": 1720,
-    "race_profit_yen": 220,
-    "roi_pct": 114.7,
+    "all_bet_return_yen": 220,
+    "race_profit_yen": -1280,
+    "roi_pct": 14.7,
     "win_hit": true,
     "win_return_yen": 220,
     "settled_line_count": 7,
-    "hit_line_count": 3,
+    "hit_line_count": 1,
     "hit_lines": [
       {
-        "label": "単勝 5 (200円)",
+        "label": "単勝 9 (200円)",
         "type": "win",
         "stake_yen": 200,
         "return_yen": 220,
         "payout_per_100": 110
-      },
-      {
-        "label": "馬連 4-5 (300円)",
-        "type": "quinella",
-        "stake_yen": 300,
-        "return_yen": 1320,
-        "payout_per_100": 440
-      },
-      {
-        "label": "ワイド 2-5 (100円)",
-        "type": "wide",
-        "stake_yen": 100,
-        "return_yen": 180,
-        "payout_per_100": 180
       }
     ],
-    "ticket_consistency": "differs_from_morning_pick"
+    "ticket_consistency": "matched"
   },
   "evaluation": {
     "axis_eval": "1着",
-    "ticket_eval": "黒字",
-    "overall_verdict": "完全的中（軸1着・買い目黒字）"
+    "ticket_eval": "赤字（一部的中）",
+    "overall_verdict": "軸的中・収支赤字（取りこぼし）"
   },
-  "evening_headline_suggestion": "◎イリノセラビア、1着で買い目も+220円（回収率114.7%） ― 金沢2R C28",
+  "evening_headline_suggestion": "◎ダイメイミラクル、1着も買い目は−1,280円（回収率14.7%） ― 佐賀7R C2ー3組、取りこぼし",
   "day_summary_reference": {
-    "race_date": "2026-12-11",
-    "total_races_in_history": 47,
-    "settled_races": 47,
+    "race_date": "2026-12-12",
+    "total_races_in_history": 72,
+    "settled_races": 72,
     "unsettled_or_cancelled_races": 0,
-    "total_cost_yen": 72900,
-    "total_return_yen": 92630,
-    "total_profit_yen": 19730,
-    "roi_pct": 127.1,
-    "axis_win_hits": 27,
-    "axis_top3_hits": 38,
-    "axis_top3_rate_pct": 80.9
+    "total_cost_yen": 109200,
+    "total_return_yen": 118910,
+    "total_profit_yen": 9710,
+    "roi_pct": 108.9,
+    "axis_win_hits": 14,
+    "axis_top3_hits": 31,
+    "axis_top3_rate_pct": 43.1
   }
 }
