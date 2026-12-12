@@ -2,8 +2,8 @@
   "schema_version": "headline_pick.v2",
   "rule": "v2",
   "race_date": "2026-12-12",
-  "data_generated_at": "2026-12-12T08:31:01.592233+09:00",
-  "picked_at": "2026-12-12T08:39:02+09:00",
+  "data_generated_at": "2026-12-12T21:01:16.868078+09:00",
+  "picked_at": "2026-12-12T21:16:57+09:00",
   "pick_mode": "race",
   "headline": {
     "tier": "S",
@@ -15,10 +15,10 @@
     "grade_caution": false,
     "pure_mismatch_caution": false,
     "cautions": [
-      "単勝1.4倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+      "単勝1.1倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
     ],
-    "selection_reason": "Tier S（断然・筆頭軸） / 指数差11.10",
-    "suggested_title": "【筆頭軸】佐賀7R C2ー3組 ◎ダイメイミラクル、指数差11.10で抜けた評価（低配当注意）"
+    "selection_reason": "Tier S（断然・筆頭軸） / 指数差13.82",
+    "suggested_title": "【筆頭軸】佐賀7R C2ー3組 ◎ダイメイミラクル、指数差13.82で抜けた評価（低配当注意）"
   },
   "race": {
     "race_id": "202655121207",
@@ -30,23 +30,23 @@
     "surface": "ダート",
     "distance_m": 1300,
     "runner_count": 10,
-    "race_confidence_score": 96.0,
+    "race_confidence_score": 80.0,
     "race_grade": "注目レース",
     "is_featured_race": false,
     "feature_priority_v2": 0,
-    "score_gap": 11.1,
+    "score_gap": 13.82,
     "axis": {
       "horse_no": 9,
       "name": "ダイメイミラクル",
-      "score": 28.66,
-      "odds": 1.4,
+      "score": 30.37,
+      "odds": 1.1,
       "odds_free_rank": 1
     },
     "second": {
-      "horse_no": 3,
-      "name": "ブリージョドラード",
-      "score": 17.56,
-      "odds": 7.4
+      "horse_no": 6,
+      "name": "アイアムイブシギン",
+      "score": 16.55,
+      "odds": 5.9
     },
     "pure_axis": {
       "horse_no": 9,
@@ -58,12 +58,12 @@
       "cost_yen": 1500,
       "lines": [
         "単勝 9 (200円)",
-        "馬連 3-9 (200円)",
-        "馬連 6-9 (300円)",
-        "3連複 3-6-9 (400円)",
-        "3連複 3-7-9 (200円)",
-        "ワイド 7-9 (100円)",
-        "3連単 9→7→3 (100円)"
+        "馬連 6-9 (200円)",
+        "馬連 7-9 (300円)",
+        "3連複 6-7-9 (400円)",
+        "3連複 3-6-9 (200円)",
+        "ワイド 3-9 (100円)",
+        "3連単 9→3→6 (100円)"
       ]
     }
   },
@@ -73,12 +73,12 @@
     "axis_no": 4,
     "axis_name": "ビンチャリ",
     "score_gap": 0.14,
-    "race_confidence_score": 85.0,
+    "race_confidence_score": 82.9,
     "note": "指数差0.14（下限3.0未満の接戦）のため一面看板は見送り、別枠で注目戦として掲載"
   },
   "selection_summary": {
     "total_races": 72,
-    "eligible_races_gap_ge_3": 14,
+    "eligible_races_gap_ge_3": 15,
     "candidates_top": [
       {
         "race_id": "202655121207",
@@ -86,37 +86,23 @@
         "race_label": "佐賀7R C2ー3組",
         "axis_no": 9,
         "axis_name": "ダイメイミラクル",
-        "axis_odds": 1.4,
-        "score_gap": 11.1,
-        "race_confidence_score": 96.0,
+        "axis_odds": 1.1,
+        "score_gap": 13.82,
+        "race_confidence_score": 80.0,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "S"
       },
       {
-        "race_id": "202654121206",
+        "race_id": "202655121201",
         "kind": "地方",
-        "race_label": "高知6R C1ー6",
-        "axis_no": 2,
-        "axis_name": "ウォーターハウス",
-        "axis_odds": 2.0,
-        "score_gap": 10.64,
-        "race_confidence_score": 89.2,
-        "race_grade": "注目レース",
-        "pure_axis_match": true,
-        "feature_priority_v2": 0,
-        "tier": "S"
-      },
-      {
-        "race_id": "202654121205",
-        "kind": "地方",
-        "race_label": "高知5R C3ー3",
-        "axis_no": 1,
-        "axis_name": "スマイルガーデン",
-        "axis_odds": 1.0,
-        "score_gap": 7.79,
-        "race_confidence_score": 87.4,
+        "race_label": "佐賀1R 2歳ー8組",
+        "axis_no": 4,
+        "axis_name": "コメットテソーロ",
+        "axis_odds": 1.2,
+        "score_gap": 9.31,
+        "race_confidence_score": 82.0,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
@@ -128,27 +114,41 @@
         "race_label": "佐賀10R AIさがのうまこ賞(B)",
         "axis_no": 2,
         "axis_name": "ラブミーナッソー",
-        "axis_odds": 1.6,
-        "score_gap": 5.1,
-        "race_confidence_score": 97.8,
+        "axis_odds": 1.2,
+        "score_gap": 8.8,
+        "race_confidence_score": 83.9,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "A"
       },
       {
-        "race_id": "202607040310",
-        "kind": "中央",
-        "race_label": "中京10R 一宮特別",
-        "axis_no": 5,
-        "axis_name": "ビップヴォルフ",
-        "axis_odds": 23.2,
-        "score_gap": 4.07,
-        "race_confidence_score": 71.5,
-        "race_grade": "データ不足・様子見",
+        "race_id": "202655121202",
+        "kind": "地方",
+        "race_label": "佐賀2R 2歳ー6組",
+        "axis_no": 1,
+        "axis_name": "ジュノーテソーロ",
+        "axis_odds": 1.1,
+        "score_gap": 6.74,
+        "race_confidence_score": 80.7,
+        "race_grade": "注目レース",
         "pure_axis_match": true,
-        "feature_priority_v2": 2,
-        "tier": "B"
+        "feature_priority_v2": 0,
+        "tier": "A"
+      },
+      {
+        "race_id": "202654121204",
+        "kind": "地方",
+        "race_label": "高知4R C3ー4",
+        "axis_no": 6,
+        "axis_name": "テイオームサシ",
+        "axis_odds": 1.5,
+        "score_gap": 5.72,
+        "race_confidence_score": 80.5,
+        "race_grade": "注目レース",
+        "pure_axis_match": true,
+        "feature_priority_v2": 0,
+        "tier": "A"
       }
     ]
   }
