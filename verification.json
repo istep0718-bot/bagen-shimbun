@@ -1,36 +1,36 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-13T13:51:07+09:00",
+  "verified_at": "2026-12-13T22:13:59+09:00",
   "race_date": "2026-12-13",
-  "history_updated_at": "2026-12-13T13:31:05.357265+09:00",
+  "history_updated_at": "2026-12-13T22:01:10.457648+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202646121301",
-    "race_label": "金沢1R 大夢の初金沢記念(C1)",
+    "race_id": "202646121305",
+    "race_label": "金沢5R B29",
     "kind": "地方",
     "axis_no": 1,
-    "axis_name": "オニノウタゲ",
-    "axis_score": 23.77,
-    "axis_odds": 1.2,
-    "score_gap": 10.13,
-    "race_confidence_score": 89.3,
+    "axis_name": "ワカムシャ",
+    "axis_score": 32.13,
+    "axis_odds": 1.1,
+    "score_gap": 18.7,
+    "race_confidence_score": 72.2,
     "tier": "S",
     "stamp": "筆頭軸",
-    "suggested_title": "【筆頭軸】金沢1R 大夢の初金沢記念(C1) ◎オニノウタゲ、指数差10.13で抜けた評価（低配当注意）",
+    "suggested_title": "【筆頭軸】金沢5R B29 ◎ワカムシャ、指数差18.70で抜けた評価（低配当注意）",
     "cautions": [
-      "単勝1.2倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+      "単勝1.1倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
     ],
     "tickets_lines": [
       "単勝 1 (200円)",
       "馬連 1-3 (200円)",
       "馬連 1-6 (300円)",
       "3連複 1-3-6 (400円)",
-      "3連複 1-3-4 (200円)",
-      "ワイド 1-4 (100円)",
-      "3連単 1→4→3 (100円)"
+      "3連複 1-3-9 (200円)",
+      "ワイド 1-9 (100円)",
+      "3連単 1→9→3 (100円)"
     ]
   },
   "result": {
@@ -40,69 +40,62 @@
       {
         "rank": 1,
         "horse_no": 1,
-        "name": "オニノウタゲ"
+        "name": "ワカムシャ"
       },
       {
         "rank": 2,
-        "horse_no": 3,
-        "name": "ダイバーシティ"
+        "horse_no": 9,
+        "name": "アルマイナンナ"
       },
       {
         "rank": 3,
-        "horse_no": 4,
-        "name": "アマソナ"
+        "horse_no": 8,
+        "name": "オーデンオパール"
       }
     ],
     "cost_yen": 1500,
-    "all_bet_return_yen": 1380,
-    "race_profit_yen": -120,
-    "roi_pct": 92.0,
+    "all_bet_return_yen": 590,
+    "race_profit_yen": -910,
+    "roi_pct": 39.3,
     "win_hit": true,
-    "win_return_yen": 320,
+    "win_return_yen": 220,
     "settled_line_count": 7,
-    "hit_line_count": 3,
+    "hit_line_count": 2,
     "hit_lines": [
       {
         "label": "単勝 1 (200円)",
         "type": "win",
         "stake_yen": 200,
-        "return_yen": 320,
-        "payout_per_100": 160
+        "return_yen": 220,
+        "payout_per_100": 110
       },
       {
-        "label": "馬連 1-3 (300円)",
-        "type": "quinella",
-        "stake_yen": 300,
-        "return_yen": 840,
-        "payout_per_100": 280
-      },
-      {
-        "label": "ワイド 1-4 (100円)",
+        "label": "ワイド 1-9 (100円)",
         "type": "wide",
         "stake_yen": 100,
-        "return_yen": 220,
-        "payout_per_100": 220
+        "return_yen": 370,
+        "payout_per_100": 370
       }
     ],
-    "ticket_consistency": "differs_from_morning_pick"
+    "ticket_consistency": "matched"
   },
   "evaluation": {
     "axis_eval": "1着",
     "ticket_eval": "赤字（一部的中）",
     "overall_verdict": "軸的中・収支赤字（取りこぼし）"
   },
-  "evening_headline_suggestion": "◎オニノウタゲ、1着も買い目は−120円（回収率92.0%） ― 金沢1R 大夢の初金沢記念(C1)、取りこぼし",
+  "evening_headline_suggestion": "◎ワカムシャ、1着も買い目は−910円（回収率39.3%） ― 金沢5R B29、取りこぼし",
   "day_summary_reference": {
     "race_date": "2026-12-13",
     "total_races_in_history": 80,
-    "settled_races": 22,
-    "unsettled_or_cancelled_races": 58,
-    "total_cost_yen": 33000,
-    "total_return_yen": 1720,
-    "total_profit_yen": -31280,
-    "roi_pct": 5.2,
-    "axis_win_hits": 2,
-    "axis_top3_hits": 8,
-    "axis_top3_rate_pct": 36.4
+    "settled_races": 80,
+    "unsettled_or_cancelled_races": 0,
+    "total_cost_yen": 122400,
+    "total_return_yen": 52470,
+    "total_profit_yen": -69930,
+    "roi_pct": 42.9,
+    "axis_win_hits": 22,
+    "axis_top3_hits": 44,
+    "axis_top3_rate_pct": 55.0
   }
 }
