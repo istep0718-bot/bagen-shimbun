@@ -173,6 +173,7 @@ def central_turf_caution(data: Dict[str, Any], races: List[Dict[str, Any]]) -> s
     if super_turf:
         names = "、".join(f"{r.get('course')}{r.get('race_no')}R" for r in super_turf[:3])
         txt += f"{names}の「超おすすめ」表示も、中央芝では過去実績が低調なため「モデル上位（低信頼度注意）」と読み替えてほしい。"
+        txt += "別枠検証として、中央芝154Rで回収率97.4%だった市場ベース参考買い目（1人気軸－2〜6人気相手の3連複10点）も本家サイトに併記している。本番買い目とは別枠で、利益保証はない。"
     txt += "本番34.23は凍結のまま、これは表示上の警告であり買い目の変更ではない。"
     return txt
 
