@@ -321,6 +321,8 @@ def write_verify_slim(history: Any) -> None:
             out[str(s.get("race_id") or len(out))] = rec
         payload = {"updated_at": (history or {}).get("updated_at"), "snapshots": out}
         (ROOT / "verify_slim.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        # Actionsのcommit対象はdaily_article.json等に限られるため、同じ抜粋をそこにも同梱する
+        d = load_daily_article(); d["verify_slim"] = payload; save_daily_article(d)
         print(f"verify_slim.json written: {len(out)} races, dates={dates}")
     except Exception as e:
         print(f"verify_slim write failed (continuing): {e}", file=sys.stderr)

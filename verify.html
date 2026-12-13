@@ -331,7 +331,8 @@ $("#articleWrap").style.display = "block";
 }
 async function main(){
 let hist = null;
-try{ const r = await fetch("verify_slim.json" + cacheBust()); if (r.ok) hist = await r.json(); }catch(e){}
+try{ const r = await fetch("daily_article.json" + cacheBust()); if (r.ok){ const j = await r.json(); if (j && j.verify_slim) hist = j.verify_slim; } }catch(e){}
+if (!hist){ try{ const r = await fetch("verify_slim.json" + cacheBust()); if (r.ok) hist = await r.json(); }catch(e){} }
 if (!hist) hist = await fetch(DATA_BASE + "history.json" + cacheBust()).then(r=>{ if(!r.ok) throw new Error("history.json取得失敗"); return r.json();});
 let forecast = null, overrideJson = null, verification = null;
 /* data.json(18MB)は読まない。朝刊トップ照合はverification.jsonを使う */
