@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{
 --paper:#E9E0C8; --paper-plate:#FBF3DF; --ink:#191919; --ink2:#3B3B38;
@@ -214,7 +215,7 @@ body{background:#fff;}
 <div class="toolstrip">
 <span class="t-label">馬玄新聞</span>
 <button id="btnPng" type="button">誌面PNGを保存</button>
-<button id="btnPdf" type="button">PDF・印刷</button>
+<button id="btnPdf" type="button">PDFを保存</button>
 <span class="sp"></span>
 <a href="verify.html">夜の検証号 →</a>
 </div>
@@ -618,9 +619,24 @@ $("#colophon").innerHTML = `馬玄新聞（BAGEN）予想号 ― 発行：馬玄
 loadArticle(raceDate, "morning");
 if (new URLSearchParams(location.search).get("autocapture") === "1") runCapture(true);
 }
-function downloadCanvas(canvas, name){
-const a = document.createElement("a");
-a.download = name; a.href = canvas.toDataURL("image/png"); a.click();
+async function downloadCanvas(canvas, name){
+/* iPhone Safari対策: 非同期生成後の a.download は効かない。
+   共有シート（写真に保存）→ ダメなら画像オーバーレイで長押し保存。 */
+try{
+const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+if (blob && navigator.canShare){
+const file = new File([blob], name, {type:"image/png"});
+if (navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:name}); return; }
+}
+}catch(e){ if (e && e.name === "AbortError") return; }
+const url = canvas.toDataURL("image/png");
+const ov = document.createElement("div");
+ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);overflow:auto;padding:16px;text-align:center";
+ov.innerHTML = '<div style="color:#fff;font-weight:700;margin:8px 0 12px">画像を長押しして「写真に追加」で保存してください</div>' +
+'<img alt="誌面" style="max-width:100%;height:auto;background:#E9E0C8" src="' + url + '">' +
+'<div style="margin:14px 0"><button type="button" style="font-size:16px;padding:10px 28px;border-radius:8px;border:0">閉じる</button></div>';
+ov.querySelector("button").addEventListener("click", ()=>ov.remove());
+document.body.appendChild(ov);
 }
 async function runCapture(report){
 const el = document.querySelector("#frontpage");
@@ -637,7 +653,28 @@ downloadCanvas(canvas, "bagen-newspaper-yosou.png");
 }
 }
 document.querySelector("#btnPng").addEventListener("click", ()=>runCapture(false));
-document.querySelector("#btnPdf").addEventListener("click", ()=>window.print());
+
+async function runPdf(){
+const el = document.querySelector("#frontpage");
+if (typeof html2canvas!== "function" || !window.jspdf){ window.print(); return; }
+const canvas = await html2canvas(el, {scale:2, backgroundColor:"#E9E0C8", useCORS:true, logging:false});
+const img = canvas.toDataURL("image/jpeg", 0.92);
+const { jsPDF } = window.jspdf;
+const pdf = new jsPDF({unit:"px", format:[canvas.width/2, canvas.height/2], hotfix:"px_scaling"});
+pdf.addImage(img, "JPEG", 0, 0, canvas.width/2, canvas.height/2);
+const name = document.title.includes("検証")? "bagen-newspaper-kensho.pdf": "bagen-newspaper-yosou.pdf";
+try{
+const blob = pdf.output("blob");
+if (navigator.canShare){
+const file = new File([blob], name, {type:"application/pdf"});
+if (navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:name}); return; }
+}
+const a = document.createElement("a");
+a.download = name; a.href = URL.createObjectURL(blob); a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}catch(e){ if (!(e && e.name === "AbortError")) window.print(); }
+}
+document.querySelector("#btnPdf").addEventListener("click", ()=>runPdf());
 main().catch(e=>{
 $("#raceList").innerHTML = `<div class="err">データの取得に失敗しました：${esc(e.message)}。通信環境を確認して再読み込みしてください。</div>`;
 $("#hlKicker").textContent = "発行できませんでした";

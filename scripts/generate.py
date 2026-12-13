@@ -296,6 +296,35 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
     return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
 
+
+def write_verify_slim(history: Any) -> None:
+    """夜号表示用の軽量履歴（直近3日分・必要項目のみ）。
+    history.json 本体は約49MBありスマホで開けないため、表示専用の抜粋を作る。"""
+    try:
+        snaps = history_snapshots(history)
+        dates = sorted({s.get("date") for s in snaps if s.get("date")})[-3:]
+        keep = ("date","kind","course","race_no","name","post_time","settlement_complete",
+                "cost","all_bet_return","race_profit","win_hit","result_finishes",
+                "settled_lines","post_odds")
+        out = {}
+        for s in snaps:
+            if s.get("date") not in dates:
+                continue
+            fp = s.get("frozen_prediction") or {}
+            rec = {k: s.get(k) for k in keep}
+            rec["last_top6"] = [{"horse_no": x.get("horse_no"), "form_score": x.get("form_score")}
+                                for x in (s.get("last_top6") or []) if isinstance(x, dict)]
+            rec["frozen_prediction"] = {
+                "top5": [{"horse_no": x.get("horse_no"), "name": x.get("name")} for x in (fp.get("top5") or [])],
+                "all_horses": [{"horse_no": x.get("horse_no"), "name": x.get("name")} for x in (fp.get("all_horses") or [])],
+            }
+            out[str(s.get("race_id") or len(out))] = rec
+        payload = {"updated_at": (history or {}).get("updated_at"), "snapshots": out}
+        (ROOT / "verify_slim.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        print(f"verify_slim.json written: {len(out)} races, dates={dates}")
+    except Exception as e:
+        print(f"verify_slim write failed (continuing): {e}", file=sys.stderr)
+
 def run_morning() -> int:
     today = today_jst()
     no_wait = os.environ.get("SHIMBUN_NO_WAIT") == "1"
@@ -336,6 +365,7 @@ def run_morning() -> int:
     except Exception as e:
         print(f"history.json fetch failed (continuing without it): {e}", file=sys.stderr)
         history = {}
+    write_verify_slim(history)
     article = build_morning_article(pick, data, history)
     set_article(today, "morning", article)
     print(f"morning published: {article['title']}")
@@ -458,6 +488,7 @@ def run_evening() -> int:
     if r.returncode != 0:
         print("verify_evening.py failed:", r.stdout, r.stderr, file=sys.stderr)
         return 1
+    write_verify_slim(history)
     v = json.loads((ROOT / "verification.json").read_text(encoding="utf-8"))
     article = build_evening_article(v, history, pick)
     set_article(today, "evening", article)
