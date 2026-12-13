@@ -182,6 +182,10 @@ table.yday td.roi.hot{color:var(--red);}
 .article .a-lead{font-weight:700; font-size:13px; line-height:1.75; margin-top:4px;}
 .article .a-body p{font-size:12.8px; line-height:1.85; margin-top:6px; text-indent:1em; text-align:justify;}
 .article .a-meta{font-size:10.5px; color:var(--ink2); margin-top:6px; text-align:right;}
+.risk-badge{display:inline-block; border:1.5px solid var(--red); color:var(--red); font-weight:900; font-size:10.5px; padding:0 5px; margin:2px 3px 2px 0; background:#fff8f0;}
+.risk-line{font-size:11.5px; font-weight:700; color:var(--red); line-height:1.6; margin:3px 0;}
+.transparency{border:2px solid var(--red); padding:7px 10px; font-size:11.5px; line-height:1.75; margin-top:16px; background:#fff8f0;}
+.transparency-title{font-weight:900; color:var(--red); margin-right:6px;}
 .disclaimer{border:1.5px solid var(--ink); padding:6px 9px; font-size:11px; line-height:1.75; margin-top:16px;}
 .disclaimer-title{font-weight:900; color:var(--red); margin-right:6px;}
 .colophon{border-top:5px double var(--ink); margin-top:10px; padding-top:5px; font-size:10.5px; color:var(--ink2); line-height:1.6;}
@@ -269,6 +273,7 @@ body{background:#fff;}
 <div class="tabs" id="kindTabs"></div>
 <div id="raceList"><div class="loading">紙面を印刷中…（データ取得中）</div></div>
 
+<div class="transparency" id="transparency"><span class="transparency-title">【条件別リスク・透明性】</span><span id="transparencyBody">中央芝は本モデルの低回収ゾーンです。集計を読み込んでいます。</span></div>
 <div class="disclaimer"><span class="disclaimer-title">【ご注意・免責】</span>本紙に掲載する内容は、公開データに基づく「予想」および個人の見解であり、的中や利益を保証するものではありません。馬券の購入は、ご自身の判断と責任において行ってください。シャドウ検証の数値は検証中の参考値であり、実運用を推奨するものではありません。</div>
 <footer class="colophon" id="colophon"></footer>
 </div>
@@ -318,6 +323,16 @@ function isSpecial(r){
 return /(記念|ステークス|カップ|賞)$/.test(r.name || "") &&!/組$/.test(r.name || "");
 }
 function scoreGap(r){ return (r.top5.length >= 2 && r.top5[0].score!= null && r.top5[1].score!= null)? (r.top5[0].score - r.top5[1].score): -Infinity;}
+function isCentralTurf(r){ return r && r.kind==="中央" && r.surface==="芝"; }
+function riskBadges(r){
+if (!isCentralTurf(r)) return "";
+const b=["中央芝・低回収ゾーン要注意"];
+if ((r.runners||0) >= 13) b.push("13頭以上・要注意");
+if ((r.distance||0) >= 2000) b.push("2000m以上・低回収帯");
+if ((r.distance||0) > 0 && r.distance <= 1400) b.push("1400m以下・低回収帯");
+if (r.grade === "超おすすめ") b.push("モデル上位表示（中央芝では低信頼度注意）");
+return `<div class="risk-line">${b.map(x=>`<span class="risk-badge">${esc(x)}</span>`).join("")}</div>`;
+}
 function groupHeadline(races){
 const sp = races.filter(isSpecial);
 if (sp.length){ const r = sp.slice().sort((a,b)=>(b.confidence||0)-(a.confidence||0))[0]; return {type:"special", race:r, text:`看板は${r.course}${r.raceNo}R ${r.name} ◎${r.top5[0]?.name?? ""}`};}
@@ -444,7 +459,7 @@ return `<div class="hero">
 <div class="hero-band"><span class="h-tag">本日の主役</span><span class="h-race">${esc(r.course)}${r.raceNo}R ${esc(r.name)}</span><span class="h-when">${esc(r.kind)} ／ ${esc(r.postTime)}発走</span></div>
 ${axis? `<div class="hero-axis"><span class="mark">◎</span>${axis.no} ${esc(axis.name)} <span class="scorebox num">指数 ${axis.score!=null?Number(axis.score).toFixed(2):"―"} ／ 信頼度 ${r.confidence?? "―"}</span></div>`: ""}
 <div class="hero-meta">${esc(r.surface)}${r.distance?? ""}m ／ ${r.runners?? "―"}頭立て${r.weather? ` ／ 天候 ${esc(r.weather)}`: ""}${r.going? ` ／ 馬場 ${esc(r.going)}`: ""} ― 本命◎から3連複・3連単まで、本番モデルの買い目をこの一戦に集約する。</div>
-<div class="split"><div>${markGrid(r, undefined, morning)}</div><div>${ticketsBlock(r)}</div></div>
+${riskBadges(r)}<div class="split"><div>${markGrid(r, undefined, morning)}</div><div>${ticketsBlock(r)}</div></div>
 </div>`;
 }
 /* ライブdata.jsonに看板レースが見つからない場合に、朝固定pickの凍結データだけで主役ブロックを組む（自動選定には絶対に戻さない） */
@@ -464,7 +479,7 @@ const axis = r.top5[0];
 return `<div class="subhero">
 <div class="subhero-band"><span class="sh-tag">もう1つの勝負</span><span class="sh-race">${esc(r.course)}${r.raceNo}R ${esc(r.name)}</span><span class="sh-when">${esc(r.kind)} ／ 信頼度トップ <span class="num">${r.confidence?? "―"}</span> ／ ${esc(r.postTime)}発走</span></div>
 ${axis? `<div class="pick-axis"><span class="mark">◎</span> ${axis.no} ${esc(axis.name)} <span class="num">指数 ${axis.score!=null?Number(axis.score).toFixed(2):"―"}</span></div>`: ""}
-<div class="split"><div>${markGrid(r, 3)}</div><div>${ticketsBlock(r, true)}</div></div>
+${riskBadges(r)}<div class="split"><div>${markGrid(r, 3)}</div><div>${ticketsBlock(r, true)}</div></div>
 </div>`;
 }
 function pickBlock(kind, races, exclude){
@@ -476,7 +491,7 @@ const axis = pick.top5[0];
 return `<div class="pick"><div class="p-band ${kind==="中央"?"chuo":"chiho"}"><span>${kind}の勝負レース</span><span class="when">${esc(pick.postTime)}発走</span></div>
 <div class="pick-race">${esc(pick.course)}${pick.raceNo}R ${esc(pick.name)}</div>
 ${axis? `<div class="pick-axis"><span class="mark">◎</span> ${axis.no} ${esc(axis.name)} <span class="num">指数 ${axis.score!=null?Number(axis.score).toFixed(2):"―"} ／ 信頼度 ${pick.confidence?? "―"}</span></div>`: ""}
-${markGrid(pick, 3)}${ticketsBlock(pick, true)}
+${riskBadges(pick)}${markGrid(pick, 3)}${ticketsBlock(pick, true)}
 </div>`;
 }
 function ydayTable(rows, dateLabel){
@@ -497,7 +512,7 @@ return `<section class="race">
 <div class="race-head"><span class="rno num">${r.raceNo}R</span><span class="rname">${esc(r.course)} ${esc(r.name)}</span>
 <span class="rmeta">${esc(r.postTime)}発走 ／ ${esc(r.surface)}${r.distance?? ""}m ／ ${r.runners?? "―"}頭 ／ 信頼度 <span class="num">${r.confidence?? "―"}</span></span>
 <span class="status ${r.finished?"fin":""}">${r.finished?"■ 確定":"発走前"}</span></div>
-<div class="race-detail">${resultLine(r)}${markGrid(r)}${ticketsBlock(r)}</div>
+<div class="race-detail">${riskBadges(r)}${resultLine(r)}${markGrid(r)}${ticketsBlock(r)}</div>
 </section>`;
 }
 /* 日替わり記事（daily_article.json） */
@@ -591,6 +606,14 @@ document.querySelectorAll(".race-head").forEach(h=>h.addEventListener("click",()
 }
 tabsEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ tabsEl.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); renderKind(b.dataset.kind);}));
 if (kinds.length) renderKind(kinds[0]);
+try{
+const cv = data.paper_betting && data.paper_betting.stats && data.paper_betting.stats.phase3_experiments && data.paper_betting.stats.phase3_experiments.experiments && data.paper_betting.stats.phase3_experiments.experiments.CENTRAL_VALIDATION_V1 && data.paper_betting.stats.phase3_experiments.experiments.CENTRAL_VALIDATION_V1.forward;
+const turf = cv && cv["中央芝"] && cv["中央芝"].agg, dirt = cv && cv["中央ダート"] && cv["中央ダート"].agg;
+const nTurfToday = races.filter(isCentralTurf).length;
+if (turf && dirt){
+$("#transparencyBody").textContent = `前方検証（seedと合算なし）で中央芝は${turf.races}レース・回収率${Number(turf.roi_pct).toFixed(1)}%、中央ダートは${dirt.races}レース・回収率${Number(dirt.roi_pct).toFixed(1)}%。中央芝の「超おすすめ」表示も過去実績が低調なため、本紙では中央芝に限り「モデル上位（低信頼度注意）」と読み替えてください。本日の中央芝は${nTurfToday}鞍で、13頭以上・2000m以上・1400m以下には条件バッジを付けています。本番モデル34.23は凍結のまま、これは表示上の警告であり買い目の変更ではありません。純粋・EV列はオッズ前予想とは別枠のシャドウ／事後参考表示です。`;
+}
+}catch(e){}
 $("#colophon").innerHTML = `馬玄新聞（BAGEN）予想号 ― 発行：馬玄データ解析社。本紙は公開データ（data.json）を読み込んで自動生成した表示専用紙面です。予測モデル「BAGEN 34.23 EXPERT」は完全凍結されており、本紙の表示ロジックからモデルへ影響することはありません。馬柱の純粋・EV列はシャドウ検証中の参考値で、実運用の買い目ではありません。本紙の朝刊見出しは朝に確定し、日中は差し替えません。馬柱の指数・単勝は最新の公開データで更新され、看板レースの◎の行には朝刊確定時点の値と差分を併記しています。データ生成時刻：${esc(data.generated_at || "―")} ／ <a href="verify.html">夜の検証号</a>で当日の答え合わせを行います。`;
 loadArticle(raceDate, "morning");
 if (new URLSearchParams(location.search).get("autocapture") === "1") runCapture(true);

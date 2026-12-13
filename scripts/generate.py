@@ -148,6 +148,34 @@ def course_breakdown(history: Any, date: str) -> List[Dict[str, Any]]:
     return out
 
 
+
+def central_turf_caution(data: Dict[str, Any], races: List[Dict[str, Any]]) -> str:
+    """中央芝の低回収を正直に警告する定型文（表示専用・モデル不変）。
+
+    Gemini相談（2026-12-13）に基づく表示改善。数値は data.json の
+    CENTRAL_VALIDATION_V1 前方集計から拾い、取れない日は件数だけ述べる。
+    """
+    turf_today = [r for r in races if r.get("kind") == "中央" and r.get("surface") == "芝"]
+    if not turf_today:
+        return ""
+    super_turf = [r for r in turf_today if r.get("race_grade") == "超おすすめ"]
+    txt = f"なお中央芝は本モデルの低回収ゾーンで、本日は{len(turf_today)}鞍が該当する。"
+    try:
+        cv = (data.get("paper_betting") or {}).get("stats", {}).get("phase3_experiments", {}).get("experiments", {}).get("CENTRAL_VALIDATION_V1", {}).get("forward", {})
+        turf = (cv.get("中央芝") or {}).get("agg") or {}
+        dirt = (cv.get("中央ダート") or {}).get("agg") or {}
+        if turf.get("races") and dirt.get("races"):
+            txt += (f"前方検証（seedと合算なし）では中央芝{turf['races']}レース・回収率{fmt_num(turf.get('roi_pct'), 1)}%に対し、"
+                    f"中央ダートは{dirt['races']}レース・回収率{fmt_num(dirt.get('roi_pct'), 1)}%と条件差が大きい。")
+    except Exception:
+        pass
+    txt += "13頭以上・2000m以上・1400m以下の中央芝は特に慎重に読みたい。"
+    if super_turf:
+        names = "、".join(f"{r.get('course')}{r.get('race_no')}R" for r in super_turf[:3])
+        txt += f"{names}の「超おすすめ」表示も、中央芝では過去実績が低調なため「モデル上位（低信頼度注意）」と読み替えてほしい。"
+    txt += "本番34.23は凍結のまま、これは表示上の警告であり買い目の変更ではない。"
+    return txt
+
 # ---------------------------------------------------------------- 朝刊
 
 def race_gap(race: Dict[str, Any]) -> Optional[float]:
@@ -192,7 +220,9 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
             f"内訳は中央{len(chuo)}鞍・地方{len(chiho)}鞍。超おすすめは{len(grade_super)}鞍、注目レースは{len(grade_feature)}鞍。"
             "指数差の小さい日は無理に軸を立てず、各レースの印の並びと買い目の妙味で読むのが本紙の姿勢だ。"
         )
-        return {"title": title, "lead": lead, "body": [p2, prev_paragraph()], "generated_at": now_jst().isoformat()}
+        caution = central_turf_caution(data, races)
+        body = [p2] + ([caution] if caution else []) + [prev_paragraph()]
+        return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
     pr = pick["race"]
     ph = pick.get("headline") or {}
@@ -260,7 +290,9 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
     )
     p2 = "".join(p2_parts)
 
-    return {"title": title, "lead": lead, "body": [p1, p2, prev_paragraph()], "generated_at": now_jst().isoformat()}
+    caution = central_turf_caution(data, races)
+    body = [p1, p2] + ([caution] if caution else []) + [prev_paragraph()]
+    return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
 
 def run_morning() -> int:
