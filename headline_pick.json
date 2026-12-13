@@ -2,8 +2,8 @@
   "schema_version": "headline_pick.v2",
   "rule": "v2",
   "race_date": "2026-12-13",
-  "data_generated_at": "2026-12-13T08:01:07.668415+09:00",
-  "picked_at": "2026-12-13T08:08:42+09:00",
+  "data_generated_at": "2026-12-13T18:31:02.458362+09:00",
+  "picked_at": "2026-12-13T18:58:12+09:00",
   "pick_mode": "race",
   "headline": {
     "tier": "S",
@@ -15,42 +15,42 @@
     "grade_caution": false,
     "pure_mismatch_caution": false,
     "cautions": [
-      "単勝1.2倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+      "単勝1.1倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
     ],
-    "selection_reason": "Tier S（断然・筆頭軸） / 指数差10.13 / 同Tier内の地方重賞優先",
-    "suggested_title": "【筆頭軸】金沢1R 大夢の初金沢記念(C1) ◎オニノウタゲ、指数差10.13で抜けた評価（低配当注意）"
+    "selection_reason": "Tier S（断然・筆頭軸） / 指数差18.70",
+    "suggested_title": "【筆頭軸】金沢5R B29 ◎ワカムシャ、指数差18.70で抜けた評価（低配当注意）"
   },
   "race": {
-    "race_id": "202646121301",
+    "race_id": "202646121305",
     "kind": "地方",
     "course": "金沢",
-    "race_no": 1,
-    "name": "大夢の初金沢記念(C1)",
-    "post_time": "13:15",
+    "race_no": 5,
+    "name": "B29",
+    "post_time": "16:30",
     "surface": "ダート",
     "distance_m": 1500,
-    "runner_count": 7,
-    "race_confidence_score": 89.3,
+    "runner_count": 9,
+    "race_confidence_score": 72.2,
     "race_grade": "注目レース",
-    "is_featured_race": true,
-    "feature_priority_v2": 1,
-    "score_gap": 10.13,
+    "is_featured_race": false,
+    "feature_priority_v2": 0,
+    "score_gap": 18.7,
     "axis": {
       "horse_no": 1,
-      "name": "オニノウタゲ",
-      "score": 23.77,
-      "odds": 1.2,
+      "name": "ワカムシャ",
+      "score": 32.13,
+      "odds": 1.1,
       "odds_free_rank": 1
     },
     "second": {
       "horse_no": 3,
-      "name": "ダイバーシティ",
-      "score": 13.64,
-      "odds": 7.5
+      "name": "ドンタカーミ",
+      "score": 13.43,
+      "odds": 12.1
     },
     "pure_axis": {
       "horse_no": 1,
-      "name": "オニノウタゲ",
+      "name": "ワカムシャ",
       "matches_axis": true
     },
     "tickets": {
@@ -61,9 +61,9 @@
         "馬連 1-3 (200円)",
         "馬連 1-6 (300円)",
         "3連複 1-3-6 (400円)",
-        "3連複 1-3-4 (200円)",
-        "ワイド 1-4 (100円)",
-        "3連単 1→4→3 (100円)"
+        "3連複 1-3-9 (200円)",
+        "ワイド 1-9 (100円)",
+        "3連単 1→9→3 (100円)"
       ]
     }
   },
@@ -72,51 +72,65 @@
     "race_label": "中京11R 知立S",
     "axis_no": 5,
     "axis_name": "カウンターセブン",
-    "score_gap": 0.05,
+    "score_gap": 0.55,
     "race_confidence_score": 93.0,
-    "note": "指数差0.05（下限3.0未満の接戦）のため一面看板は見送り、別枠で注目戦として掲載"
+    "note": "指数差0.55（下限3.0未満の接戦）のため一面看板は見送り、別枠で注目戦として掲載"
   },
   "selection_summary": {
     "total_races": 80,
-    "eligible_races_gap_ge_3": 22,
+    "eligible_races_gap_ge_3": 26,
     "candidates_top": [
-      {
-        "race_id": "202646121301",
-        "kind": "地方",
-        "race_label": "金沢1R 大夢の初金沢記念(C1)",
-        "axis_no": 1,
-        "axis_name": "オニノウタゲ",
-        "axis_odds": 1.2,
-        "score_gap": 10.13,
-        "race_confidence_score": 89.3,
-        "race_grade": "注目レース",
-        "pure_axis_match": true,
-        "feature_priority_v2": 1,
-        "tier": "S"
-      },
       {
         "race_id": "202646121305",
         "kind": "地方",
         "race_label": "金沢5R B29",
         "axis_no": 1,
         "axis_name": "ワカムシャ",
-        "axis_odds": 1.4,
-        "score_gap": 16.28,
-        "race_confidence_score": 77.2,
+        "axis_odds": 1.1,
+        "score_gap": 18.7,
+        "race_confidence_score": 72.2,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "S"
       },
       {
-        "race_id": "202654121311",
+        "race_id": "202655121307",
         "kind": "地方",
-        "race_label": "高知11R 双名島特別(C1)",
-        "axis_no": 1,
-        "axis_name": "ベイビーボス",
-        "axis_odds": 1.0,
-        "score_gap": 11.74,
-        "race_confidence_score": 74.0,
+        "race_label": "佐賀7R C1ー11組",
+        "axis_no": 9,
+        "axis_name": "ディグニダドレアル",
+        "axis_odds": 1.6,
+        "score_gap": 13.76,
+        "race_confidence_score": 81.7,
+        "race_grade": "注目レース",
+        "pure_axis_match": true,
+        "feature_priority_v2": 0,
+        "tier": "S"
+      },
+      {
+        "race_id": "202655121310",
+        "kind": "地方",
+        "race_label": "佐賀10R 日向灘特別(A1)",
+        "axis_no": 5,
+        "axis_name": "アメストリス",
+        "axis_odds": 1.9,
+        "score_gap": 12.94,
+        "race_confidence_score": 85.9,
+        "race_grade": "注目レース",
+        "pure_axis_match": true,
+        "feature_priority_v2": 0,
+        "tier": "S"
+      },
+      {
+        "race_id": "202654121309",
+        "kind": "地方",
+        "race_label": "高知9R C1ー3",
+        "axis_no": 8,
+        "axis_name": "アルトシュタット",
+        "axis_odds": 1.2,
+        "score_gap": 10.25,
+        "race_confidence_score": 75.0,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
@@ -129,25 +143,11 @@
         "axis_no": 2,
         "axis_name": "スヴァラ",
         "axis_odds": 1.3,
-        "score_gap": 7.77,
+        "score_gap": 5.04,
         "race_confidence_score": 75.0,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 1,
-        "tier": "A"
-      },
-      {
-        "race_id": "202646121306",
-        "kind": "地方",
-        "race_label": "金沢6R 勝利の女神とまりちゃん賞(B2)",
-        "axis_no": 2,
-        "axis_name": "ベアフォースワン",
-        "axis_odds": 1.3,
-        "score_gap": 9.65,
-        "race_confidence_score": 78.9,
-        "race_grade": "注目レース",
-        "pure_axis_match": true,
-        "feature_priority_v2": 0,
         "tier": "A"
       }
     ]
