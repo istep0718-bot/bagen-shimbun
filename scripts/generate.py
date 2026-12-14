@@ -179,6 +179,18 @@ def central_turf_caution(data: Dict[str, Any], races: List[Dict[str, Any]]) -> s
 
 # ---------------------------------------------------------------- 朝刊
 
+TRACK_BIAS_VALIDATED = [{'track_name': '園田', 'surface': 'ダート', 'badge_label': '園田ダート・外枠 好走傾向 (+6.9%)'}, {'track_name': '高知', 'surface': 'ダート', 'badge_label': '高知ダート・外枠 好走傾向 (+7.0%)'}, {'track_name': '笠松', 'surface': 'ダート', 'badge_label': '笠松ダート・外枠 好走傾向 (+5.6%)'}, {'track_name': '水沢', 'surface': 'ダート', 'badge_label': '水沢ダート・外枠 不振傾向 (-5.1%)'}, {'track_name': '水沢', 'surface': 'ダート', 'badge_label': '水沢ダート・内枠 好走傾向 (+5.1%)'}, {'track_name': '笠松', 'surface': 'ダート', 'badge_label': '笠松ダート・内枠 不振傾向 (-4.7%)'}, {'track_name': '東京', 'surface': '芝', 'badge_label': '東京芝・内枠 不振傾向 (-4.6%)'}, {'track_name': '福島', 'surface': '芝', 'badge_label': '福島芝・中枠 不振傾向 (-5.0%)'}, {'track_name': '福島', 'surface': 'ダート', 'badge_label': '福島ダート・中枠 不振傾向 (-4.6%)'}, {'track_name': '高知', 'surface': 'ダート', 'badge_label': '高知ダート・中枠 不振傾向 (-3.5%)'}, {'track_name': '東京', 'surface': '芝', 'badge_label': '東京芝・中枠 好走傾向 (+3.6%)'}, {'track_name': '高知', 'surface': 'ダート', 'badge_label': '高知ダート・内枠 不振傾向 (-3.3%)'}, {'track_name': '金沢', 'surface': 'ダート', 'badge_label': '金沢ダート・逃げ・先行 好走傾向 (+3.4%)'}, {'track_name': '園田', 'surface': 'ダート', 'badge_label': '園田ダート・中枠 不振傾向 (-3.0%)'}, {'track_name': '福島', 'surface': 'ダート', 'badge_label': '福島ダート・内枠 好走傾向 (+3.1%)'}]
+
+def track_bias_note(races):
+    """場別傾向（検証通過15件）のうち本日開催場に該当するものを朝刊に併記。表示専用。"""
+    today = {(r.get("course"), r.get("surface")) for r in races}
+    hits = [b["badge_label"] for b in TRACK_BIAS_VALIDATED if (b["track_name"], b["surface"]) in today]
+    if not hits:
+        return ""
+    return ("場別傾向メモ（過去2,422R・人気調整済み残差で前後半とも再現したもののみ）："
+            + "、".join(hits) + "。本番モデルの順位・買い目には反映しておらず、読みの補助として併記する。")
+
+
 def race_gap(race: Dict[str, Any]) -> Optional[float]:
     t5 = race.get("top5") or []
     if len(t5) >= 2 and t5[0].get("score") is not None and t5[1].get("score") is not None:
@@ -222,7 +234,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
             "指数差の小さい日は無理に軸を立てず、各レースの印の並びと買い目の妙味で読むのが本紙の姿勢だ。"
         )
         caution = central_turf_caution(data, races)
-        body = [p2] + ([caution] if caution else []) + [prev_paragraph()]
+        body = [p2] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
         return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
     pr = pick["race"]
@@ -292,7 +304,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
     p2 = "".join(p2_parts)
 
     caution = central_turf_caution(data, races)
-    body = [p1, p2] + ([caution] if caution else []) + [prev_paragraph()]
+    body = [p1, p2] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
     return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
 
