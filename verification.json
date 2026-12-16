@@ -1,83 +1,92 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-16T15:05:05+09:00",
+  "verified_at": "2026-12-16T21:40:59+09:00",
   "race_date": "2026-12-16",
-  "history_updated_at": "2026-12-16T15:01:15.211278+09:00",
+  "history_updated_at": "2026-12-16T21:31:04.079524+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202647121603",
-    "race_label": "笠松3R 神!慎也&佐和子爆裂結婚杯(C)",
+    "race_id": "202645121607",
+    "race_label": "川崎7R 要潤さん・藤江れいなさん来場記念(C1)",
     "kind": "地方",
-    "axis_no": 5,
-    "axis_name": "ケファロニア",
-    "axis_score": 26.29,
-    "axis_odds": 2.0,
-    "score_gap": 8.15,
+    "axis_no": 8,
+    "axis_name": "ミトノテイオー",
+    "axis_score": 33.69,
+    "axis_odds": 1.1,
+    "score_gap": 6.86,
     "race_confidence_score": 100.0,
     "tier": "A",
     "stamp": "有力軸",
-    "suggested_title": "【有力軸】笠松3R 神!慎也&佐和子爆裂結婚杯(C) ◎ケファロニアが軸有力（指数差8.15）",
+    "suggested_title": "【有力軸】川崎7R 要潤さん・藤江れいなさん来場記念(C1) ◎ミトノテイオーが軸有力（指数差6.86）（低配当注意）",
     "cautions": [
+      "単勝1.1倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る",
       "レース格付けが「データ不足・様子見」：指数差の大きさとは別にデータ網羅性に留意"
     ],
     "tickets_lines": [
-      "3連複 4-5-7 (400円)",
-      "3連複 1-5-7 (200円)",
-      "3連単 5→7→4 (200円)",
-      "3連単 5→1→7 (100円)"
+      "複勝 8 (700円)",
+      "3連複 8-9-10 (300円)",
+      "3連複 3-8-10 (300円)",
+      "3連単 8→10→9 (200円)"
     ]
   },
   "result": {
-    "settlement_status": "払戻確認済み・的中なし・精算完了",
-    "axis_finish_rank": 3,
+    "settlement_status": "払戻確認済み・精算完了",
+    "axis_finish_rank": 1,
     "top3": [
       {
         "rank": 1,
-        "horse_no": 3,
-        "name": "ジョブックボー"
+        "horse_no": 8,
+        "name": "ミトノテイオー"
       },
       {
         "rank": 2,
-        "horse_no": 1,
-        "name": "フックセンチョウ"
+        "horse_no": 5,
+        "name": "ボルドーティラミス"
       },
       {
         "rank": 3,
-        "horse_no": 5,
-        "name": "ケファロニア"
+        "horse_no": 9,
+        "name": "ハマノヒカリ"
       }
     ],
-    "cost_yen": 900,
-    "all_bet_return_yen": 0,
-    "race_profit_yen": -900,
-    "roi_pct": 0.0,
+    "cost_yen": 1500,
+    "all_bet_return_yen": 840,
+    "race_profit_yen": -660,
+    "roi_pct": 56.0,
     "win_hit": false,
     "win_return_yen": 0,
     "settled_line_count": 4,
-    "hit_line_count": 0,
-    "hit_lines": [],
-    "ticket_consistency": "differs_from_morning_pick"
+    "hit_line_count": 1,
+    "hit_lines": [
+      {
+        "label": "複勝 8 (700円)",
+        "type": "place",
+        "stake_yen": 700,
+        "return_yen": 840,
+        "payout_per_100": 120
+      }
+    ],
+    "ticket_consistency": "matched"
   },
   "evaluation": {
-    "axis_eval": "3着（馬券圏内）",
-    "ticket_eval": "全不的中",
-    "overall_verdict": "圏内・買い目全不的中"
+    "axis_eval": "1着",
+    "ticket_eval": "赤字（一部的中）",
+    "overall_verdict": "軸的中・収支赤字（取りこぼし）"
   },
-  "evening_headline_suggestion": "◎ケファロニア、3着も買い目は−900円（回収率0.0%） ― 笠松3R 神!慎也&佐和子爆裂結婚杯(C)",
+  "evening_headline_suggestion": "◎ミトノテイオー、1着も買い目は−660円（回収率56.0%） ― 川崎7R 要潤さん・藤江れいなさん来場記念(C1)、取りこぼし",
   "day_summary_reference": {
     "race_date": "2026-12-16",
     "total_races_in_history": 47,
-    "settled_races": 25,
-    "unsettled_or_cancelled_races": 22,
-    "total_cost_yen": 32100,
-    "total_return_yen": 26260,
-    "total_profit_yen": -5840,
-    "roi_pct": 81.8,
+    "settled_races": 47,
+    "unsettled_or_cancelled_races": 0,
+    "total_cost_yen": 57300,
+    "total_return_yen": 42580,
+    "total_profit_yen": -14720,
+    "roi_pct": 74.3,
     "axis_win_hits": 0,
-    "axis_top3_hits": 24,
-    "axis_top3_rate_pct": 96.0
+    "axis_top3_hits": 37,
+    "axis_top3_rate_pct": 78.7
   }
 }
