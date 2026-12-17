@@ -266,12 +266,22 @@
           "前日（12月16日）は確定47鞍で投資57,300円に対し回収42,580円、回収率74.3%、収支−14,720円。軸の単勝的中は0鞍、3着内率は78.7%（37/47鞍）だった。凍結モデルは数字をいじらない分、その日の地力がそのまま紙面に出る。シャドウ（純粋能力・EV）の列は検証中の参考表示であり、本番の買い目とは分けて読んでほしい。答え合わせは今夜の検証号で。"
         ],
         "generated_at": "2026-12-17T12:10:40.734276+09:00"
+      },
+      "evening": {
+        "title": "◎カセノソレイユ、1着も買い目は−500円（回収率66.7%） ― 笠松8R C8組、取りこぼし",
+        "lead": "朝刊の一面トップに据えられた笠松8R C8組は、◎8番カセノソレイユが1着。着順は1着に◎8番カセノソレイユ、2着に7番サートゥルチェア、3着に1番スッサンファースト。買い目は4点のうち1点が的中して1,000円を回収し、この一戦の収支は−500円、回収率66.7%。2軸判定は「軸的中・収支赤字（取りこぼし）」となった。",
+        "body": [
+          "朝の指数は◎カセノソレイユ25.00、2番手との差12.41だった。結果は1着に◎8番カセノソレイユ、2着に7番サートゥルチェア、3着に1番スッサンファースト。的中した買い目は複勝 8 (1000円)（1,000円→1,000円）の1点で、投資1,500円に対し1,000円を回収、収支は−500円。朝刊で触れた注意点（単勝1.0倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る）も含めての結果である。",
+          "当日全体では34鞍が確定し、投資40,800円に対し回収29,600円、回収率72.5%、収支−11,200円。本番の軸の単勝的中は0鞍、3着内率は73.5%（25/34鞍）だった。川崎は回収率49.0%（−5,660円）と全体の足を引っ張った。",
+          "もう1つの勝負・笠松5R 三宅さん引退!?記念杯(C)は、◎2番センリョウヤクシャが1着、収支は−900円だった。モデル34.23は凍結のまま手を入れない。勝った日も負けた日も、朝の見出しと夜の結果を並べて検証し続けることが本紙の役割になる。"
+        ],
+        "generated_at": "2026-12-17T21:39:43.992895+09:00"
       }
     }
   },
-  "updated_at": "2026-12-17T12:10:40.950703+09:00",
+  "updated_at": "2026-12-17T21:39:43.997805+09:00",
   "verify_slim": {
-    "updated_at": "2026-12-17T12:01:09.094571+09:00",
+    "updated_at": "2026-12-17T21:31:03.350072+09:00",
     "snapshots": {
       "202636121501": {
         "date": "2026-12-15",
@@ -17852,17 +17862,67 @@
         "race_no": 3,
         "name": "最強競馬AI☆SALA☆大昇天(C)",
         "post_time": "12:03",
-        "settlement_complete": false,
-        "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 1500,
+        "all_bet_return": 1860,
+        "race_profit": 360,
+        "win_hit": false,
+        "result_finishes": [
+          8,
+          7,
+          1,
+          4,
+          3,
+          2,
+          6,
+          5
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 1 (1100円)",
+            "type": "place",
+            "horses": [
+              1
+            ],
+            "stake_yen": 1100,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1100,
+            "payout_per_100": 100
+          },
+          {
+            "label": "3連複 1-7-8 (200円)",
+            "type": "trio",
+            "horses": [
+              1,
+              7,
+              8
+            ],
+            "stake_yen": 200,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 760,
+            "payout_per_100": 380
+          },
+          {
+            "label": "3連単 1→8→3 (200円)",
+            "type": "trifecta",
+            "horses": [
+              1,
+              8,
+              3
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 8,
-          "win_odds": 3.3,
-          "popularity": 2
+          "horse_no": 1,
+          "win_odds": 1.5,
+          "popularity": 1
         },
         "last_top6": [
           {
@@ -17956,16 +18016,84 @@
         "race_no": 4,
         "name": "イオ賞C2三",
         "post_time": "12:10",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          5,
+          6,
+          8,
+          3,
+          7,
+          1,
+          9,
+          4,
+          10,
+          2
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 5-8-9 (500円)",
+            "type": "trio",
+            "horses": [
+              5,
+              8,
+              9
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 5-9-10 (200円)",
+            "type": "trio",
+            "horses": [
+              5,
+              9,
+              10
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 5→9→8 (100円)",
+            "type": "trifecta",
+            "horses": [
+              5,
+              9,
+              8
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 5→10→9 (100円)",
+            "type": "trifecta",
+            "horses": [
+              5,
+              10,
+              9
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 5,
-          "win_odds": 2.1,
+          "win_odds": 2.2,
           "popularity": 1
         },
         "last_top6": [
@@ -18068,42 +18196,109 @@
         "race_no": 4,
         "name": "C級セレクション",
         "post_time": "12:33",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          2,
+          5,
+          6,
+          8,
+          4,
+          7,
+          9,
+          1,
+          3
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 2-6-8 (500円)",
+            "type": "trio",
+            "horses": [
+              2,
+              6,
+              8
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 2-3-8 (200円)",
+            "type": "trio",
+            "horses": [
+              2,
+              3,
+              8
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 8→2→6 (100円)",
+            "type": "trifecta",
+            "horses": [
+              8,
+              2,
+              6
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 8→3→2 (100円)",
+            "type": "trifecta",
+            "horses": [
+              8,
+              3,
+              2
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 8,
-          "win_odds": 2.9,
+          "win_odds": 2.7,
           "popularity": 1
         },
         "last_top6": [
-          {
-            "horse_no": 8,
-            "form_score": 1.53
-          },
-          {
-            "horse_no": 3,
-            "form_score": 1.16
-          },
           {
             "horse_no": 6,
             "form_score": 2.59
           },
           {
-            "horse_no": 7,
-            "form_score": 2.9
+            "horse_no": 8,
+            "form_score": 1.53
           },
           {
             "horse_no": 2,
             "form_score": -1.39
           },
           {
-            "horse_no": 5,
-            "form_score": 1.88
+            "horse_no": 3,
+            "form_score": 1.16
+          },
+          {
+            "horse_no": 9,
+            "form_score": -0.53
+          },
+          {
+            "horse_no": 7,
+            "form_score": 2.9
           }
         ],
         "frozen_prediction": {
@@ -18176,16 +18371,70 @@
         "race_no": 5,
         "name": "エウロパ賞C3",
         "post_time": "12:40",
-        "settlement_complete": false,
-        "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 1500,
+        "all_bet_return": 1560,
+        "race_profit": 60,
+        "win_hit": false,
+        "result_finishes": [
+          7,
+          3,
+          12,
+          10,
+          2,
+          1,
+          9,
+          11,
+          6,
+          8,
+          5,
+          4
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 7 (1300円)",
+            "type": "place",
+            "horses": [
+              7
+            ],
+            "stake_yen": 1300,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1560,
+            "payout_per_100": 120
+          },
+          {
+            "label": "3連複 7-8-12 (100円)",
+            "type": "trio",
+            "horses": [
+              7,
+              8,
+              12
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 7→12→10 (100円)",
+            "type": "trifecta",
+            "horses": [
+              7,
+              12,
+              10
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 7,
-          "win_odds": 2.4,
+          "win_odds": 1.3,
           "popularity": 1
         },
         "last_top6": [
@@ -18194,24 +18443,24 @@
             "form_score": 0.0
           },
           {
+            "horse_no": 10,
+            "form_score": -1.12
+          },
+          {
             "horse_no": 6,
             "form_score": 1.0
           },
           {
-            "horse_no": 9,
-            "form_score": 1.5
-          },
-          {
-            "horse_no": 10,
-            "form_score": -1.12
+            "horse_no": 8,
+            "form_score": 0.0
           },
           {
             "horse_no": 1,
             "form_score": 1.0
           },
           {
-            "horse_no": 11,
-            "form_score": 0.5
+            "horse_no": 2,
+            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -18295,23 +18544,75 @@
         "course": "笠松",
         "race_no": 5,
         "name": "三宅さん引退!?記念杯(C)",
-        "post_time": "13:03",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "post_time": "13:08",
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          2,
+          7,
+          8,
+          3,
+          6,
+          5,
+          4,
+          1
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 2-6-7 (300円)",
+            "type": "trio",
+            "horses": [
+              2,
+              6,
+              7
+            ],
+            "stake_yen": 300,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 7→2→8 (500円)",
+            "type": "trifecta",
+            "horses": [
+              7,
+              2,
+              8
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 7→6→2 (100円)",
+            "type": "trifecta",
+            "horses": [
+              7,
+              6,
+              2
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 2,
-          "win_odds": 1.5,
-          "popularity": 1
+          "horse_no": 7,
+          "win_odds": 2.1,
+          "popularity": 2
         },
         "last_top6": [
           {
             "horse_no": 2,
-            "form_score": 3.65
+            "form_score": 4.15
           },
           {
             "horse_no": 7,
@@ -18323,15 +18624,15 @@
           },
           {
             "horse_no": 4,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 3,
-            "form_score": -0.5
+            "form_score": 0.5
           },
           {
             "horse_no": 6,
             "form_score": -2.08
+          },
+          {
+            "horse_no": 5,
+            "form_score": -1.22
           }
         ],
         "frozen_prediction": {
@@ -18400,29 +18701,99 @@
         "race_no": 6,
         "name": "C1",
         "post_time": "13:10",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          3,
+          1,
+          4,
+          9,
+          10,
+          2,
+          6,
+          11,
+          8,
+          7,
+          5,
+          12
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 1-3-7 (500円)",
+            "type": "trio",
+            "horses": [
+              1,
+              3,
+              7
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 1-3-8 (200円)",
+            "type": "trio",
+            "horses": [
+              1,
+              3,
+              8
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 3→1→7 (100円)",
+            "type": "trifecta",
+            "horses": [
+              3,
+              1,
+              7
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 3→8→1 (100円)",
+            "type": "trifecta",
+            "horses": [
+              3,
+              8,
+              1
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 2.9,
+          "horse_no": 3,
+          "win_odds": 2.3,
           "popularity": 1
         },
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 0.5
+            "horse_no": 3,
+            "form_score": 0.0
           },
           {
-            "horse_no": 7,
+            "horse_no": 1,
             "form_score": 1.0
           },
           {
-            "horse_no": 8,
+            "horse_no": 7,
             "form_score": 1.0
           },
           {
@@ -18430,12 +18801,12 @@
             "form_score": 0.5
           },
           {
-            "horse_no": 3,
-            "form_score": 0.0
+            "horse_no": 10,
+            "form_score": 0.5
           },
           {
-            "horse_no": 9,
-            "form_score": 0.5
+            "horse_no": 8,
+            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -18519,17 +18890,83 @@
         "course": "笠松",
         "race_no": 6,
         "name": "裕也&なつ希ウェディング記念(C)",
-        "post_time": "13:33",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "post_time": "13:37",
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          4,
+          6,
+          1,
+          3,
+          5,
+          8,
+          7,
+          2
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 3-6-8 (500円)",
+            "type": "trio",
+            "horses": [
+              3,
+              6,
+              8
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 3-4-6 (200円)",
+            "type": "trio",
+            "horses": [
+              3,
+              4,
+              6
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 6→3→8 (100円)",
+            "type": "trifecta",
+            "horses": [
+              6,
+              3,
+              8
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 6→4→3 (100円)",
+            "type": "trifecta",
+            "horses": [
+              6,
+              4,
+              3
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 6,
-          "win_odds": 1.1,
+          "win_odds": 2.1,
           "popularity": 1
         },
         "last_top6": [
@@ -18538,24 +18975,24 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 8,
-            "form_score": 1.52
-          },
-          {
-            "horse_no": 7,
-            "form_score": 4.12
-          },
-          {
-            "horse_no": 1,
-            "form_score": -1.0
-          },
-          {
             "horse_no": 3,
             "form_score": 0.0
           },
           {
-            "horse_no": 2,
-            "form_score": -3.12
+            "horse_no": 8,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 7,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 4,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 1,
+            "form_score": -1.0
           }
         ],
         "frozen_prediction": {
@@ -18624,30 +19061,98 @@
         "race_no": 7,
         "name": "C2二",
         "post_time": "13:45",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          4,
+          5,
+          7,
+          3,
+          10,
+          8,
+          2,
+          9,
+          6,
+          1
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 3-4-8 (500円)",
+            "type": "trio",
+            "horses": [
+              3,
+              4,
+              8
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 3-4-10 (200円)",
+            "type": "trio",
+            "horses": [
+              3,
+              4,
+              10
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 4→3→8 (100円)",
+            "type": "trifecta",
+            "horses": [
+              4,
+              3,
+              8
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 4→10→3 (100円)",
+            "type": "trifecta",
+            "horses": [
+              4,
+              10,
+              3
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 7,
-          "win_odds": 1.0,
+          "horse_no": 4,
+          "win_odds": 2.5,
           "popularity": 1
         },
         "last_top6": [
           {
-            "horse_no": 7,
-            "form_score": 0.5
+            "horse_no": 4,
+            "form_score": 0.0
           },
           {
             "horse_no": 8,
             "form_score": 3.67
           },
           {
-            "horse_no": 10,
-            "form_score": 1.0
+            "horse_no": 7,
+            "form_score": 0.5
           },
           {
             "horse_no": 3,
@@ -18658,8 +19163,8 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 4,
-            "form_score": 0.0
+            "horse_no": 10,
+            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -18735,23 +19240,77 @@
         "course": "笠松",
         "race_no": 7,
         "name": "C9組",
-        "post_time": "14:05",
-        "settlement_complete": false,
-        "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "post_time": "14:06",
+        "settlement_complete": true,
+        "cost": 1500,
+        "all_bet_return": 1210,
+        "race_profit": -290,
+        "win_hit": false,
+        "result_finishes": [
+          7,
+          8,
+          5,
+          4,
+          3,
+          1,
+          2,
+          6
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 7 (1100円)",
+            "type": "place",
+            "horses": [
+              7
+            ],
+            "stake_yen": 1100,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1210,
+            "payout_per_100": 110
+          },
+          {
+            "label": "3連複 4-7-8 (200円)",
+            "type": "trio",
+            "horses": [
+              4,
+              7,
+              8
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 7→8→3 (200円)",
+            "type": "trifecta",
+            "horses": [
+              7,
+              8,
+              3
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 7,
-          "win_odds": 1.9,
+          "win_odds": 1.5,
           "popularity": 1
         },
         "last_top6": [
           {
             "horse_no": 7,
             "form_score": 2.23
+          },
+          {
+            "horse_no": 3,
+            "form_score": 0.0
           },
           {
             "horse_no": 4,
@@ -18763,10 +19322,6 @@
           },
           {
             "horse_no": 6,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 3,
             "form_score": 0.0
           },
           {
@@ -18840,13 +19395,64 @@
         "race_no": 8,
         "name": "C2一",
         "post_time": "14:20",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 1100,
+        "race_profit": -400,
+        "win_hit": false,
+        "result_finishes": [
+          10,
+          3,
+          9,
+          5,
+          7,
+          4,
+          8,
+          1,
+          6
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 3 (1100円)",
+            "type": "place",
+            "horses": [
+              3
+            ],
+            "stake_yen": 1100,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1100,
+            "payout_per_100": 100
+          },
+          {
+            "label": "3連複 3-8-10 (300円)",
+            "type": "trio",
+            "horses": [
+              3,
+              8,
+              10
+            ],
+            "stake_yen": 300,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 3→10→5 (100円)",
+            "type": "trifecta",
+            "horses": [
+              3,
+              10,
+              5
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 3,
           "win_odds": 1.7,
@@ -18858,10 +19464,6 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 6,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 10,
             "form_score": -2.01
           },
@@ -18870,12 +19472,16 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 8,
-            "form_score": 0.5
+            "horse_no": 6,
+            "form_score": 0.0
           },
           {
             "horse_no": 9,
             "form_score": 1.5
+          },
+          {
+            "horse_no": 7,
+            "form_score": 0.5
           }
         ],
         "frozen_prediction": {
@@ -18952,13 +19558,77 @@
         "race_no": 8,
         "name": "C8組",
         "post_time": "14:35",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 1000,
+        "race_profit": -500,
+        "win_hit": false,
+        "result_finishes": [
+          8,
+          7,
+          1,
+          4,
+          2,
+          6,
+          5,
+          3
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 8 (1000円)",
+            "type": "place",
+            "horses": [
+              8
+            ],
+            "stake_yen": 1000,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1000,
+            "payout_per_100": 100
+          },
+          {
+            "label": "3連複 4-7-8 (200円)",
+            "type": "trio",
+            "horses": [
+              4,
+              7,
+              8
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 6-7-8 (200円)",
+            "type": "trio",
+            "horses": [
+              6,
+              7,
+              8
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 8→7→4 (100円)",
+            "type": "trifecta",
+            "horses": [
+              8,
+              7,
+              4
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 8,
           "win_odds": 1.0,
@@ -18967,7 +19637,7 @@
         "last_top6": [
           {
             "horse_no": 8,
-            "form_score": 2.0
+            "form_score": 2.5
           },
           {
             "horse_no": 7,
@@ -18979,15 +19649,15 @@
           },
           {
             "horse_no": 6,
-            "form_score": -0.2
-          },
-          {
-            "horse_no": 1,
-            "form_score": -4.17
+            "form_score": 0.0
           },
           {
             "horse_no": 4,
             "form_score": 0.0
+          },
+          {
+            "horse_no": 1,
+            "form_score": -0.5
           }
         ],
         "frozen_prediction": {
@@ -19056,16 +19726,86 @@
         "race_no": 1,
         "name": "C2七",
         "post_time": "14:45",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          7,
+          12,
+          11,
+          3,
+          8,
+          6,
+          2,
+          4,
+          10,
+          1,
+          5,
+          9
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 3-6-12 (600円)",
+            "type": "trio",
+            "horses": [
+              3,
+              6,
+              12
+            ],
+            "stake_yen": 600,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 3-10-12 (100円)",
+            "type": "trio",
+            "horses": [
+              3,
+              10,
+              12
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 12→3→6 (100円)",
+            "type": "trifecta",
+            "horses": [
+              12,
+              3,
+              6
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 12→10→3 (100円)",
+            "type": "trifecta",
+            "horses": [
+              12,
+              10,
+              3
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 3,
-          "win_odds": 1.0,
+          "horse_no": 12,
+          "win_odds": 3.5,
           "popularity": 1
         },
         "last_top6": [
@@ -19074,11 +19814,11 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 1,
+            "horse_no": 12,
             "form_score": 0.0
           },
           {
-            "horse_no": 2,
+            "horse_no": 6,
             "form_score": 0.0
           },
           {
@@ -19086,11 +19826,11 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 5,
+            "horse_no": 2,
             "form_score": 0.0
           },
           {
-            "horse_no": 6,
+            "horse_no": 10,
             "form_score": 0.0
           }
         ],
@@ -19176,16 +19916,70 @@
         "race_no": 9,
         "name": "C1",
         "post_time": "14:55",
-        "settlement_complete": false,
-        "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 1500,
+        "all_bet_return": 3710,
+        "race_profit": 2210,
+        "win_hit": false,
+        "result_finishes": [
+          5,
+          8,
+          12,
+          7,
+          6,
+          1,
+          10,
+          4,
+          9,
+          11,
+          2,
+          3
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 5 (1100円)",
+            "type": "place",
+            "horses": [
+              5
+            ],
+            "stake_yen": 1100,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1210,
+            "payout_per_100": 110
+          },
+          {
+            "label": "3連複 2-5-8 (200円)",
+            "type": "trio",
+            "horses": [
+              2,
+              5,
+              8
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 5→8→12 (200円)",
+            "type": "trifecta",
+            "horses": [
+              5,
+              8,
+              12
+            ],
+            "stake_yen": 200,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 2500,
+            "payout_per_100": 1250
+          }
+        ],
         "post_odds": {
-          "horse_no": 8,
-          "win_odds": 2.1,
+          "horse_no": 5,
+          "win_odds": 1.7,
           "popularity": 1
         },
         "last_top6": [
@@ -19198,20 +19992,20 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 1,
-            "form_score": -0.5
-          },
-          {
-            "horse_no": 6,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 12,
             "form_score": 0.5
           },
           {
-            "horse_no": 9,
-            "form_score": 0.5
+            "horse_no": 2,
+            "form_score": -0.5
+          },
+          {
+            "horse_no": 10,
+            "form_score": 5.02
+          },
+          {
+            "horse_no": 1,
+            "form_score": -0.5
           }
         ],
         "frozen_prediction": {
@@ -19296,42 +20090,93 @@
         "race_no": 9,
         "name": "マックル賞(C)",
         "post_time": "15:05",
-        "settlement_complete": false,
-        "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 1500,
+        "all_bet_return": 1320,
+        "race_profit": -180,
+        "win_hit": false,
+        "result_finishes": [
+          3,
+          7,
+          9,
+          8,
+          2,
+          5,
+          1,
+          6,
+          4
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 7 (1100円)",
+            "type": "place",
+            "horses": [
+              7
+            ],
+            "stake_yen": 1100,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1320,
+            "payout_per_100": 120
+          },
+          {
+            "label": "3連複 5-6-7 (200円)",
+            "type": "trio",
+            "horses": [
+              5,
+              6,
+              7
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 7→5→3 (200円)",
+            "type": "trifecta",
+            "horses": [
+              7,
+              5,
+              3
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 7,
-          "win_odds": 1.9,
+          "win_odds": 1.2,
           "popularity": 1
         },
         "last_top6": [
           {
             "horse_no": 7,
-            "form_score": 3.06
-          },
-          {
-            "horse_no": 8,
-            "form_score": 0.64
+            "form_score": 0.5
           },
           {
             "horse_no": 5,
-            "form_score": 0.36
+            "form_score": 0.0
           },
           {
             "horse_no": 3,
-            "form_score": -1.67
+            "form_score": 1.0
           },
           {
-            "horse_no": 4,
-            "form_score": -2.2
+            "horse_no": 8,
+            "form_score": 0.5
           },
           {
             "horse_no": 6,
             "form_score": 0.5
+          },
+          {
+            "horse_no": 4,
+            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -19409,16 +20254,77 @@
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "result_finishes": [
+          6,
+          3,
+          4,
+          2,
+          1,
+          5,
+          7
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 4 (1000円)",
+            "type": "place",
+            "horses": [
+              4
+            ],
+            "stake_yen": 1000,
+            "hit": false,
+            "finish_match": true,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 4-6-7 (200円)",
+            "type": "trio",
+            "horses": [
+              4,
+              6,
+              7
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 4→6→3 (300円)",
+            "type": "trifecta",
+            "horses": [
+              4,
+              6,
+              3
+            ],
+            "stake_yen": 300,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 4,
+          "win_odds": 1.4,
           "popularity": 1
         },
         "last_top6": [
           {
-            "horse_no": 1,
+            "horse_no": 4,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 3,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 6,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 7,
             "form_score": 0.0
           },
           {
@@ -19426,19 +20332,7 @@
             "form_score": 0.5
           },
           {
-            "horse_no": 3,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 4,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 5,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 6,
+            "horse_no": 1,
             "form_score": 0.0
           }
         ],
@@ -19504,16 +20398,68 @@
         "race_no": 10,
         "name": "B2二",
         "post_time": "15:30",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 1100,
+        "race_profit": -400,
+        "win_hit": false,
+        "result_finishes": [
+          9,
+          4,
+          11,
+          8,
+          2,
+          1,
+          10,
+          5,
+          3,
+          7
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 9 (1100円)",
+            "type": "place",
+            "horses": [
+              9
+            ],
+            "stake_yen": 1100,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1100,
+            "payout_per_100": 100
+          },
+          {
+            "label": "3連複 9-10-11 (300円)",
+            "type": "trio",
+            "horses": [
+              9,
+              10,
+              11
+            ],
+            "stake_yen": 300,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 9→11→8 (100円)",
+            "type": "trifecta",
+            "horses": [
+              9,
+              11,
+              8
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 9,
-          "win_odds": 1.2,
+          "win_odds": 1.3,
           "popularity": 1
         },
         "last_top6": [
@@ -19522,8 +20468,12 @@
             "form_score": 0.5
           },
           {
-            "horse_no": 4,
-            "form_score": 0.0
+            "horse_no": 11,
+            "form_score": 1.5
+          },
+          {
+            "horse_no": 1,
+            "form_score": 1.0
           },
           {
             "horse_no": 8,
@@ -19534,12 +20484,8 @@
             "form_score": 0.5
           },
           {
-            "horse_no": 3,
+            "horse_no": 7,
             "form_score": 0.0
-          },
-          {
-            "horse_no": 1,
-            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -19624,16 +20570,66 @@
         "race_no": 10,
         "name": "冬のエクスプレス賞(B)",
         "post_time": "15:40",
-        "settlement_complete": false,
-        "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 1500,
+        "all_bet_return": 1320,
+        "race_profit": -180,
+        "win_hit": false,
+        "result_finishes": [
+          4,
+          7,
+          2,
+          6,
+          3,
+          5,
+          8,
+          1
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 2 (1200円)",
+            "type": "place",
+            "horses": [
+              2
+            ],
+            "stake_yen": 1200,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1320,
+            "payout_per_100": 110
+          },
+          {
+            "label": "3連複 1-2-3 (200円)",
+            "type": "trio",
+            "horses": [
+              1,
+              2,
+              3
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 2→3→6 (100円)",
+            "type": "trifecta",
+            "horses": [
+              2,
+              3,
+              6
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 2,
-          "win_odds": 2.1,
+          "win_odds": 1.7,
           "popularity": 1
         },
         "last_top6": [
@@ -19642,20 +20638,20 @@
             "form_score": -0.5
           },
           {
-            "horse_no": 1,
-            "form_score": -0.5
-          },
-          {
             "horse_no": 3,
             "form_score": 0.0
           },
           {
-            "horse_no": 4,
+            "horse_no": 6,
             "form_score": 0.0
           },
           {
             "horse_no": 7,
-            "form_score": 0.5
+            "form_score": 1.0
+          },
+          {
+            "horse_no": 1,
+            "form_score": 0.0
           },
           {
             "horse_no": 5,
@@ -19728,21 +20724,94 @@
         "race_no": 3,
         "name": "2歳7",
         "post_time": "15:45",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          5,
+          2,
+          3,
+          7,
+          4,
+          1,
+          6
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 3-5-7 (500円)",
+            "type": "trio",
+            "horses": [
+              3,
+              5,
+              7
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 1-5-7 (200円)",
+            "type": "trio",
+            "horses": [
+              1,
+              5,
+              7
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 5→7→3 (100円)",
+            "type": "trifecta",
+            "horses": [
+              5,
+              7,
+              3
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 5→1→7 (100円)",
+            "type": "trifecta",
+            "horses": [
+              5,
+              1,
+              7
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 5,
+          "win_odds": 2.1,
           "popularity": 1
         },
         "last_top6": [
           {
-            "horse_no": 1,
+            "horse_no": 5,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 4,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 7,
             "form_score": 1.0
           },
           {
@@ -19754,15 +20823,7 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 4,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 5,
-            "form_score": 0.5
-          },
-          {
-            "horse_no": 7,
+            "horse_no": 1,
             "form_score": 1.0
           }
         ],
@@ -19828,16 +20889,69 @@
         "race_no": 11,
         "name": "日高軽種馬農業協同組合特別B2一",
         "post_time": "16:05",
-        "settlement_complete": false,
-        "cost": 900,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 1500,
+        "all_bet_return": 1100,
+        "race_profit": -400,
+        "win_hit": false,
+        "result_finishes": [
+          3,
+          2,
+          5,
+          8,
+          9,
+          10,
+          1,
+          12,
+          11,
+          4,
+          7
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 5 (1100円)",
+            "type": "place",
+            "horses": [
+              5
+            ],
+            "stake_yen": 1100,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1100,
+            "payout_per_100": 100
+          },
+          {
+            "label": "3連複 2-5-8 (200円)",
+            "type": "trio",
+            "horses": [
+              2,
+              5,
+              8
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 5→2→3 (200円)",
+            "type": "trifecta",
+            "horses": [
+              5,
+              2,
+              3
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 5,
-          "win_odds": 2.2,
+          "win_odds": 1.6,
           "popularity": 1
         },
         "last_top6": [
@@ -19846,24 +20960,24 @@
             "form_score": 5.15
           },
           {
+            "horse_no": 2,
+            "form_score": -0.5
+          },
+          {
             "horse_no": 8,
             "form_score": 2.81
-          },
-          {
-            "horse_no": 7,
-            "form_score": 3.51
-          },
-          {
-            "horse_no": 10,
-            "form_score": 1.46
           },
           {
             "horse_no": 3,
             "form_score": 1.0
           },
           {
-            "horse_no": 2,
-            "form_score": -0.5
+            "horse_no": 10,
+            "form_score": 1.96
+          },
+          {
+            "horse_no": 7,
+            "form_score": 3.51
           }
         ],
         "frozen_prediction": {
@@ -19948,22 +21062,73 @@
         "race_no": 11,
         "name": "冬萌特別(B)",
         "post_time": "16:15",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 1320,
+        "race_profit": -180,
+        "win_hit": false,
+        "result_finishes": [
+          3,
+          8,
+          7,
+          4,
+          9,
+          6,
+          1,
+          5,
+          2
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 8 (1100円)",
+            "type": "place",
+            "horses": [
+              8
+            ],
+            "stake_yen": 1100,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1320,
+            "payout_per_100": 120
+          },
+          {
+            "label": "3連複 4-8-9 (200円)",
+            "type": "trio",
+            "horses": [
+              4,
+              8,
+              9
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 8→9→3 (200円)",
+            "type": "trifecta",
+            "horses": [
+              8,
+              9,
+              3
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 8,
-          "win_odds": 1.4,
+          "win_odds": 1.3,
           "popularity": 1
         },
         "last_top6": [
           {
             "horse_no": 8,
-            "form_score": 0.5
+            "form_score": 1.0
           },
           {
             "horse_no": 9,
@@ -19974,16 +21139,16 @@
             "form_score": 1.5
           },
           {
-            "horse_no": 7,
+            "horse_no": 2,
             "form_score": 0.5
-          },
-          {
-            "horse_no": 1,
-            "form_score": -1.0
           },
           {
             "horse_no": 3,
             "form_score": -0.5
+          },
+          {
+            "horse_no": 1,
+            "form_score": -1.0
           }
         ],
         "frozen_prediction": {
@@ -20056,42 +21221,111 @@
         "race_no": 4,
         "name": "カンパネッロ賞(3歳)",
         "post_time": "16:25",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 2920,
+        "race_profit": 2020,
+        "win_hit": false,
+        "result_finishes": [
+          6,
+          10,
+          9,
+          7,
+          11,
+          5,
+          8,
+          1,
+          3,
+          2,
+          4
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 6-9-10 (400円)",
+            "type": "trio",
+            "horses": [
+              6,
+              9,
+              10
+            ],
+            "stake_yen": 400,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 2920,
+            "payout_per_100": 730
+          },
+          {
+            "label": "3連複 6-10-11 (200円)",
+            "type": "trio",
+            "horses": [
+              6,
+              10,
+              11
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 10→6→9 (200円)",
+            "type": "trifecta",
+            "horses": [
+              10,
+              6,
+              9
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 10→11→6 (100円)",
+            "type": "trifecta",
+            "horses": [
+              10,
+              11,
+              6
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 10,
+          "win_odds": 1.9,
           "popularity": 1
         },
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": -0.5
-          },
-          {
-            "horse_no": 2,
+            "horse_no": 10,
             "form_score": 0.0
           },
           {
-            "horse_no": 3,
-            "form_score": 1.0
+            "horse_no": 6,
+            "form_score": 0.5
           },
           {
-            "horse_no": 4,
-            "form_score": -0.5
+            "horse_no": 9,
+            "form_score": 0.0
           },
           {
             "horse_no": 5,
             "form_score": 0.5
           },
           {
-            "horse_no": 6,
+            "horse_no": 7,
             "form_score": 0.5
+          },
+          {
+            "horse_no": 1,
+            "form_score": -0.5
           }
         ],
         "frozen_prediction": {
@@ -20172,42 +21406,96 @@
         "race_no": 12,
         "name": "C2",
         "post_time": "16:40",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 1560,
+        "race_profit": 60,
+        "win_hit": false,
+        "result_finishes": [
+          1,
+          5,
+          2,
+          3,
+          10,
+          7,
+          4,
+          9,
+          12,
+          8,
+          6,
+          11
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 1 (1300円)",
+            "type": "place",
+            "horses": [
+              1
+            ],
+            "stake_yen": 1300,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1560,
+            "payout_per_100": 120
+          },
+          {
+            "label": "3連複 1-9-12 (100円)",
+            "type": "trio",
+            "horses": [
+              1,
+              9,
+              12
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 1→12→10 (100円)",
+            "type": "trifecta",
+            "horses": [
+              1,
+              12,
+              10
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 1,
-          "win_odds": 1.8,
+          "win_odds": 1.6,
           "popularity": 1
         },
         "last_top6": [
           {
             "horse_no": 1,
-            "form_score": -0.88
+            "form_score": -0.38
+          },
+          {
+            "horse_no": 12,
+            "form_score": 2.65
           },
           {
             "horse_no": 9,
-            "form_score": 4.96
+            "form_score": 0.5
           },
           {
-            "horse_no": 5,
-            "form_score": -0.26
-          },
-          {
-            "horse_no": 6,
-            "form_score": 1.03
+            "horse_no": 2,
+            "form_score": 2.83
           },
           {
             "horse_no": 10,
             "form_score": 2.43
           },
           {
-            "horse_no": 12,
-            "form_score": 2.65
+            "horse_no": 6,
+            "form_score": 1.03
           }
         ],
         "frozen_prediction": {
@@ -20292,33 +21580,98 @@
         "race_no": 5,
         "name": "猩々木賞(C1)",
         "post_time": "16:55",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          7,
+          8,
+          4,
+          5,
+          2,
+          1,
+          3,
+          9,
+          6,
+          11,
+          10
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 4-5-7 (500円)",
+            "type": "trio",
+            "horses": [
+              4,
+              5,
+              7
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 3-4-7 (200円)",
+            "type": "trio",
+            "horses": [
+              3,
+              4,
+              7
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 4→7→5 (100円)",
+            "type": "trifecta",
+            "horses": [
+              4,
+              7,
+              5
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 4→3→7 (100円)",
+            "type": "trifecta",
+            "horses": [
+              4,
+              3,
+              7
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 4,
+          "win_odds": 2.4,
           "popularity": 1
         },
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 3,
-            "form_score": 3.78
-          },
-          {
-            "horse_no": 2,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 4,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 7,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 10,
             "form_score": 0.0
           },
           {
@@ -20326,8 +21679,12 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 6,
-            "form_score": 1.0
+            "horse_no": 3,
+            "form_score": 3.78
+          },
+          {
+            "horse_no": 1,
+            "form_score": 0.0
           }
         ],
         "frozen_prediction": {
@@ -20408,42 +21765,110 @@
         "race_no": 6,
         "name": "YJSファイナルラウンド川崎 第1戦(C2)",
         "post_time": "17:25",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          2,
+          3,
+          10,
+          8,
+          1,
+          4,
+          6,
+          7,
+          9,
+          5
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 2-4-7 (500円)",
+            "type": "trio",
+            "horses": [
+              2,
+              4,
+              7
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 2-3-7 (200円)",
+            "type": "trio",
+            "horses": [
+              2,
+              3,
+              7
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 7→2→4 (100円)",
+            "type": "trifecta",
+            "horses": [
+              7,
+              2,
+              4
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 7→3→2 (100円)",
+            "type": "trifecta",
+            "horses": [
+              7,
+              3,
+              2
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 6,
-          "win_odds": 1.0,
+          "horse_no": 7,
+          "win_odds": 3.6,
           "popularity": 1
         },
         "last_top6": [
-          {
-            "horse_no": 6,
-            "form_score": -0.19
-          },
           {
             "horse_no": 7,
             "form_score": 2.94
           },
           {
-            "horse_no": 1,
-            "form_score": -0.5
+            "horse_no": 9,
+            "form_score": -2.63
+          },
+          {
+            "horse_no": 2,
+            "form_score": 0.0
           },
           {
             "horse_no": 3,
             "form_score": 1.0
           },
           {
-            "horse_no": 2,
-            "form_score": -0.5
+            "horse_no": 4,
+            "form_score": -1.16
           },
           {
-            "horse_no": 5,
-            "form_score": -0.1
+            "horse_no": 8,
+            "form_score": -1.24
           }
         ],
         "frozen_prediction": {
@@ -20520,16 +21945,84 @@
         "race_no": 7,
         "name": "柊賞(C1)",
         "post_time": "17:55",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          3,
+          1,
+          5,
+          9,
+          10,
+          2,
+          6,
+          7,
+          8,
+          4
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 1-5-8 (400円)",
+            "type": "trio",
+            "horses": [
+              1,
+              5,
+              8
+            ],
+            "stake_yen": 400,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 1-5-9 (300円)",
+            "type": "trio",
+            "horses": [
+              1,
+              5,
+              9
+            ],
+            "stake_yen": 300,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 1→5→8 (100円)",
+            "type": "trifecta",
+            "horses": [
+              1,
+              5,
+              8
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 1→9→5 (100円)",
+            "type": "trifecta",
+            "horses": [
+              1,
+              9,
+              5
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 1,
-          "win_odds": 1.0,
+          "win_odds": 2.2,
           "popularity": 1
         },
         "last_top6": [
@@ -20538,24 +22031,24 @@
             "form_score": 4.61
           },
           {
-            "horse_no": 2,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 5,
             "form_score": 2.87
-          },
-          {
-            "horse_no": 3,
-            "form_score": -1.03
           },
           {
             "horse_no": 8,
             "form_score": 2.65
           },
           {
-            "horse_no": 4,
-            "form_score": -5.25
+            "horse_no": 9,
+            "form_score": -1.38
+          },
+          {
+            "horse_no": 2,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 10,
+            "form_score": -2.86
           }
         ],
         "frozen_prediction": {
@@ -20632,30 +22125,75 @@
         "race_no": 8,
         "name": "YJSファイナルラウンド川崎 第2戦(C2)",
         "post_time": "18:25",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 1200,
+        "race_profit": -300,
+        "win_hit": false,
+        "result_finishes": [
+          8,
+          4,
+          3,
+          5,
+          10,
+          1,
+          7,
+          2,
+          9,
+          6,
+          11
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 8 (1200円)",
+            "type": "place",
+            "horses": [
+              8
+            ],
+            "stake_yen": 1200,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1200,
+            "payout_per_100": 100
+          },
+          {
+            "label": "3連複 4-6-8 (200円)",
+            "type": "trio",
+            "horses": [
+              4,
+              6,
+              8
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 8→4→2 (100円)",
+            "type": "trifecta",
+            "horses": [
+              8,
+              4,
+              2
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 8,
-          "win_odds": 1.0,
+          "win_odds": 1.3,
           "popularity": 1
         },
         "last_top6": [
           {
             "horse_no": 8,
-            "form_score": 3.65
-          },
-          {
-            "horse_no": 1,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 2,
-            "form_score": 1.33
+            "form_score": 4.15
           },
           {
             "horse_no": 4,
@@ -20666,8 +22204,16 @@
             "form_score": 1.5
           },
           {
-            "horse_no": 3,
-            "form_score": -2.26
+            "horse_no": 5,
+            "form_score": -0.92
+          },
+          {
+            "horse_no": 10,
+            "form_score": -0.45
+          },
+          {
+            "horse_no": 1,
+            "form_score": 0.0
           }
         ],
         "frozen_prediction": {
@@ -20748,16 +22294,65 @@
         "race_no": 9,
         "name": "シャイニングドリーム賞(2歳) OP",
         "post_time": "18:55",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 1320,
+        "race_profit": -180,
+        "win_hit": false,
+        "result_finishes": [
+          6,
+          4,
+          7,
+          5,
+          3,
+          1,
+          2
+        ],
+        "settled_lines": [
+          {
+            "label": "複勝 6 (1100円)",
+            "type": "place",
+            "horses": [
+              6
+            ],
+            "stake_yen": 1100,
+            "hit": true,
+            "finish_match": true,
+            "return_yen": 1320,
+            "payout_per_100": 120
+          },
+          {
+            "label": "3連複 3-6-7 (200円)",
+            "type": "trio",
+            "horses": [
+              3,
+              6,
+              7
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 6→7→4 (200円)",
+            "type": "trifecta",
+            "horses": [
+              6,
+              7,
+              4
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 6,
-          "win_odds": 1.0,
+          "win_odds": 1.2,
           "popularity": 1
         },
         "last_top6": [
@@ -20766,16 +22361,8 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 1,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 2,
-            "form_score": 1.0
-          },
-          {
-            "horse_no": 3,
-            "form_score": 1.94
+            "horse_no": 7,
+            "form_score": 0.5
           },
           {
             "horse_no": 4,
@@ -20783,7 +22370,15 @@
           },
           {
             "horse_no": 5,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 1,
             "form_score": 0.0
+          },
+          {
+            "horse_no": 2,
+            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -20848,33 +22443,89 @@
         "race_no": 10,
         "name": "YJSファイナルラウンド川崎 第3戦(C2)",
         "post_time": "19:30",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          4,
+          9,
+          6,
+          1,
+          7,
+          2,
+          8,
+          10,
+          3,
+          11
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 1-5-9 (500円)",
+            "type": "trio",
+            "horses": [
+              1,
+              5,
+              9
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 1-5-6 (200円)",
+            "type": "trio",
+            "horses": [
+              1,
+              5,
+              6
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 5→1→9 (100円)",
+            "type": "trifecta",
+            "horses": [
+              5,
+              1,
+              9
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 5→6→1 (100円)",
+            "type": "trifecta",
+            "horses": [
+              5,
+              6,
+              1
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 5,
+          "win_odds": 3.5,
           "popularity": 1
         },
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 2,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 3,
-            "form_score": 0.5
-          },
-          {
-            "horse_no": 4,
+            "horse_no": 11,
             "form_score": 0.0
           },
           {
@@ -20884,6 +22535,18 @@
           {
             "horse_no": 5,
             "form_score": -0.5
+          },
+          {
+            "horse_no": 9,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 1,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 7,
+            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -20964,25 +22627,88 @@
         "race_no": 11,
         "name": "リゲル特別(B1B2)",
         "post_time": "20:10",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          4,
+          3,
+          5,
+          1,
+          6,
+          2,
+          7,
+          9,
+          8
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 3-5-6 (500円)",
+            "type": "trio",
+            "horses": [
+              3,
+              5,
+              6
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 3-4-6 (100円)",
+            "type": "trio",
+            "horses": [
+              3,
+              4,
+              6
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 6→3→5 (200円)",
+            "type": "trifecta",
+            "horses": [
+              6,
+              3,
+              5
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 6→4→3 (100円)",
+            "type": "trifecta",
+            "horses": [
+              6,
+              4,
+              3
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 6,
+          "win_odds": 2.2,
           "popularity": 1
         },
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 2,
+            "horse_no": 6,
             "form_score": 0.5
           },
           {
@@ -20990,16 +22716,20 @@
             "form_score": 1.5
           },
           {
-            "horse_no": 4,
-            "form_score": 0.5
-          },
-          {
             "horse_no": 5,
             "form_score": 0.0
           },
           {
-            "horse_no": 6,
+            "horse_no": 2,
             "form_score": 0.5
+          },
+          {
+            "horse_no": 4,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 1,
+            "form_score": 0.0
           }
         ],
         "frozen_prediction": {
@@ -21072,42 +22802,114 @@
         "race_no": 12,
         "name": "湯河原梅林「梅の宴」特別(B3)",
         "post_time": "20:50",
-        "settlement_complete": false,
-        "cost": 1500,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "settlement_complete": true,
+        "cost": 900,
+        "all_bet_return": 0,
+        "race_profit": -900,
+        "win_hit": false,
+        "result_finishes": [
+          11,
+          14,
+          2,
+          13,
+          1,
+          8,
+          3,
+          12,
+          9,
+          4,
+          10,
+          7,
+          6,
+          5
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 1-3-12 (500円)",
+            "type": "trio",
+            "horses": [
+              1,
+              3,
+              12
+            ],
+            "stake_yen": 500,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連複 1-10-12 (200円)",
+            "type": "trio",
+            "horses": [
+              1,
+              10,
+              12
+            ],
+            "stake_yen": 200,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 12→1→3 (100円)",
+            "type": "trifecta",
+            "horses": [
+              12,
+              1,
+              3
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          },
+          {
+            "label": "3連単 12→10→1 (100円)",
+            "type": "trifecta",
+            "horses": [
+              12,
+              10,
+              1
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 12,
+          "win_odds": 3.5,
           "popularity": 1
         },
         "last_top6": [
           {
-            "horse_no": 1,
+            "horse_no": 12,
             "form_score": 1.0
-          },
-          {
-            "horse_no": 2,
-            "form_score": 0.0
           },
           {
             "horse_no": 3,
-            "form_score": 0.5
-          },
-          {
-            "horse_no": 4,
             "form_score": 1.0
           },
           {
-            "horse_no": 5,
+            "horse_no": 1,
             "form_score": 1.5
           },
           {
-            "horse_no": 6,
+            "horse_no": 11,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 10,
             "form_score": 1.0
+          },
+          {
+            "horse_no": 13,
+            "form_score": 0.0
           }
         ],
         "frozen_prediction": {
