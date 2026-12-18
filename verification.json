@@ -1,33 +1,32 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-17T21:39:43+09:00",
-  "race_date": "2026-12-17",
-  "history_updated_at": "2026-12-17T21:31:03.350072+09:00",
+  "verified_at": "2026-12-18T22:14:00+09:00",
+  "race_date": "2026-12-18",
+  "history_updated_at": "2026-12-18T22:01:13.140870+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202647121708",
-    "race_label": "笠松8R C8組",
+    "race_id": "202650121805",
+    "race_label": "園田5R ステップアップ2026(2歳)",
     "kind": "地方",
-    "axis_no": 8,
-    "axis_name": "カセノソレイユ",
-    "axis_score": 25.0,
-    "axis_odds": 1.0,
-    "score_gap": 12.41,
-    "race_confidence_score": 92.5,
-    "tier": "S",
-    "stamp": "筆頭軸",
-    "suggested_title": "【筆頭軸】笠松8R C8組 ◎カセノソレイユ、指数差12.41で抜けた評価（低配当注意）",
+    "axis_no": 7,
+    "axis_name": "スマイルブロック",
+    "axis_score": 23.45,
+    "axis_odds": 1.3,
+    "score_gap": 9.18,
+    "race_confidence_score": 70.0,
+    "tier": "A",
+    "stamp": "有力軸",
+    "suggested_title": "【有力軸】園田5R ステップアップ2026(2歳) ◎スマイルブロックが軸有力（指数差9.18）（低配当注意）",
     "cautions": [
-      "単勝1.0倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+      "単勝1.3倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
     ],
     "tickets_lines": [
-      "複勝 8 (1000円)",
-      "3連複 5-7-8 (200円)",
-      "3連複 6-7-8 (200円)",
-      "3連単 8→7→5 (100円)"
+      "複勝 7 (1200円)",
+      "3連複 3-7-8 (200円)",
+      "3連単 7→8→5 (100円)"
     ]
   },
   "result": {
@@ -36,35 +35,35 @@
     "top3": [
       {
         "rank": 1,
-        "horse_no": 8,
-        "name": "カセノソレイユ"
+        "horse_no": 7,
+        "name": "スマイルブロック"
       },
       {
         "rank": 2,
-        "horse_no": 7,
-        "name": "サートゥルチェア"
+        "horse_no": 5,
+        "name": "モーモーインパクト"
       },
       {
         "rank": 3,
-        "horse_no": 1,
-        "name": "スッサンファースト"
+        "horse_no": 3,
+        "name": "カツノチャンス"
       }
     ],
     "cost_yen": 1500,
-    "all_bet_return_yen": 1000,
-    "race_profit_yen": -500,
-    "roi_pct": 66.7,
+    "all_bet_return_yen": 1430,
+    "race_profit_yen": -70,
+    "roi_pct": 95.3,
     "win_hit": false,
     "win_return_yen": 0,
-    "settled_line_count": 4,
+    "settled_line_count": 3,
     "hit_line_count": 1,
     "hit_lines": [
       {
-        "label": "複勝 8 (1000円)",
+        "label": "複勝 7 (1100円)",
         "type": "place",
-        "stake_yen": 1000,
-        "return_yen": 1000,
-        "payout_per_100": 100
+        "stake_yen": 1100,
+        "return_yen": 1430,
+        "payout_per_100": 130
       }
     ],
     "ticket_consistency": "differs_from_morning_pick"
@@ -74,18 +73,18 @@
     "ticket_eval": "赤字（一部的中）",
     "overall_verdict": "軸的中・収支赤字（取りこぼし）"
   },
-  "evening_headline_suggestion": "◎カセノソレイユ、1着も買い目は−500円（回収率66.7%） ― 笠松8R C8組、取りこぼし",
+  "evening_headline_suggestion": "◎スマイルブロック、1着も買い目は−70円（回収率95.3%） ― 園田5R ステップアップ2026(2歳)、取りこぼし",
   "day_summary_reference": {
-    "race_date": "2026-12-17",
-    "total_races_in_history": 35,
-    "settled_races": 34,
+    "race_date": "2026-12-18",
+    "total_races_in_history": 36,
+    "settled_races": 35,
     "unsettled_or_cancelled_races": 1,
-    "total_cost_yen": 40800,
-    "total_return_yen": 29600,
-    "total_profit_yen": -11200,
-    "roi_pct": 72.5,
+    "total_cost_yen": 41700,
+    "total_return_yen": 51200,
+    "total_profit_yen": 9500,
+    "roi_pct": 122.8,
     "axis_win_hits": 0,
-    "axis_top3_hits": 25,
-    "axis_top3_rate_pct": 73.5
+    "axis_top3_hits": 26,
+    "axis_top3_rate_pct": 74.3
   }
 }
