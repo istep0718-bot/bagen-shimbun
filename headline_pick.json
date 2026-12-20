@@ -2,8 +2,8 @@
   "schema_version": "headline_pick.v2",
   "rule": "v2",
   "race_date": "2026-12-20",
-  "data_generated_at": "2026-12-20T08:01:14.119150+09:00",
-  "picked_at": "2026-12-20T08:08:35+09:00",
+  "data_generated_at": "2026-12-20T10:36:46.563856+09:00",
+  "picked_at": "2026-12-20T10:48:09+09:00",
   "pick_mode": "race",
   "headline": {
     "tier": "S",
@@ -74,7 +74,7 @@
   },
   "selection_summary": {
     "total_races": 82,
-    "eligible_races_gap_ge_3": 19,
+    "eligible_races_gap_ge_3": 31,
     "candidates_top": [
       {
         "race_id": "202655122006",
@@ -91,29 +91,15 @@
         "tier": "S"
       },
       {
-        "race_id": "202655122010",
+        "race_id": "202636122011",
         "kind": "地方",
-        "race_label": "佐賀10R ラークスパー賞(A2)",
-        "axis_no": 2,
-        "axis_name": "ウイントールキン",
-        "axis_odds": 2.2,
-        "score_gap": 9.37,
-        "race_confidence_score": 80.9,
-        "race_grade": "注目レース",
-        "pure_axis_match": true,
-        "feature_priority_v2": 0,
-        "tier": "A"
-      },
-      {
-        "race_id": "202636122007",
-        "kind": "地方",
-        "race_label": "水沢7R C1",
+        "race_label": "水沢11R 水仙特別(A)",
         "axis_no": 7,
-        "axis_name": "トキノシャトー",
-        "axis_odds": 2.6,
-        "score_gap": 9.11,
-        "race_confidence_score": 92.5,
-        "race_grade": "超おすすめ",
+        "axis_name": "イタズラベガ",
+        "axis_odds": 3.1,
+        "score_gap": 8.2,
+        "race_confidence_score": 100.0,
+        "race_grade": "データ不足・様子見",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "A"
@@ -124,7 +110,7 @@
         "race_label": "阪神1R 2歳未勝利",
         "axis_no": 6,
         "axis_name": "シブレット",
-        "axis_odds": 1.6,
+        "axis_odds": 1.8,
         "score_gap": 6.71,
         "race_confidence_score": 91.0,
         "race_grade": "超おすすめ",
@@ -133,18 +119,32 @@
         "tier": "A"
       },
       {
-        "race_id": "202654122002",
+        "race_id": "202609050610",
+        "kind": "中央",
+        "race_label": "阪神10R ベテルギウスS",
+        "axis_no": 3,
+        "axis_name": "クインズショコラ",
+        "axis_odds": 10.3,
+        "score_gap": 3.29,
+        "race_confidence_score": 75.0,
+        "race_grade": "データ不足・様子見",
+        "pure_axis_match": true,
+        "feature_priority_v2": 2,
+        "tier": "B"
+      },
+      {
+        "race_id": "202665122002",
         "kind": "地方",
-        "race_label": "高知2R C3ー16",
+        "race_label": "帯広2R 第五回忘年会は蟹鍋記念(2歳)",
         "axis_no": 1,
-        "axis_name": "ディメンシア",
+        "axis_name": "ミスアショロ",
         "axis_odds": 1.0,
-        "score_gap": 6.6,
-        "race_confidence_score": 84.0,
+        "score_gap": 3.12,
+        "race_confidence_score": 73.0,
         "race_grade": "注目レース",
         "pure_axis_match": true,
-        "feature_priority_v2": 0,
-        "tier": "A"
+        "feature_priority_v2": 1,
+        "tier": "B"
       }
     ]
   }
