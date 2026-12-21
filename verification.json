@@ -1,90 +1,90 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-20T21:39:24+09:00",
-  "race_date": "2026-12-20",
-  "history_updated_at": "2026-12-20T21:31:03.426462+09:00",
+  "verified_at": "2026-12-21T22:18:22+09:00",
+  "race_date": "2026-12-21",
+  "history_updated_at": "2026-12-21T22:01:10.072245+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202655122006",
-    "race_label": "佐賀6R 佐賀2歳優駿 重賞",
+    "race_id": "202636122110",
+    "race_label": "水沢10R スイートアリッサム賞(C1)",
     "kind": "地方",
-    "axis_no": 5,
-    "axis_name": "リケアルンバ",
-    "axis_score": 32.64,
-    "axis_odds": 1.2,
-    "score_gap": 14.54,
-    "race_confidence_score": 87.7,
+    "axis_no": 8,
+    "axis_name": "テキサスバローズ",
+    "axis_score": 32.66,
+    "axis_odds": 1.5,
+    "score_gap": 11.61,
+    "race_confidence_score": 91.7,
     "tier": "S",
     "stamp": "筆頭軸",
-    "suggested_title": "【筆頭軸】佐賀6R 佐賀2歳優駿 重賞 ◎リケアルンバ、指数差14.54で抜けた評価（低配当注意）",
+    "suggested_title": "【筆頭軸】水沢10R スイートアリッサム賞(C1) ◎テキサスバローズ、指数差11.61で抜けた評価（低配当注意）",
     "cautions": [
-      "単勝1.2倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+      "単勝1.5倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
     ],
     "tickets_lines": [
-      "複勝 5 (1300円)",
-      "3連複 5-7-9 (100円)",
-      "3連単 5→9→6 (100円)"
+      "複勝 8 (1300円)",
+      "3連複 4-8-11 (100円)",
+      "3連単 8→11→7 (100円)"
     ]
   },
   "result": {
     "settlement_status": "払戻確認済み・精算完了",
-    "axis_finish_rank": 1,
+    "axis_finish_rank": 2,
     "top3": [
       {
         "rank": 1,
-        "horse_no": 5,
-        "name": "リケアルンバ"
+        "horse_no": 9,
+        "name": "ビクトリーサイト"
       },
       {
         "rank": 2,
-        "horse_no": 9,
-        "name": "テムグロリア"
+        "horse_no": 8,
+        "name": "テキサスバローズ"
       },
       {
         "rank": 3,
-        "horse_no": 6,
-        "name": "ブラックタイクーン"
+        "horse_no": 1,
+        "name": "ノクターナリティ"
       }
     ],
     "cost_yen": 1500,
-    "all_bet_return_yen": 1200,
-    "race_profit_yen": -300,
-    "roi_pct": 80.0,
+    "all_bet_return_yen": 1430,
+    "race_profit_yen": -70,
+    "roi_pct": 95.3,
     "win_hit": false,
     "win_return_yen": 0,
-    "settled_line_count": 4,
+    "settled_line_count": 3,
     "hit_line_count": 1,
     "hit_lines": [
       {
-        "label": "複勝 5 (1200円)",
+        "label": "複勝 8 (1300円)",
         "type": "place",
-        "stake_yen": 1200,
-        "return_yen": 1200,
-        "payout_per_100": 100
+        "stake_yen": 1300,
+        "return_yen": 1430,
+        "payout_per_100": 110
       }
     ],
     "ticket_consistency": "differs_from_morning_pick"
   },
   "evaluation": {
-    "axis_eval": "1着",
+    "axis_eval": "2着（馬券圏内）",
     "ticket_eval": "赤字（一部的中）",
-    "overall_verdict": "軸的中・収支赤字（取りこぼし）"
+    "overall_verdict": "圏内・収支赤字"
   },
-  "evening_headline_suggestion": "◎リケアルンバ、1着も買い目は−300円（回収率80.0%） ― 佐賀6R 佐賀2歳優駿 重賞、取りこぼし",
+  "evening_headline_suggestion": "◎テキサスバローズ、2着も買い目は−70円（回収率95.3%） ― 水沢10R スイートアリッサム賞(C1)",
   "day_summary_reference": {
-    "race_date": "2026-12-20",
-    "total_races_in_history": 82,
-    "settled_races": 82,
+    "race_date": "2026-12-21",
+    "total_races_in_history": 60,
+    "settled_races": 60,
     "unsettled_or_cancelled_races": 0,
-    "total_cost_yen": 82800,
-    "total_return_yen": 44350,
-    "total_profit_yen": -38450,
-    "roi_pct": 53.6,
+    "total_cost_yen": 67800,
+    "total_return_yen": 54290,
+    "total_profit_yen": -13510,
+    "roi_pct": 80.1,
     "axis_win_hits": 0,
-    "axis_top3_hits": 40,
-    "axis_top3_rate_pct": 48.8
+    "axis_top3_hits": 38,
+    "axis_top3_rate_pct": 63.3
   }
 }
