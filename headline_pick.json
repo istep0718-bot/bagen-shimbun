@@ -2,8 +2,8 @@
   "schema_version": "headline_pick.v2",
   "rule": "v2",
   "race_date": "2026-12-22",
-  "data_generated_at": "2026-12-22T08:01:14.371037+09:00",
-  "picked_at": "2026-12-22T08:09:27+09:00",
+  "data_generated_at": "2026-12-22T12:38:31.514287+09:00",
+  "picked_at": "2026-12-22T12:50:25+09:00",
   "pick_mode": "race",
   "headline": {
     "tier": "A",
@@ -11,14 +11,12 @@
     "stamp": "有力軸",
     "base_tier": "A",
     "tier_demoted_for_pure_mismatch": false,
-    "low_odds_caution": true,
+    "low_odds_caution": false,
     "grade_caution": false,
     "pure_mismatch_caution": false,
-    "cautions": [
-      "単勝1.2倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
-    ],
-    "selection_reason": "Tier A（有力軸） / 指数差8.93 / 同Tier内の地方重賞優先",
-    "suggested_title": "【有力軸】金沢9R 雪華纏いし白蓮の王お誕生日記念(C2) ◎ギザキズラヴが軸有力（指数差8.93）（低配当注意）"
+    "cautions": [],
+    "selection_reason": "Tier A（有力軸） / 指数差5.70 / 同Tier内の地方重賞優先",
+    "suggested_title": "【有力軸】金沢9R 雪華纏いし白蓮の王お誕生日記念(C2) ◎ギザキズラヴが軸有力（指数差5.70）"
   },
   "race": {
     "race_id": "202646122209",
@@ -34,19 +32,19 @@
     "race_grade": "注目レース",
     "is_featured_race": true,
     "feature_priority_v2": 1,
-    "score_gap": 8.93,
+    "score_gap": 5.7,
     "axis": {
       "horse_no": 7,
       "name": "ギザキズラヴ",
-      "score": 23.02,
-      "odds": 1.2,
+      "score": 21.18,
+      "odds": 1.9,
       "odds_free_rank": 1
     },
     "second": {
-      "horse_no": 5,
-      "name": "メイショウバリスタ",
-      "score": 14.09,
-      "odds": 8.5
+      "horse_no": 1,
+      "name": "パラフローラ",
+      "score": 15.48,
+      "odds": 6.0
     },
     "pure_axis": {
       "horse_no": 7,
@@ -55,18 +53,19 @@
     },
     "tickets": {
       "pattern_type": "B",
-      "cost_yen": 1500,
+      "cost_yen": 900,
       "lines": [
-        "複勝 7 (1100円)",
-        "3連複 3-5-7 (300円)",
-        "3連単 7→5→1 (100円)"
+        "3連複 1-5-7 (400円)",
+        "3連複 1-2-7 (300円)",
+        "3連単 7→1→5 (100円)",
+        "3連単 7→2→1 (100円)"
       ]
     }
   },
   "featured_chuo_note": null,
   "selection_summary": {
     "total_races": 48,
-    "eligible_races_gap_ge_3": 21,
+    "eligible_races_gap_ge_3": 28,
     "candidates_top": [
       {
         "race_id": "202646122209",
@@ -74,8 +73,8 @@
         "race_label": "金沢9R 雪華纏いし白蓮の王お誕生日記念(C2)",
         "axis_no": 7,
         "axis_name": "ギザキズラヴ",
-        "axis_odds": 1.2,
-        "score_gap": 8.93,
+        "axis_odds": 1.9,
+        "score_gap": 5.7,
         "race_confidence_score": 70.0,
         "race_grade": "注目レース",
         "pure_axis_match": true,
@@ -83,58 +82,58 @@
         "tier": "A"
       },
       {
-        "race_id": "202648122201",
+        "race_id": "202650122211",
         "kind": "地方",
-        "race_label": "名古屋1R C22組",
-        "axis_no": 7,
-        "axis_name": "サノノスレーヴ",
-        "axis_odds": 4.6,
-        "score_gap": 8.05,
-        "race_confidence_score": 85.9,
+        "race_label": "園田11R 太子ひまわり特別B2",
+        "axis_no": 3,
+        "axis_name": "リマンシテ",
+        "axis_odds": 1.1,
+        "score_gap": 7.86,
+        "race_confidence_score": 73.6,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "A"
       },
       {
-        "race_id": "202650122206",
+        "race_id": "202648122209",
         "kind": "地方",
-        "race_label": "園田6R C3",
-        "axis_no": 5,
-        "axis_name": "ウエルカムキリシマ",
-        "axis_odds": 2.0,
-        "score_gap": 7.53,
-        "race_confidence_score": 96.3,
+        "race_label": "名古屋9R 冬至特別(A)",
+        "axis_no": 10,
+        "axis_name": "ヤクジョ",
+        "axis_odds": 1.7,
+        "score_gap": 5.37,
+        "race_confidence_score": 76.7,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "A"
       },
       {
-        "race_id": "202642122208",
+        "race_id": "202646122204",
         "kind": "地方",
-        "race_label": "浦和8R ターコイズ特別(C1)",
-        "axis_no": 1,
-        "axis_name": "ハニーマスタード",
-        "axis_odds": 1.5,
-        "score_gap": 6.25,
-        "race_confidence_score": 88.3,
+        "race_label": "金沢4R C215",
+        "axis_no": 10,
+        "axis_name": "オメガオリーブ",
+        "axis_odds": 1.0,
+        "score_gap": 13.22,
+        "race_confidence_score": 93.0,
         "race_grade": "注目レース",
-        "pure_axis_match": true,
+        "pure_axis_match": false,
         "feature_priority_v2": 0,
         "tier": "A"
       },
       {
-        "race_id": "202650122207",
+        "race_id": "202650122208",
         "kind": "地方",
-        "race_label": "園田7R 2歳未勝利",
-        "axis_no": 5,
-        "axis_name": "ビゼンカゲミツ",
-        "axis_odds": 3.3,
-        "score_gap": 5.34,
-        "race_confidence_score": 84.9,
+        "race_label": "園田8R C3一",
+        "axis_no": 6,
+        "axis_name": "ダイゴリュウジン",
+        "axis_odds": 1.1,
+        "score_gap": 10.23,
+        "race_confidence_score": 65.0,
         "race_grade": "注目レース",
-        "pure_axis_match": true,
+        "pure_axis_match": false,
         "feature_priority_v2": 0,
         "tier": "A"
       }
