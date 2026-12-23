@@ -1,87 +1,81 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-22T23:17:55+09:00",
-  "race_date": "2026-12-22",
-  "history_updated_at": "2026-12-22T23:01:19.846848+09:00",
+  "verified_at": "2026-12-23T22:20:02+09:00",
+  "race_date": "2026-12-23",
+  "history_updated_at": "2026-12-23T22:04:30.762183+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202646122209",
-    "race_label": "金沢9R 雪華纏いし白蓮の王お誕生日記念(C2)",
+    "race_id": "202642122310",
+    "race_label": "浦和10R ディセンバー特別(B1B2)",
     "kind": "地方",
-    "axis_no": 7,
-    "axis_name": "ギザキズラヴ",
-    "axis_score": 21.18,
-    "axis_odds": 1.9,
-    "score_gap": 5.7,
-    "race_confidence_score": 70.0,
+    "axis_no": 2,
+    "axis_name": "ソルジェンテポー",
+    "axis_score": 22.95,
+    "axis_odds": 1.3,
+    "score_gap": 7.62,
+    "race_confidence_score": 73.8,
     "tier": "A",
     "stamp": "有力軸",
-    "suggested_title": "【有力軸】金沢9R 雪華纏いし白蓮の王お誕生日記念(C2) ◎ギザキズラヴが軸有力（指数差5.70）",
-    "cautions": [],
+    "suggested_title": "【有力軸】浦和10R ディセンバー特別(B1B2) ◎ソルジェンテポーが軸有力（指数差7.62）（低配当注意）",
+    "cautions": [
+      "単勝1.3倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+    ],
     "tickets_lines": [
-      "3連複 1-5-7 (400円)",
-      "3連複 1-2-7 (300円)",
-      "3連単 7→1→5 (100円)",
-      "3連単 7→2→1 (100円)"
+      "3連複 2-3-6 (500円)",
+      "3連複 1-2-3 (400円)",
+      "3連単 2→3→6 (200円)",
+      "3連単 2→1→3 (100円)"
     ]
   },
   "result": {
-    "settlement_status": "払戻確認済み・精算完了",
+    "settlement_status": "払戻確認済み・的中なし・精算完了",
     "axis_finish_rank": 1,
     "top3": [
       {
         "rank": 1,
-        "horse_no": 7,
-        "name": "ギザキズラヴ"
+        "horse_no": 2,
+        "name": "ソルジェンテポー"
       },
       {
         "rank": 2,
-        "horse_no": 1,
-        "name": "パラフローラ"
+        "horse_no": 11,
+        "name": "フクチャンキング"
       },
       {
         "rank": 3,
-        "horse_no": 5,
-        "name": "メイショウバリスタ"
+        "horse_no": 7,
+        "name": "エイシンスコッティ"
       }
     ],
     "cost_yen": 1200,
-    "all_bet_return_yen": 2760,
-    "race_profit_yen": 1560,
-    "roi_pct": 230.0,
+    "all_bet_return_yen": 0,
+    "race_profit_yen": -1200,
+    "roi_pct": 0.0,
     "win_hit": false,
     "win_return_yen": 0,
-    "settled_line_count": 3,
-    "hit_line_count": 1,
-    "hit_lines": [
-      {
-        "label": "3連単 7→1→5 (600円)",
-        "type": "trifecta",
-        "stake_yen": 600,
-        "return_yen": 2760,
-        "payout_per_100": 460
-      }
-    ],
+    "settled_line_count": 4,
+    "hit_line_count": 0,
+    "hit_lines": [],
     "ticket_consistency": "differs_from_morning_pick"
   },
   "evaluation": {
     "axis_eval": "1着",
-    "ticket_eval": "黒字",
-    "overall_verdict": "完全的中（軸1着・買い目黒字）"
+    "ticket_eval": "全不的中",
+    "overall_verdict": "軸的中・買い目不的中"
   },
-  "evening_headline_suggestion": "◎ギザキズラヴ、1着で買い目も+1,560円（回収率230.0%） ― 金沢9R 雪華纏いし白蓮の王お誕生日記念(C2)",
+  "evening_headline_suggestion": "◎ソルジェンテポー、1着も買い目は−1,200円（回収率0.0%） ― 浦和10R ディセンバー特別(B1B2)、取りこぼし",
   "day_summary_reference": {
-    "race_date": "2026-12-22",
+    "race_date": "2026-12-23",
     "total_races_in_history": 48,
     "settled_races": 48,
     "unsettled_or_cancelled_races": 0,
-    "total_cost_yen": 52800,
-    "total_return_yen": 40320,
-    "total_profit_yen": -12480,
-    "roi_pct": 76.4,
+    "total_cost_yen": 50400,
+    "total_return_yen": 30010,
+    "total_profit_yen": -20390,
+    "roi_pct": 59.5,
     "axis_win_hits": 0,
     "axis_top3_hits": 33,
     "axis_top3_rate_pct": 68.8
