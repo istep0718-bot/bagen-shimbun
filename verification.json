@@ -1,56 +1,59 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-24T21:43:13+09:00",
-  "race_date": "2026-12-24",
-  "history_updated_at": "2026-12-24T21:31:04.609664+09:00",
+  "verified_at": "2026-12-25T22:15:44+09:00",
+  "race_date": "2026-12-25",
+  "history_updated_at": "2026-12-25T22:04:44.368364+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202650122410",
-    "race_label": "園田10R C1",
+    "race_id": "202648122511",
+    "race_label": "名古屋11R 2026ゴールデンファイナル特別(A)",
     "kind": "地方",
     "axis_no": 9,
-    "axis_name": "マカロンブルー",
-    "axis_score": 22.15,
-    "axis_odds": 1.8,
-    "score_gap": 6.53,
-    "race_confidence_score": 70.0,
-    "tier": "A",
-    "stamp": "有力軸",
-    "suggested_title": "【有力軸】園田10R C1 ◎マカロンブルーが軸有力（指数差6.53）",
-    "cautions": [],
+    "axis_name": "ショウナンナスカ",
+    "axis_score": 31.79,
+    "axis_odds": 1.1,
+    "score_gap": 18.19,
+    "race_confidence_score": 100.0,
+    "tier": "S",
+    "stamp": "筆頭軸",
+    "suggested_title": "【筆頭軸】名古屋11R 2026ゴールデンファイナル特別(A) ◎ショウナンナスカ、指数差18.19で抜けた評価（低配当注意）",
+    "cautions": [
+      "単勝1.1倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る",
+      "レース格付けが「データ不足・様子見」：指数差の大きさとは別にデータ網羅性に留意"
+    ],
     "tickets_lines": [
-      "3連複 3-4-9 (700円)",
-      "3連複 4-8-9 (200円)",
-      "3連単 9→4→3 (200円)",
-      "3連単 9→8→4 (100円)"
+      "3連複 1-2-9 (400円)",
+      "3連複 1-3-9 (400円)",
+      "3連単 9→1→2 (200円)",
+      "3連単 9→3→1 (200円)"
     ]
   },
   "result": {
     "settlement_status": "払戻確認済み・的中なし・精算完了",
-    "axis_finish_rank": 2,
+    "axis_finish_rank": 1,
     "top3": [
       {
         "rank": 1,
-        "horse_no": 10,
-        "name": "ワンダーブレス"
+        "horse_no": 9,
+        "name": "ショウナンナスカ"
       },
       {
         "rank": 2,
-        "horse_no": 9,
-        "name": "マカロンブルー"
+        "horse_no": 8,
+        "name": "フォーサイドナイン"
       },
       {
         "rank": 3,
         "horse_no": 3,
-        "name": "マーゴットクリュグ"
+        "name": "メモリードライブ"
       }
     ],
-    "cost_yen": 900,
+    "cost_yen": 1200,
     "all_bet_return_yen": 0,
-    "race_profit_yen": -900,
+    "race_profit_yen": -1200,
     "roi_pct": 0.0,
     "win_hit": false,
     "win_return_yen": 0,
@@ -60,22 +63,22 @@
     "ticket_consistency": "differs_from_morning_pick"
   },
   "evaluation": {
-    "axis_eval": "2着（馬券圏内）",
+    "axis_eval": "1着",
     "ticket_eval": "全不的中",
-    "overall_verdict": "圏内・買い目全不的中"
+    "overall_verdict": "軸的中・買い目不的中"
   },
-  "evening_headline_suggestion": "◎マカロンブルー、2着も買い目は−900円（回収率0.0%） ― 園田10R C1",
+  "evening_headline_suggestion": "◎ショウナンナスカ、1着も買い目は−1,200円（回収率0.0%） ― 名古屋11R 2026ゴールデンファイナル特別(A)、取りこぼし",
   "day_summary_reference": {
-    "race_date": "2026-12-24",
+    "race_date": "2026-12-25",
     "total_races_in_history": 47,
     "settled_races": 47,
     "unsettled_or_cancelled_races": 0,
-    "total_cost_yen": 48300,
-    "total_return_yen": 41450,
-    "total_profit_yen": -6850,
-    "roi_pct": 85.8,
+    "total_cost_yen": 49500,
+    "total_return_yen": 17140,
+    "total_profit_yen": -32360,
+    "roi_pct": 34.6,
     "axis_win_hits": 0,
-    "axis_top3_hits": 38,
-    "axis_top3_rate_pct": 80.9
+    "axis_top3_hits": 27,
+    "axis_top3_rate_pct": 57.4
   }
 }
