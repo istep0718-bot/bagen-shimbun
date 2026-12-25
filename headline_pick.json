@@ -2,8 +2,8 @@
   "schema_version": "headline_pick.v2",
   "rule": "v2",
   "race_date": "2026-12-25",
-  "data_generated_at": "2026-12-25T08:01:09.314921+09:00",
-  "picked_at": "2026-12-25T08:09:53+09:00",
+  "data_generated_at": "2026-12-25T11:52:08.842937+09:00",
+  "picked_at": "2026-12-25T11:59:02+09:00",
   "pick_mode": "race",
   "headline": {
     "tier": "S",
@@ -12,13 +12,14 @@
     "base_tier": "S",
     "tier_demoted_for_pure_mismatch": false,
     "low_odds_caution": true,
-    "grade_caution": false,
+    "grade_caution": true,
     "pure_mismatch_caution": false,
     "cautions": [
-      "単勝1.0倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+      "単勝1.1倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る",
+      "レース格付けが「データ不足・様子見」：指数差の大きさとは別にデータ網羅性に留意"
     ],
-    "selection_reason": "Tier S（断然・筆頭軸） / 指数差17.04",
-    "suggested_title": "【筆頭軸】名古屋11R 2026ゴールデンファイナル特別(A) ◎ショウナンナスカ、指数差17.04で抜けた評価（低配当注意）"
+    "selection_reason": "Tier S（断然・筆頭軸） / 指数差18.19",
+    "suggested_title": "【筆頭軸】名古屋11R 2026ゴールデンファイナル特別(A) ◎ショウナンナスカ、指数差18.19で抜けた評価（低配当注意）"
   },
   "race": {
     "race_id": "202648122511",
@@ -30,23 +31,23 @@
     "surface": "ダート",
     "distance_m": 1400,
     "runner_count": 10,
-    "race_confidence_score": 95.0,
-    "race_grade": "注目レース",
+    "race_confidence_score": 100.0,
+    "race_grade": "データ不足・様子見",
     "is_featured_race": false,
     "feature_priority_v2": 0,
-    "score_gap": 17.04,
+    "score_gap": 18.19,
     "axis": {
       "horse_no": 9,
       "name": "ショウナンナスカ",
-      "score": 32.17,
-      "odds": 1.0,
+      "score": 31.79,
+      "odds": 1.1,
       "odds_free_rank": 1
     },
     "second": {
-      "horse_no": 3,
-      "name": "メモリードライブ",
-      "score": 15.13,
-      "odds": 16.0
+      "horse_no": 1,
+      "name": "ユズノキ",
+      "score": 13.6,
+      "odds": 26.9
     },
     "pure_axis": {
       "horse_no": 9,
@@ -57,17 +58,17 @@
       "pattern_type": "B",
       "cost_yen": 1200,
       "lines": [
-        "3連複 1-3-9 (600円)",
-        "3連複 2-3-9 (400円)",
-        "3連単 9→3→1 (100円)",
-        "3連単 9→2→3 (100円)"
+        "3連複 1-2-9 (400円)",
+        "3連複 1-3-9 (400円)",
+        "3連単 9→1→2 (200円)",
+        "3連単 9→3→1 (200円)"
       ]
     }
   },
   "featured_chuo_note": null,
   "selection_summary": {
     "total_races": 47,
-    "eligible_races_gap_ge_3": 25,
+    "eligible_races_gap_ge_3": 33,
     "candidates_top": [
       {
         "race_id": "202648122511",
@@ -75,36 +76,8 @@
         "race_label": "名古屋11R 2026ゴールデンファイナル特別(A)",
         "axis_no": 9,
         "axis_name": "ショウナンナスカ",
-        "axis_odds": 1.0,
-        "score_gap": 17.04,
-        "race_confidence_score": 95.0,
-        "race_grade": "注目レース",
-        "pure_axis_match": true,
-        "feature_priority_v2": 0,
-        "tier": "S"
-      },
-      {
-        "race_id": "202646122512",
-        "kind": "地方",
-        "race_label": "金沢12R スマホで投票!楽天競馬特別(A1)",
-        "axis_no": 6,
-        "axis_name": "ハクサンパイオニア",
-        "axis_odds": 1.3,
-        "score_gap": 11.22,
-        "race_confidence_score": 87.0,
-        "race_grade": "注目レース",
-        "pure_axis_match": true,
-        "feature_priority_v2": 0,
-        "tier": "S"
-      },
-      {
-        "race_id": "202644122506",
-        "kind": "地方",
-        "race_label": "大井6R 冬至賞(C2)",
-        "axis_no": 7,
-        "axis_name": "エイシンリーガル",
-        "axis_odds": 1.2,
-        "score_gap": 10.65,
+        "axis_odds": 1.1,
+        "score_gap": 18.19,
         "race_confidence_score": 100.0,
         "race_grade": "データ不足・様子見",
         "pure_axis_match": true,
@@ -112,29 +85,57 @@
         "tier": "S"
       },
       {
-        "race_id": "202646122510",
+        "race_id": "202642122503",
         "kind": "地方",
-        "race_label": "金沢10R B25",
-        "axis_no": 6,
-        "axis_name": "ナックステート",
-        "axis_odds": 2.1,
-        "score_gap": 9.8,
-        "race_confidence_score": 79.0,
+        "race_label": "浦和3R 3歳四選抜馬ア",
+        "axis_no": 3,
+        "axis_name": "コスモアマデウス",
+        "axis_odds": 2.2,
+        "score_gap": 8.67,
+        "race_confidence_score": 75.0,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "A"
       },
       {
-        "race_id": "202644122507",
+        "race_id": "202642122501",
         "kind": "地方",
-        "race_label": "大井7R トム・アンド・ジェリー賞(C2)",
-        "axis_no": 2,
-        "axis_name": "ノアサンサン",
-        "axis_odds": 2.1,
-        "score_gap": 9.79,
-        "race_confidence_score": 80.7,
-        "race_grade": "データ不足・様子見",
+        "race_label": "浦和1R 2歳七",
+        "axis_no": 3,
+        "axis_name": "サフィレット",
+        "axis_odds": 1.7,
+        "score_gap": 7.9,
+        "race_confidence_score": 95.0,
+        "race_grade": "注目レース",
+        "pure_axis_match": true,
+        "feature_priority_v2": 0,
+        "tier": "A"
+      },
+      {
+        "race_id": "202648122509",
+        "kind": "地方",
+        "race_label": "名古屋9R B11組",
+        "axis_no": 1,
+        "axis_name": "キカオクベシ",
+        "axis_odds": 1.4,
+        "score_gap": 7.55,
+        "race_confidence_score": 70.0,
+        "race_grade": "注目レース",
+        "pure_axis_match": true,
+        "feature_priority_v2": 0,
+        "tier": "A"
+      },
+      {
+        "race_id": "202646122512",
+        "kind": "地方",
+        "race_label": "金沢12R スマホで投票!楽天競馬特別(A1)",
+        "axis_no": 6,
+        "axis_name": "ハクサンパイオニア",
+        "axis_odds": 2.8,
+        "score_gap": 5.6,
+        "race_confidence_score": 82.5,
+        "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "A"
