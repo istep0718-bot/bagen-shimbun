@@ -1,34 +1,33 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-25T22:15:44+09:00",
-  "race_date": "2026-12-25",
-  "history_updated_at": "2026-12-25T22:04:44.368364+09:00",
+  "verified_at": "2026-12-26T21:39:05+09:00",
+  "race_date": "2026-12-26",
+  "history_updated_at": "2026-12-26T21:30:59.619646+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202648122511",
-    "race_label": "名古屋11R 2026ゴールデンファイナル特別(A)",
+    "race_id": "202654122607",
+    "race_label": "高知7R C2ー5",
     "kind": "地方",
-    "axis_no": 9,
-    "axis_name": "ショウナンナスカ",
-    "axis_score": 31.79,
-    "axis_odds": 1.1,
-    "score_gap": 18.19,
-    "race_confidence_score": 100.0,
+    "axis_no": 8,
+    "axis_name": "モズガネシア",
+    "axis_score": 31.46,
+    "axis_odds": 1.4,
+    "score_gap": 13.2,
+    "race_confidence_score": 75.4,
     "tier": "S",
     "stamp": "筆頭軸",
-    "suggested_title": "【筆頭軸】名古屋11R 2026ゴールデンファイナル特別(A) ◎ショウナンナスカ、指数差18.19で抜けた評価（低配当注意）",
+    "suggested_title": "【筆頭軸】高知7R C2ー5 ◎モズガネシア、指数差13.20で抜けた評価（低配当注意）",
     "cautions": [
-      "単勝1.1倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る",
-      "レース格付けが「データ不足・様子見」：指数差の大きさとは別にデータ網羅性に留意"
+      "単勝1.4倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
     ],
     "tickets_lines": [
-      "3連複 1-2-9 (400円)",
-      "3連複 1-3-9 (400円)",
-      "3連単 9→1→2 (200円)",
-      "3連単 9→3→1 (200円)"
+      "3連複 5-6-8 (700円)",
+      "3連複 1-6-8 (200円)",
+      "3連単 8→6→5 (200円)",
+      "3連単 8→1→6 (100円)"
     ]
   },
   "result": {
@@ -37,18 +36,18 @@
     "top3": [
       {
         "rank": 1,
-        "horse_no": 9,
-        "name": "ショウナンナスカ"
+        "horse_no": 8,
+        "name": "モズガネシア"
       },
       {
         "rank": 2,
-        "horse_no": 8,
-        "name": "フォーサイドナイン"
+        "horse_no": 6,
+        "name": "ヒデノブルースカイ"
       },
       {
         "rank": 3,
         "horse_no": 3,
-        "name": "メモリードライブ"
+        "name": "ターニーノーブル"
       }
     ],
     "cost_yen": 1200,
@@ -67,18 +66,18 @@
     "ticket_eval": "全不的中",
     "overall_verdict": "軸的中・買い目不的中"
   },
-  "evening_headline_suggestion": "◎ショウナンナスカ、1着も買い目は−1,200円（回収率0.0%） ― 名古屋11R 2026ゴールデンファイナル特別(A)、取りこぼし",
+  "evening_headline_suggestion": "◎モズガネシア、1着も買い目は−1,200円（回収率0.0%） ― 高知7R C2ー5、取りこぼし",
   "day_summary_reference": {
-    "race_date": "2026-12-25",
-    "total_races_in_history": 47,
-    "settled_races": 47,
+    "race_date": "2026-12-26",
+    "total_races_in_history": 60,
+    "settled_races": 60,
     "unsettled_or_cancelled_races": 0,
-    "total_cost_yen": 49500,
-    "total_return_yen": 17140,
-    "total_profit_yen": -32360,
-    "roi_pct": 34.6,
+    "total_cost_yen": 58800,
+    "total_return_yen": 34940,
+    "total_profit_yen": -23860,
+    "roi_pct": 59.4,
     "axis_win_hits": 0,
-    "axis_top3_hits": 27,
-    "axis_top3_rate_pct": 57.4
+    "axis_top3_hits": 28,
+    "axis_top3_rate_pct": 46.7
   }
 }
