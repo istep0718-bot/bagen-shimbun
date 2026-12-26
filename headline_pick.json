@@ -2,8 +2,8 @@
   "schema_version": "headline_pick.v2",
   "rule": "v2",
   "race_date": "2026-12-26",
-  "data_generated_at": "2026-12-26T08:01:09.101406+09:00",
-  "picked_at": "2026-12-26T08:10:08+09:00",
+  "data_generated_at": "2026-12-26T11:42:44.958182+09:00",
+  "picked_at": "2026-12-26T11:53:52+09:00",
   "pick_mode": "race",
   "headline": {
     "tier": "S",
@@ -11,54 +11,56 @@
     "stamp": "筆頭軸",
     "base_tier": "S",
     "tier_demoted_for_pure_mismatch": false,
-    "low_odds_caution": false,
+    "low_odds_caution": true,
     "grade_caution": false,
     "pure_mismatch_caution": false,
-    "cautions": [],
-    "selection_reason": "Tier S（断然・筆頭軸） / 指数差13.54",
-    "suggested_title": "【筆頭軸】佐賀11R ガーデンシクラメン賞(A1) ◎テイエムダイタカ、指数差13.54で抜けた評価"
+    "cautions": [
+      "単勝1.4倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+    ],
+    "selection_reason": "Tier S（断然・筆頭軸） / 指数差13.20",
+    "suggested_title": "【筆頭軸】高知7R C2ー5 ◎モズガネシア、指数差13.20で抜けた評価（低配当注意）"
   },
   "race": {
-    "race_id": "202655122611",
+    "race_id": "202654122607",
     "kind": "地方",
-    "course": "佐賀",
-    "race_no": 11,
-    "name": "ガーデンシクラメン賞(A1)",
-    "post_time": "20:10",
+    "course": "高知",
+    "race_no": 7,
+    "name": "C2ー5",
+    "post_time": "18:20",
     "surface": "ダート",
-    "distance_m": 1400,
+    "distance_m": 1300,
     "runner_count": 9,
-    "race_confidence_score": 71.2,
+    "race_confidence_score": 75.4,
     "race_grade": "注目レース",
     "is_featured_race": false,
     "feature_priority_v2": 0,
-    "score_gap": 13.54,
+    "score_gap": 13.2,
     "axis": {
-      "horse_no": 4,
-      "name": "テイエムダイタカ",
-      "score": 30.0,
-      "odds": 1.6,
+      "horse_no": 8,
+      "name": "モズガネシア",
+      "score": 31.46,
+      "odds": 1.4,
       "odds_free_rank": 1
     },
     "second": {
-      "horse_no": 9,
-      "name": "デジタルサイオン",
-      "score": 16.46,
-      "odds": 4.7
+      "horse_no": 6,
+      "name": "ヒデノブルースカイ",
+      "score": 18.26,
+      "odds": 3.0
     },
     "pure_axis": {
-      "horse_no": 4,
-      "name": "テイエムダイタカ",
+      "horse_no": 8,
+      "name": "モズガネシア",
       "matches_axis": true
     },
     "tickets": {
-      "pattern_type": "B",
+      "pattern_type": "A",
       "cost_yen": 1200,
       "lines": [
-        "3連複 4-7-9 (600円)",
-        "3連複 1-4-9 (300円)",
-        "3連単 4→9→7 (200円)",
-        "3連単 4→1→9 (100円)"
+        "3連複 5-6-8 (700円)",
+        "3連複 1-6-8 (200円)",
+        "3連単 8→6→5 (200円)",
+        "3連単 8→1→6 (100円)"
       ]
     }
   },
@@ -73,49 +75,35 @@
   },
   "selection_summary": {
     "total_races": 60,
-    "eligible_races_gap_ge_3": 18,
+    "eligible_races_gap_ge_3": 19,
     "candidates_top": [
       {
-        "race_id": "202655122611",
+        "race_id": "202654122607",
         "kind": "地方",
-        "race_label": "佐賀11R ガーデンシクラメン賞(A1)",
-        "axis_no": 4,
-        "axis_name": "テイエムダイタカ",
-        "axis_odds": 1.6,
-        "score_gap": 13.54,
-        "race_confidence_score": 71.2,
+        "race_label": "高知7R C2ー5",
+        "axis_no": 8,
+        "axis_name": "モズガネシア",
+        "axis_odds": 1.4,
+        "score_gap": 13.2,
+        "race_confidence_score": 75.4,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "S"
       },
       {
-        "race_id": "202655122603",
+        "race_id": "202654122602",
         "kind": "地方",
-        "race_label": "佐賀3R C2ー3組",
-        "axis_no": 9,
-        "axis_name": "サマーブライド",
-        "axis_odds": 2.0,
-        "score_gap": 12.59,
-        "race_confidence_score": 87.0,
+        "race_label": "高知2R C3ー3",
+        "axis_no": 8,
+        "axis_name": "ヒデノレインボー",
+        "axis_odds": 1.0,
+        "score_gap": 11.08,
+        "race_confidence_score": 75.0,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
         "tier": "S"
-      },
-      {
-        "race_id": "202655122608",
-        "kind": "地方",
-        "race_label": "佐賀8R SAGAリベンジャーズジョッキーズ(C1)",
-        "axis_no": 2,
-        "axis_name": "ディグニダドレアル",
-        "axis_odds": 3.1,
-        "score_gap": 8.7,
-        "race_confidence_score": 81.7,
-        "race_grade": "注目レース",
-        "pure_axis_match": true,
-        "feature_priority_v2": 0,
-        "tier": "A"
       },
       {
         "race_id": "202655122605",
@@ -123,27 +111,41 @@
         "race_label": "佐賀5R 有明海特別(A1)",
         "axis_no": 1,
         "axis_name": "ツークフォーゲル",
-        "axis_odds": 2.7,
-        "score_gap": 5.63,
-        "race_confidence_score": 81.7,
+        "axis_odds": 1.0,
+        "score_gap": 10.5,
+        "race_confidence_score": 69.4,
         "race_grade": "注目レース",
         "pure_axis_match": true,
         "feature_priority_v2": 0,
-        "tier": "A"
+        "tier": "S"
       },
       {
         "race_id": "202654122605",
         "kind": "地方",
         "race_label": "高知5R 金の鞍賞 重賞",
-        "axis_no": 2,
-        "axis_name": "シンメドリーム",
-        "axis_odds": 2.4,
-        "score_gap": 3.24,
-        "race_confidence_score": 70.0,
+        "axis_no": 10,
+        "axis_name": "ベアマグナム",
+        "axis_odds": 3.8,
+        "score_gap": 6.83,
+        "race_confidence_score": 84.7,
         "race_grade": "注目レース",
-        "pure_axis_match": false,
+        "pure_axis_match": true,
         "feature_priority_v2": 1,
-        "tier": "B"
+        "tier": "A"
+      },
+      {
+        "race_id": "202655122607",
+        "kind": "地方",
+        "race_label": "佐賀7R C1ー11組",
+        "axis_no": 1,
+        "axis_name": "テンノウズアイル",
+        "axis_odds": 1.0,
+        "score_gap": 6.27,
+        "race_confidence_score": 67.8,
+        "race_grade": "注目レース",
+        "pure_axis_match": true,
+        "feature_priority_v2": 0,
+        "tier": "A"
       }
     ]
   }
