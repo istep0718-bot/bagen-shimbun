@@ -185,6 +185,8 @@ table.yday td.roi.hot{color:var(--red);}
 .article .a-meta{font-size:10.5px; color:var(--ink2); margin-top:6px; text-align:right;}
 .risk-badge{display:inline-block; border:1.5px solid var(--red); color:var(--red); font-weight:900; font-size:10.5px; padding:0 5px; margin:2px 3px 2px 0; background:#fff8f0;}
 .risk-line{font-size:11.5px; font-weight:700; color:var(--red); line-height:1.6; margin:3px 0;}
+.skipbox{border:2px solid var(--red);background:#fff0f0;padding:7px 10px;font-size:12px;line-height:1.75;margin:8px 0;}
+.skipbox b{color:var(--red);}
 .transparency{border:2px solid var(--red); padding:7px 10px; font-size:11.5px; line-height:1.75; margin-top:16px; background:#fff8f0;}
 .transparency-title{font-weight:900; color:var(--red); margin-right:6px;}
 .disclaimer{border:1.5px solid var(--ink); padding:6px 9px; font-size:11px; line-height:1.75; margin-top:16px;}
@@ -272,6 +274,7 @@ body{background:#fff;}
 <h2 class="sec">全レース・馬柱と買い目<span class="en">全レース</span></h2>
 <div class="sec-note">レース名を押すと馬柱（印グリッド）と買い目が開きます。本紙＝本番モデル、純粋・EV＝シャドウ検証中。</div>
 <div class="tabs" id="kindTabs"></div>
+<div id="skipSummary"></div>
 <div id="raceList"><div class="loading">紙面を印刷中…（データ取得中）</div></div>
 
 <div class="transparency" id="transparency"><span class="transparency-title">【条件別リスク・透明性】</span><span id="transparencyBody">中央芝は本モデルの低回収ゾーンです。集計を読み込んでいます。</span></div>
@@ -317,6 +320,8 @@ weather:(r.weather && r.weather !== "未取得")? r.weather: "", going:(r.going 
 finished:!!r.is_finished, confidence: r.race_confidence_score, grade: r.race_grade || "",
 top5:t5, all, pure,
 tickets: tk? {lines: tk.lines || [], cost: tk.cost_yen}: null,
+betEligible: r.bet_eligible, gateReasons: r.gate_reasons || [],
+guard: tk? {flag: tk.skip_flag || null, minProfit: tk.min_profit_est_yen, ratio: tk.min_payout_ratio_est, floor: tk.floor_ratio_required, trigami: tk.trigami_prob_pct_est, ev: tk.ev_yen_est}: null,
 finishes: r.result_finishes || null, settled: r.settled_lines || null, profit: r.race_profit
 };
 }
@@ -430,10 +435,22 @@ note = r.pure.no === r.top5[0].no
 }
 return `<table class="uma"><tr><th>枠</th><th>番</th><th>馬名</th><th class="prod">本紙</th><th class="shad">純粋</th><th class="shad">EV</th><th>騎手</th><th>指数</th><th>単勝</th></tr>${body}</table><p class="grid-note">印の読み方：本紙＝本番モデル順位の印（本番）。純粋＝オッズ・人気を除いた能力順位（シャドウ検証中）。EV＝推定勝率×単勝オッズの事前指標で☆は最高値（参考計算・未校正／検証中）。指数＝本番モデルのスコア。${note}確定後の答え合わせは夜の検証号で。</p>`;
 }
+function skipInfo(r){
+const f=r.guard&&r.guard.flag;
+if(!f&&r.betEligible!==false)return null;
+const yenS=v=>v==null?"算出不可":(v>=0?"+":"")+Number(v).toLocaleString("ja-JP")+"円";
+if(f==="floor_unmet_skip")return{label:"見送り（フロア未達）",reason:`当たっても最低払戻が薄い（推定払戻比 ${r.guard.ratio==null?"算出不可":Number(r.guard.ratio).toFixed(3)+"倍"} ＜ 必要 ${r.guard.floor==null?"—":Number(r.guard.floor).toFixed(2)+"倍"}）ため買わない。最低利益推定 ${yenS(r.guard.minProfit)}／トリガミ確率 ${r.guard.trigami==null?"算出不可":Number(r.guard.trigami).toFixed(1)+"％"}／EV推定 ${yenS(r.guard.ev)}。`};
+if(f==="odds_missing_floor_unverified")return{label:"見送り（オッズ欠測）",reason:"オッズ未取得で最低払戻を検証できないため買わない。最低利益・トリガミ確率：算出不可（推測で埋めない）。"};
+return{label:"見送り（ゲート外）",reason:"本精算対象外。理由："+((r.gateReasons||[]).join("・")||"ゲート条件未達")+"。"};
+}
+function skipBlock(r){
+const s=skipInfo(r); if(!s)return "";
+return `<div class="skipbox"><b>⛔ ${esc(s.label)} ― このレースは買わない</b><br>${esc(s.reason)} 表示中の買い目は記録用で、本精算には含まれません。</div>`;
+}
 function ticketsBlock(r, compact){
 if (!r.tickets ||!r.tickets.lines.length) return '<p class="muted">買い目は集計前です</p>';
 const lines = compact? r.tickets.lines: r.tickets.lines;
-return `<div class="tickets"><div class="t-head">買い目 <span class="badge-prod">本番</span></div><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><div class="cost num">計 ${fmtYen(r.tickets.cost)}</div></div>`;
+return `<div class="tickets"><div class="t-head">${skipInfo(r)?"買い目（見送り・記録のみ）":"買い目"} <span class="badge-prod">本番</span></div><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><div class="cost num">計 ${fmtYen(r.tickets.cost)}</div></div>`;
 }
 function resultLine(r){
 if (!r.finished ||!r.finishes ||!r.finishes.length) return "";
@@ -512,8 +529,8 @@ function raceBlock(r){
 return `<section class="race">
 <div class="race-head"><span class="rno num">${r.raceNo}R</span><span class="rname">${esc(r.course)} ${esc(r.name)}</span>
 <span class="rmeta">${esc(r.postTime)}発走 ／ ${esc(r.surface)}${r.distance?? ""}m ／ ${r.runners?? "―"}頭 ／ 信頼度 <span class="num">${r.confidence?? "―"}</span></span>
-<span class="status ${r.finished?"fin":""}">${r.finished?"■ 確定":"発走前"}</span></div>
-<div class="race-detail">${riskBadges(r)}${resultLine(r)}${markGrid(r)}${ticketsBlock(r)}</div>
+<span class="status ${r.finished?"fin":""}">${skipInfo(r)?"⛔ 見送り":r.finished?"■ 確定":"発走前"}</span></div>
+<div class="race-detail">${skipBlock(r)}${riskBadges(r)}${resultLine(r)}${markGrid(r)}${ticketsBlock(r)}</div>
 </section>`;
 }
 /* 日替わり記事（daily_article.json） */
@@ -572,6 +589,10 @@ $("#hlStamp").textContent = hl.stamp;
 $("#hlBand").textContent = hl.override? hl.band: hl.band;
 $("#hlBandSub").textContent = hl.override? "": "馬玄データ解析社・特報班";
 $("#hlMain").innerHTML = hl.mainHtml;
+(()=>{const infos=races.map(r=>({r,s:skipInfo(r)})).filter(x=>x.s);
+const floor=infos.filter(x=>x.r.guard&&x.r.guard.flag==="floor_unmet_skip"),odds=infos.filter(x=>x.r.guard&&x.r.guard.flag==="odds_missing_floor_unverified"),gate=infos.filter(x=>!(x.r.guard&&x.r.guard.flag));
+const line=x=>`<div>⛔ ${esc(x.r.course)}${x.r.raceNo}R ${esc(x.r.name)} ― <b>${esc(x.s.label)}</b>：${esc(x.s.reason)}</div>`;
+$("#skipSummary").innerHTML=`<div class="skipbox"><b>⛔ 見送りレース一覧（買わないレースと理由）</b><br>本日全${races.length}鞍中、買う ${races.length-infos.length}鞍／見送り ${infos.length}鞍（フロア未達 ${floor.length}鞍・オッズ欠測 ${odds.length}鞍・その他ゲート外 ${gate.length}鞍）。見送りの買い目は記録用で本精算に含まれません。${floor.map(line).join("")}${odds.map(line).join("")}${gate.length?`<div>その他ゲート外 ${gate.length}鞍の理由は各レース欄に記載。</div>`:""}</div>`;})();
 const nChuo = races.filter(r=>r.kind==="中央").length, nChiho = races.filter(r=>r.kind==="地方").length;
 $("#hlLead").textContent = `本日は中央${nChuo}鞍・地方${nChiho}鞍。凍結モデル34.23の軸と買い目を中央と地方に分けて一面に並べた。馬柱の「純粋」「EV」列はシャドウ検証中につき実運用外の参考表示（紺色の列）。${hl.leadExtra? " " + hl.leadExtra: ""}`;
 $("#subheads").innerHTML = (!ov && !hasPick)? ""
