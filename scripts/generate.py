@@ -222,6 +222,34 @@ def skip_note(races):
         txt += "オッズ欠測は" + "、".join(odds) + "。"
     return txt
 
+def p2a_note(races):
+    """P2 A厳選を朝刊本文に明記（2026-12-28 閣下承認・表示/選別のみ）。
+
+    条件＝スコア差1以上 かつ 軸単勝オッズ1.8倍以上（本番軸＋本番相手）。
+    検証1144R ROI80.2%→両条件589R（除外48.5%）94.1%。100%未満・前方検証中。
+    モデル係数・順位・軸・本番買い目は不変。見送り・ゲート外は厳選対象外。
+    """
+    cond, elig = [], []
+    for r in races:
+        t5 = r.get("top5") or []
+        gap = race_gap(r)
+        odds = t5[0].get("odds") if t5 else None
+        if gap is None or odds is None or gap < 1 or float(odds) < 1.8:
+            continue
+        label = f"{r.get('course')}{r.get('race_no')}R（差{gap:.2f}・軸{float(odds):.1f}倍）"
+        cond.append(label)
+        tk = (r.get("tickets") or [{}])[0] if r.get("tickets") else {}
+        if r.get("bet_eligible") is not False and not tk.get("skip_flag"):
+            elig.append(label)
+    txt = (f"P2 A厳選（本番軸＋本番相手、条件はスコア差1以上かつ軸単勝オッズ1.8倍以上）は"
+           f"本日全{len(races)}鞍中、条件該当{len(cond)}鞍・見送り/ゲート外を除く厳選対象{len(elig)}鞍。"
+           "検証1144Rでは全体回収率80.2%に対し両条件589R（除外48.5%）で94.1%だったが、"
+           "100%未満で前方検証中。表示・選別のみでモデル・軸・本番買い目は変えていない。")
+    if elig:
+        txt += "厳選対象は" + "、".join(elig) + "。"
+    return txt
+
+
 def race_gap(race: Dict[str, Any]) -> Optional[float]:
     t5 = race.get("top5") or []
     if len(t5) >= 2 and t5[0].get("score") is not None and t5[1].get("score") is not None:
@@ -265,7 +293,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
             "指数差の小さい日は無理に軸を立てず、各レースの印の並びと買い目の妙味で読むのが本紙の姿勢だ。"
         )
         caution = central_turf_caution(data, races)
-        body = [p2, skip_note(races), "買い目はトリガミ対策レイヤー適用済み。さらにフロア確保＋本線傾斜（A型1.2倍・B型1.3倍下限、状態ベースEV・見送りフラグ）のトリガミ解決シャドウを全レースで検証中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
+        body = [p2, p2a_note(races), skip_note(races), "買い目はトリガミ対策レイヤー適用済み。さらにフロア確保＋本線傾斜（A型1.2倍・B型1.3倍下限、状態ベースEV・見送りフラグ）のトリガミ解決シャドウを全レースで検証中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
         return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
     pr = pick["race"]
@@ -335,7 +363,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
     p2 = "".join(p2_parts)
 
     caution = central_turf_caution(data, races)
-    body = [p1, p2, skip_note(races), "買い目はトリガミ対策レイヤー適用済み。さらにフロア確保＋本線傾斜（A型1.2倍・B型1.3倍下限、状態ベースEV・見送りフラグ）のトリガミ解決シャドウを全レースで検証中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
+    body = [p1, p2, p2a_note(races), skip_note(races), "買い目はトリガミ対策レイヤー適用済み。さらにフロア確保＋本線傾斜（A型1.2倍・B型1.3倍下限、状態ベースEV・見送りフラグ）のトリガミ解決シャドウを全レースで検証中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
     return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
 
