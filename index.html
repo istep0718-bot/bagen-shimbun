@@ -327,31 +327,31 @@ guard: tk? {flag: tk.skip_flag || null, minProfit: tk.min_profit_est_yen, ratio:
 finishes: r.result_finishes || null, settled: r.settled_lines || null, profit: r.race_profit,
 allocD: (r.alloc_d && r.alloc_d[0])? r.alloc_d[0]: null,
 hybrid: (r.hybrid_shadow_tickets && r.hybrid_shadow_tickets[0])? r.hybrid_shadow_tickets[0]: null,
-floorTilt: r.floor_tilt_shadow || null
+floorTilt: r.floor_tilt_shadow || null,
+p2aConc: (r.p2a_trio_conc_shadow && r.p2a_trio_conc_shadow[0])? r.p2a_trio_conc_shadow[0]: null
 };
 }
 
 function p2aInfo(r){
-// P2 A厳選 2026-12-28 閣下承認: 本番軸+本番相手、スコア差>=1 かつ 軸単勝>=1.8倍。
-// 検証1144R 80.2%→両条件589R(除外48.5%)94.1%。100%未満・前方検証中。表示・選別のみ。
+// P2 A厳選 2026-12-28 閣下承認: 厳選判定はスコア差>=1。検証1144R 80.2%→882R(除外22.9%)88.5%。軸>=1.8倍589R・94.1%は参考。
 const gap=(r.top5.length>=2&&r.top5[0].score!=null&&r.top5[1].score!=null)?Number(r.top5[0].score)-Number(r.top5[1].score):null;
 const odds=(r.top5[0]&&r.top5[0].odds!=null)?Number(r.top5[0].odds):null;
-const ok=gap!=null&&gap>=1&&odds!=null&&odds>=1.8;
-return {gap,odds,ok,eligible:ok&&r.betEligible!==false&&!(r.guard&&r.guard.flag)};
+const ok=gap!=null&&gap>=1;const strong=ok&&odds!=null&&odds>=1.8;
+return {gap,odds,ok,strong,eligible:ok&&r.betEligible!==false&&!(r.guard&&r.guard.flag)};
 }
 function p2aBlock(r){
 const x=p2aInfo(r);
 const v=x.eligible?"★ P2 A該当":x.ok?"P2 A該当・見送り":"P2 A外";
-return `<div class="shadowbox"><b>${v}</b> 差${x.gap==null?"—":x.gap.toFixed(2)}／軸${x.odds==null?"—":x.odds.toFixed(1)+"倍"} <span class="muted">（条件 差1+・軸1.8倍+／589R・94.1%）</span></div>`;
+return `<div class="shadowbox"><b>${v}</b> 差${x.gap==null?"—":x.gap.toFixed(2)}／軸${x.odds==null?"—":x.odds.toFixed(1)+"倍"} <span class="muted">（厳選条件 差1+／882R・88.5%）</span></div>`;
 }
 function neoBlock(races){
 const yen=v=>v==null?"—":(v>=0?"+":"")+Math.round(v).toLocaleString()+"円";
 const cand=races.filter(r=>(r.grade==="注目レース"||r.grade==="超おすすめ"));
-const ok=r=>p2aInfo(r).eligible&&r.guard&&r.guard.ev!=null&&r.guard.ev>=0&&(r.guard.minProfit||0)>0&&(r.guard.trigami==null||r.guard.trigami<=5);
-const strict=cand.filter(ok).sort((a,b)=>b.guard.ev-a.guard.ev).slice(0,6);
+const ok=r=>p2aInfo(r).eligible; // 厳選判定は差>=1。期待値は表示のみ
+const strict=races.filter(ok).sort((a,b)=>(p2aInfo(b).gap||0)-(p2aInfo(a).gap||0)).slice(0,6);
 const rest=cand.filter(r=>!strict.includes(r)&&r.guard&&r.guard.ev!=null).sort((a,b)=>b.guard.ev-a.guard.ev).slice(0,3);
 const chip=r=>`<div class="shadowbox"><b>${esc(r.course)}${r.raceNo}R ${esc(r.name)}</b> ◎${esc(r.top5[0]?.name||"")}<br>期待値 <b>${yen(r.guard?.ev)}</b>／最低利益 ${yen(r.guard?.minProfit)}／トリガミ ${r.guard?.trigami==null?"—":Number(r.guard.trigami).toFixed(1)+"%"}</div>`;
-return `<div class="shadowbox"><b>厳選 ${strict.length}R</b>／見送り ${races.length-strict.length}R／全${races.length}R <span class="muted">（P2 A＋期待値プラス等、最大6。超おすすめは参考のみ）</span></div>`
+return `<div class="shadowbox"><b>厳選 ${strict.length}R</b>／見送り ${races.length-strict.length}R／全${races.length}R <span class="muted">（P2 A差1以上、最大6。期待値は表示のみ・超おすすめは参考のみ）</span></div>`
 +(strict.length?strict.map(chip).join(""):'<p class="muted">厳選0R。条件未達のため見送り。</p>')
 +(rest.length?`<details><summary>候補（見送り・参考）</summary>${rest.map(chip).join("")}</details>`:"")
 +`<details><summary>シャドウ・別枠</summary><p class="muted">ALLOC_D 595R・83.0%／HYBRID 523R・82.7%／中央芝市場別枠 154R・97.4%。各レース欄に実買い目。本番と合算しない。</p></details>`;
@@ -498,6 +498,7 @@ parts.push(`<div class="shadow-line"><b>別枠・中央芝市場ベース参考<
 }
 }
 const sh=(label,tk,note)=>{ if(tk&&Array.isArray(tk.lines)&&tk.lines.length) parts.push(`<div class="shadow-line"><b>${label}</b>（計 ${fmtYen(tk.cost_yen)}）<br>${tk.lines.map(esc).join(" ／ ")}<br><span class="muted">${note}</span></div>`); };
+sh("シャドウ SHD_P2A_TRIO_CONC_V1 3連複集中", r.p2aConc, "差1以上＋軸1.8倍以上・同総額3連複比例集中。2026-12-29前方開始・300R暫定判定。3連単ゼロは本番に入れない・精算外。");
 sh("シャドウ ALLOC_D 配分最適化", r.allocD, "2026-12-20集計595R・回収率83.0%で本番を上回るが100%未満。昇格監査未了・本番精算外。");
 sh("シャドウ HYBRID 時計・血統統合", r.hybrid, "2026-12-20集計523R・回収率82.7%。本番精算外。");
 if(r.floorTilt){
@@ -648,8 +649,8 @@ $("#hlMain").innerHTML = hl.mainHtml;
 const floor=infos.filter(x=>x.r.guard&&x.r.guard.flag==="floor_unmet_skip"),odds=infos.filter(x=>x.r.guard&&x.r.guard.flag==="odds_missing_floor_unverified"),gate=infos.filter(x=>!(x.r.guard&&x.r.guard.flag));
 const line=x=>`<div>⛔ ${esc(x.r.course)}${x.r.raceNo}R ${esc(x.r.name)} ― <b>${esc(x.s.label)}</b>：${esc(x.s.reason)}</div>`;
 const p2cond=races.filter(r=>p2aInfo(r).ok),p2elig=races.filter(r=>p2aInfo(r).eligible);
-const p2line=r=>{const x=p2aInfo(r);return `<div>★ ${esc(r.course)}${r.raceNo}R ${esc(r.name)} ― スコア差${x.gap.toFixed(2)}／軸${x.odds.toFixed(1)}倍</div>`;};
-$("#skipSummary").innerHTML=`<div class="shadowbox"><b>★ P2 A厳選（スコア差1以上・軸オッズ1.8倍以上）</b><br>本日全${races.length}鞍中、条件該当 ${p2cond.length}鞍／見送り・ゲート外を除く厳選対象 ${p2elig.length}鞍。検証1144R：全体80.2%→両条件589R（除外48.5%）94.1%。100%未満・前方検証中、表示・選別のみで本番買い目は不変。${p2elig.length?p2elig.map(p2line).join(""):"<div>厳選対象レースはありません。</div>"}</div><div class="skipbox"><b>⛔ 見送りレース一覧（買わないレースと理由）</b><br>本日全${races.length}鞍中、買う ${races.length-infos.length}鞍／見送り ${infos.length}鞍（フロア未達 ${floor.length}鞍・オッズ欠測 ${odds.length}鞍・その他ゲート外 ${gate.length}鞍）。見送りの買い目は記録用で本精算に含まれません。${floor.map(line).join("")}${odds.map(line).join("")}${gate.length?`<div>その他ゲート外 ${gate.length}鞍の理由は各レース欄に記載。</div>`:""}</div>`;})();
+const p2line=r=>{const x=p2aInfo(r);return `<div>★ ${esc(r.course)}${r.raceNo}R ${esc(r.name)} ― スコア差${x.gap.toFixed(2)}${x.odds==null?"":"／軸"+x.odds.toFixed(1)+"倍"}</div>`;};
+$("#skipSummary").innerHTML=`<div class="shadowbox"><b>★ P2 A厳選（スコア差1以上）</b><br>本日全${races.length}鞍中、条件該当 ${p2cond.length}鞍／見送り・ゲート外を除く厳選対象 ${p2elig.length}鞍。検証1144R：全体80.2%→差1以上882R（除外22.9%）88.5%。軸1.8倍以上589R・94.1%は参考。100%未満・前方検証中、表示・選別のみで本番買い目は不変。${p2elig.length?p2elig.map(p2line).join(""):"<div>厳選対象レースはありません。</div>"}</div><div class="skipbox"><b>⛔ 見送りレース一覧（買わないレースと理由）</b><br>本日全${races.length}鞍中、買う ${races.length-infos.length}鞍／見送り ${infos.length}鞍（フロア未達 ${floor.length}鞍・オッズ欠測 ${odds.length}鞍・その他ゲート外 ${gate.length}鞍）。見送りの買い目は記録用で本精算に含まれません。${floor.map(line).join("")}${odds.map(line).join("")}${gate.length?`<div>その他ゲート外 ${gate.length}鞍の理由は各レース欄に記載。</div>`:""}</div>`;})();
 const nChuo = races.filter(r=>r.kind==="中央").length, nChiho = races.filter(r=>r.kind==="地方").length;
 $("#hlLead").textContent = `本日は中央${nChuo}鞍・地方${nChiho}鞍。凍結モデル34.23の軸と買い目を中央と地方に分けて一面に並べた。馬柱の「純粋」「EV」列はシャドウ検証中につき実運用外の参考表示（紺色の列）。${hl.leadExtra? " " + hl.leadExtra: ""}`;
 $("#subheads").innerHTML = (!ov && !hasPick)? ""

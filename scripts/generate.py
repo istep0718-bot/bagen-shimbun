@@ -225,8 +225,8 @@ def skip_note(races):
 def p2a_note(races):
     """P2 A厳選を朝刊本文に明記（2026-12-28 閣下承認・表示/選別のみ）。
 
-    条件＝スコア差1以上 かつ 軸単勝オッズ1.8倍以上（本番軸＋本番相手）。
-    検証1144R ROI80.2%→両条件589R（除外48.5%）94.1%。100%未満・前方検証中。
+    厳選条件＝スコア差1以上（本番軸＋本番相手）。軸1.8倍以上は参考サブ条件。
+    検証1144R ROI80.2%→差1以上882R（除外22.9%）88.5%。100%未満・前方検証中。
     モデル係数・順位・軸・本番買い目は不変。見送り・ゲート外は厳選対象外。
     """
     cond, elig = [], []
@@ -234,16 +234,17 @@ def p2a_note(races):
         t5 = r.get("top5") or []
         gap = race_gap(r)
         odds = t5[0].get("odds") if t5 else None
-        if gap is None or odds is None or gap < 1 or float(odds) < 1.8:
+        if gap is None or gap < 1:
             continue
-        label = f"{r.get('course')}{r.get('race_no')}R（差{gap:.2f}・軸{float(odds):.1f}倍）"
+        odds_s = f"・軸{float(odds):.1f}倍" if odds is not None else ""
+        label = f"{r.get('course')}{r.get('race_no')}R（差{gap:.2f}{odds_s}）"
         cond.append(label)
         tk = (r.get("tickets") or [{}])[0] if r.get("tickets") else {}
         if r.get("bet_eligible") is not False and not tk.get("skip_flag"):
             elig.append(label)
-    txt = (f"P2 A厳選（本番軸＋本番相手、条件はスコア差1以上かつ軸単勝オッズ1.8倍以上）は"
+    txt = (f"P2 A厳選（本番軸＋本番相手、厳選条件はスコア差1以上）は"
            f"本日全{len(races)}鞍中、条件該当{len(cond)}鞍・見送り/ゲート外を除く厳選対象{len(elig)}鞍。"
-           "検証1144Rでは全体回収率80.2%に対し両条件589R（除外48.5%）で94.1%だったが、"
+           "検証1144Rでは全体回収率80.2%に対し差1以上882R（除外22.9%）で88.5%だったが、"
            "100%未満で前方検証中。表示・選別のみでモデル・軸・本番買い目は変えていない。")
     if elig:
         txt += "厳選対象は" + "、".join(elig) + "。"
