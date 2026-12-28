@@ -348,13 +348,19 @@ def write_verify_slim(history: Any) -> None:
         dates = sorted({s.get("date") for s in snaps if s.get("date")})[-3:]
         keep = ("date","kind","course","race_no","name","post_time","settlement_complete","bet_eligible","skip_flag",
                 "cost","all_bet_return","race_profit","win_hit","result_finishes",
-                "settled_lines","post_odds")
+                "settled_lines","post_odds","surface")
         out = {}
         for s in snaps:
             if s.get("date") not in dates:
                 continue
             fp = s.get("frozen_prediction") or {}
             rec = {k: s.get(k) for k in keep}
+            for _k in ("alloc_d_settlement","hybrid_shadow_settlement","floor_tilt_settlement"):
+                _v = s.get(_k) or {}
+                if isinstance(_v, dict) and _v.get("settlement_complete"):
+                    rec[_k] = {"settlement_complete": True,
+                               "cost": sum(int(l.get("stake_yen") or 0) for l in (_v.get("settled_lines") or []) if isinstance(l, dict)),
+                               "all_bet_return": _v.get("all_bet_return")}
             rec["last_top6"] = [{"horse_no": x.get("horse_no"), "form_score": x.get("form_score")}
                                 for x in (s.get("last_top6") or []) if isinstance(x, dict)]
             rec["frozen_prediction"] = {

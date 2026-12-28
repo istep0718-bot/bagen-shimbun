@@ -185,7 +185,7 @@ table.yday td.roi.hot{color:var(--red);}
 .article .a-meta{font-size:10.5px; color:var(--ink2); margin-top:6px; text-align:right;}
 .risk-badge{display:inline-block; border:1.5px solid var(--red); color:var(--red); font-weight:900; font-size:10.5px; padding:0 5px; margin:2px 3px 2px 0; background:#fff8f0;}
 .risk-line{font-size:11.5px; font-weight:700; color:var(--red); line-height:1.6; margin:3px 0;}
-.skipbox{border:2px solid var(--red);background:#fff0f0;padding:7px 10px;font-size:12px;line-height:1.75;margin:8px 0;}
+.shadowbox{border:2px solid var(--navy);padding:7px 10px;font-size:12px;line-height:1.75;margin:8px 0;background:#f4f7fb;}.shadow-line{margin:4px 0;}.skipbox{border:2px solid var(--red);background:#fff0f0;padding:7px 10px;font-size:12px;line-height:1.75;margin:8px 0;}
 .skipbox b{color:var(--red);}
 .transparency{border:2px solid var(--red); padding:7px 10px; font-size:11.5px; line-height:1.75; margin-top:16px; background:#fff8f0;}
 .transparency-title{font-weight:900; color:var(--red); margin-right:6px;}
@@ -272,7 +272,7 @@ body{background:#fff;}
 <div id="ydayWrap"></div>
 
 <h2 class="sec">全レース・馬柱と買い目<span class="en">全レース</span></h2>
-<div class="sec-note">レース名を押すと馬柱（印グリッド）と買い目が開きます。本紙＝本番モデル、純粋・EV＝シャドウ検証中。</div>
+<div class="sec-note">レース名を押すと馬柱（印グリッド）と買い目が開きます。本紙＝本番モデル、純粋・EV＝シャドウ検証中。各レース欄に別枠（中央芝市場ベース）・シャドウ買い目（ALLOC_D／HYBRID／フロア傾斜）も併記。</div>
 <div class="tabs" id="kindTabs"></div>
 <div id="skipSummary"></div>
 <div id="raceList"><div class="loading">紙面を印刷中…（データ取得中）</div></div>
@@ -299,7 +299,7 @@ return "不明";
 }
 function adaptRace(r){
 const all = {};
-(r.horses || []).forEach(h => { all[h.horse_no] = {no:h.horse_no, name:h.name || h.horse || "", jockey:h.jockey || "", odds:h.odds, score:h.score, frame:h.frame_no, ofr:h.odds_free_rank, ev:h.estimated_win_return_pct};});
+(r.horses || []).forEach(h => { all[h.horse_no] = {no:h.horse_no, name:h.name || h.horse || "", jockey:h.jockey || "", odds:h.odds, popularity:h.popularity, score:h.score, frame:h.frame_no, ofr:h.odds_free_rank, ev:h.estimated_win_return_pct};});
 const t5 = (r.top5 || []).map(h => {
 const base = all[h.horse_no] || {};
 return {no:h.horse_no, name:h.name || h.horse || base.name || ("馬番"+h.horse_no), jockey:h.jockey || base.jockey || "", odds:(h.odds!=null?h.odds:base.odds), score:h.score, frame:(h.frame_no!=null?h.frame_no:base.frame), ofr:(h.odds_free_rank!=null?h.odds_free_rank:base.ofr), ev:(h.estimated_win_return_pct!=null?h.estimated_win_return_pct:base.ev)};
@@ -322,7 +322,10 @@ top5:t5, all, pure,
 tickets: tk? {lines: tk.lines || [], cost: tk.cost_yen}: null,
 betEligible: r.bet_eligible, gateReasons: r.gate_reasons || [],
 guard: tk? {flag: tk.skip_flag || null, minProfit: tk.min_profit_est_yen, ratio: tk.min_payout_ratio_est, floor: tk.floor_ratio_required, trigami: tk.trigami_prob_pct_est, ev: tk.ev_yen_est}: null,
-finishes: r.result_finishes || null, settled: r.settled_lines || null, profit: r.race_profit
+finishes: r.result_finishes || null, settled: r.settled_lines || null, profit: r.race_profit,
+allocD: (r.alloc_d && r.alloc_d[0])? r.alloc_d[0]: null,
+hybrid: (r.hybrid_shadow_tickets && r.hybrid_shadow_tickets[0])? r.hybrid_shadow_tickets[0]: null,
+floorTilt: r.floor_tilt_shadow || null
 };
 }
 function isSpecial(r){
@@ -452,6 +455,30 @@ if (!r.tickets ||!r.tickets.lines.length) return '<p class="muted">買い目は�
 const lines = compact? r.tickets.lines: r.tickets.lines;
 return `<div class="tickets"><div class="t-head">${skipInfo(r)?"買い目（見送り・記録のみ）":"買い目"} <span class="badge-prod">本番</span></div><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><div class="cost num">計 ${fmtYen(r.tickets.cost)}</div></div>`;
 }
+
+function shadowBlock(r){
+const parts=[];
+// 中央芝：市場ベース別枠（本家サイト併記だったものを新聞にも実買い目で出す）
+if(isCentralTurf(r)){
+const byPop=Object.values(r.all).filter(h=>h.popularity>=1&&h.popularity<=6).sort((a,b)=>a.popularity-b.popularity);
+if(byPop.length>=6){
+const axis=byPop[0], partners=byPop.slice(1,6); const combos=[];
+for(let i=0;i<partners.length;i++)for(let j=i+1;j<partners.length;j++)combos.push(`${axis.no}-${partners[i].no}-${partners[j].no}`);
+parts.push(`<div class="shadow-line"><b>別枠・中央芝市場ベース参考</b>（1人気軸 ${axis.no} ${esc(axis.name)}－2〜6人気相手、3連複10点・¥1,000換算）<br>${combos.join(" ／ ")}<br><span class="muted">中央芝154R検死で回収率97.4%（本番23.7%）。前方検証中・本番精算外・利益保証なし。中山/有馬型では弱い（中山47.4%）。表示時点の人気が基準。</span></div>`);
+}else{
+parts.push(`<div class="shadow-line"><b>別枠・中央芝市場ベース参考</b>：人気データ不足で算出不可（推測で埋めない）。</div>`);
+}
+}
+const sh=(label,tk,note)=>{ if(tk&&Array.isArray(tk.lines)&&tk.lines.length) parts.push(`<div class="shadow-line"><b>${label}</b>（計 ${fmtYen(tk.cost_yen)}）<br>${tk.lines.map(esc).join(" ／ ")}<br><span class="muted">${note}</span></div>`); };
+sh("シャドウ ALLOC_D 配分最適化", r.allocD, "2026-12-20集計595R・回収率83.0%で本番を上回るが100%未満。昇格監査未了・本番精算外。");
+sh("シャドウ HYBRID 時計・血統統合", r.hybrid, "2026-12-20集計523R・回収率82.7%。本番精算外。");
+if(r.floorTilt){
+const f=Array.isArray(r.floorTilt)? r.floorTilt[0]: r.floorTilt;
+if(f) parts.push(`<div class="shadow-line"><b>シャドウ フロア傾斜（トリガミ解決）</b>：買い目 ${(f.lines||[]).map(esc).join(" ／ ")}<br>期待値 ${f.ev_yen!=null?Number(f.ev_yen).toLocaleString("ja-JP")+"円":"算出不可"}／最低利益 ${f.min_profit!=null?Number(f.min_profit).toLocaleString("ja-JP")+"円":"算出不可"}／トリガミ確率 ${f.trigami_prob_pct!=null?Number(f.trigami_prob_pct).toFixed(1)+"%":"算出不可"}${f.skip_flag?`／見送りフラグ ${esc(f.skip_flag)}`:""}<br><span class="muted">全レース記録・前方検証中。本番買い目は不変。</span></div>`);
+}
+if(!parts.length) return "";
+return `<div class="shadowbox"><div class="t-head">別枠・シャドウ（本番とは分けて読む） <span class="badge-shad">検証中</span></div>${parts.join("")}</div>`;
+}
 function resultLine(r){
 if (!r.finished ||!r.finishes ||!r.finishes.length) return "";
 const names = {}; Object.values(r.all).forEach(h=>{ names[h.no] = h.name;});
@@ -530,7 +557,7 @@ return `<section class="race">
 <div class="race-head"><span class="rno num">${r.raceNo}R</span><span class="rname">${esc(r.course)} ${esc(r.name)}</span>
 <span class="rmeta">${esc(r.postTime)}発走 ／ ${esc(r.surface)}${r.distance?? ""}m ／ ${r.runners?? "―"}頭 ／ 信頼度 <span class="num">${r.confidence?? "―"}</span></span>
 <span class="status ${r.finished?"fin":""}">${skipInfo(r)?"⛔ 見送り":r.finished?"■ 確定":"発走前"}</span></div>
-<div class="race-detail">${skipBlock(r)}${riskBadges(r)}${resultLine(r)}${markGrid(r)}${ticketsBlock(r)}</div>
+<div class="race-detail">${skipBlock(r)}${riskBadges(r)}${resultLine(r)}${markGrid(r)}${ticketsBlock(r)}${shadowBlock(r)}</div>
 </section>`;
 }
 /* 日替わり記事（daily_article.json） */

@@ -227,7 +227,8 @@ winHit:!!s.win_hit, finishes: s.result_finishes || null, lines: s.settled_lines 
 names, prodAxis, pureAxis, finPos,
 prodFin: prodAxis? finPos(prodAxis.no): null,
 pureFin: pureAxis? finPos(pureAxis.no): null,
-postOdds: s.post_odds || null
+postOdds: s.post_odds || null, surface: s.surface || "",
+allocD: s.alloc_d_settlement || null, hybrid: s.hybrid_shadow_settlement || null, floorTilt: s.floor_tilt_settlement || null
 };
 }
 function agg(rows){
@@ -282,6 +283,14 @@ html += `<table class="grid navy"><tr><th>確定オッズ帯</th><th>対象</th>
 Object.keys(bands).forEach(k => { const rs = bands[k]; const t3 = rs.filter(r=>r.prodFin!= null && r.prodFin <= 3).length; html += `<tr><td>${k}</td><td class="num">${rs.length}</td><td class="num">${t3}</td><td class="num">${pct(t3, rs.length)}</td></tr>`;});
 html += `</table><p class="muted" style="margin-top:4px">事後EVはレース確定後にオッズと結果を突き合わせる検証です。本番の買い目・成績とは別枠の参考値として扱います。</p></div></div>`;
 return html;
+}
+
+function shadowAggTable(settled){
+const aggSh=key=>{const rows=settled.filter(r=>r[key]&&r[key].settlement_complete);const stake=rows.reduce((a,r)=>a+(r[key].cost||0),0),ret=rows.reduce((a,r)=>a+(r[key].all_bet_return||0),0);return{n:rows.length,stake,ret,roi:stake>0?ret/stake*100:null};};
+const row=(label,a,note)=>`<tr><td>${label}</td><td class="num">${a.n}鞍</td><td class="num">${fmtYen(a.stake)}</td><td class="num">${fmtYen(a.ret)}</td><td class="num">${a.roi!=null?a.roi.toFixed(1)+"%":"―"}</td><td>${note}</td></tr>`;
+const a=aggSh("allocD"),h=aggSh("hybrid"),f=aggSh("floorTilt");
+if(!a.n&&!h.n&&!f.n) return `<div class="shadow-box"><div class="sb-head"><span class="badge-shad">シャドウ検証中</span> シャドウ買い目の答え合わせ</div><div class="sb-body"><p class="muted">この日の軽量履歴にシャドウ精算記録がありません（次回生成から記録されます）。本番成績とは別枠です。</p></div></div>`;
+return `<div class="shadow-box"><div class="sb-head"><span class="badge-shad">シャドウ検証中</span> シャドウ買い目の答え合わせ（本番成績とは別枠・合算しない）</div><div class="sb-body"><table class="grid navy"><tr><th>系統</th><th>対象</th><th>投資</th><th>回収</th><th>回収率</th><th>備考</th></tr>${row("ALLOC_D 配分最適化",a,"累計83.0%（595R・12/20集計）")}${row("HYBRID 時計・血統",h,"累計82.7%（523R・12/20集計）")}${row("フロア傾斜",f,"トリガミ解決・前方検証中")}</table><p class="muted">見送り・ゲート外を除く公式対象レースのみ。1日の数字で昇格判断はしない。</p></div></div>`;
 }
 function raceBlock(r){
 const top3 = (r.finishes && r.finishes.length)? r.finishes.slice(0,3).map((no,i)=>`${i+1}着 ${no} ${esc(r.names[no]||"")}`).join(" ／ "): "集計前";
@@ -425,7 +434,7 @@ $("#hlLead").textContent = summaryLead;
 }
 loadArticle(date, "evening");
 $("#betTypeWrap").innerHTML = betTypeTable(settled);
-$("#axisWrap").innerHTML = axisCheck(settled);
+$("#axisWrap").innerHTML = axisCheck(settled) + shadowAggTable(settled);
 const kinds = ["中央","地方"].filter(k=>day.some(r=>r.kind===k));
 if (day.some(r=>r.kind==="不明")) kinds.push("不明");
 const tabsEl = $("#kindTabs");
