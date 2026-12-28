@@ -222,7 +222,7 @@ if (best && best.form_score!= null) pureAxis = {no: best.horse_no, name: names[b
 const finPos = no => { if (!Array.isArray(s.result_finishes) || no == null) return null; const i = s.result_finishes.indexOf(no); return i >= 0? i+1: 99;};
 return {
 kind: inferKind(s), course: s.course || "?", raceNo: s.race_no, name: s.name || "", postTime: s.post_time || "",
-settled:!!s.settlement_complete, cost: s.cost || 0, ret: s.all_bet_return || 0, profit: s.race_profit,
+settled:!!s.settlement_complete, eligible:s.bet_eligible!==false, cost: s.cost || 0, ret: s.all_bet_return || 0, profit: s.race_profit,
 winHit:!!s.win_hit, finishes: s.result_finishes || null, lines: s.settled_lines || [],
 names, prodAxis, pureAxis, finPos,
 prodFin: prodAxis? finPos(prodAxis.no): null,
@@ -340,18 +340,25 @@ try{ overrideJson = await fetch("headline_override.json" + cacheBust()).then(r =
 try{ verification = await fetch("verification.json" + cacheBust()).then(r => r.ok? r.json(): null); }catch(e){}
 const snaps = Object.values(hist.snapshots || {});
 const dates = [...new Set(snaps.map(s=>s.date).filter(Boolean))].sort();
-const date = dates[dates.length-1];
+// 当日分が数鞍しか確定していない昼間は、前日の確定分を表示する（数件だけの集計に見える問題の対策）
+let date = dates[dates.length-1];
+for (let i=dates.length-1;i>=0;i--){
+const rows = snaps.filter(s=>s.date===dates[i] && s.bet_eligible!==false);
+const done = rows.filter(s=>s.settlement_complete).length;
+if (rows.length && (done>=20 || done/rows.length>=0.5)){ date = dates[i]; break; }
+}
 const day = snaps.filter(s=>s.date===date).map(adaptSnap);
-const settled = day.filter(r=>r.settled);
+const settled = day.filter(r=>r.settled && r.eligible);
 const dm = /^(\d{4})-(\d{2})-(\d{2})/.exec(date || "");
 const dObj = dm? {y:+dm[1], mo:+dm[2], d:+dm[3], wd:["日","月","火","水","木","金","土"][new Date(Date.UTC(+dm[1], +dm[2]-1, +dm[3])).getUTCDay()]}: {y:"", mo:"", d:"", wd:""};
 const dateLabel = `${dObj.y}年${dObj.mo}月${dObj.d}日（${dObj.wd}）`;
 $("#metaDate").textContent = dateLabel;
 $("#issueDateLine").textContent = `${dateLabel} の結果を検証`;
-if (settled.length < day.length){
+const eligibleDay = day.filter(r=>r.eligible);
+if (settled.length < eligibleDay.length){
 const b = $("#collectBanner");
 b.style.display = "block";
-b.textContent = `集計中：${day.length}鞍中 ${settled.length}鞍が確定。未確定分は「集計前」として表示しています（夜の確定後に全鞍が揃います）。`;
+b.textContent = `集計中：買う対象${eligibleDay.length}鞍中 ${settled.length}鞍が確定（見送り・ゲート外は集計外）。未確定分は「集計前」として表示しています（夜の確定後に全鞍が揃います）。`;
 }
 const aAll = agg(settled), aChuo = agg(settled.filter(r=>r.kind==="中央")), aChiho = agg(settled.filter(r=>r.kind==="地方"));
 $("#totalWrap").innerHTML = totalTable(aAll, aChuo, aChiho);

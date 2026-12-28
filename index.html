@@ -575,7 +575,7 @@ const dates = [...new Set(hist.map(x=>x.date).filter(Boolean))].sort();
 const issueNo = dates.filter(d=>d<=raceDate).length + 1;
 $("#issueNoSide").textContent = `第${issueNo}号`;
 const prevDate = dates.filter(d=>d<raceDate).pop() || null;
-const yRows = prevDate? hist.filter(x=>x.date===prevDate && x.settlement_complete).map(x=>({kind: x.kind==="中央"||x.kind==="地方"? x.kind: inferKind(x), cost:x.cost, ret:x.all_bet_return, winHit:!!x.win_hit})): [];
+const yRows = prevDate? hist.filter(x=>x.date===prevDate && x.settlement_complete && x.bet_eligible!==false).map(x=>({kind: x.kind==="中央"||x.kind==="地方"? x.kind: inferKind(x), cost:x.cost, ret:x.all_bet_return, winHit:!!x.win_hit})): [];
 const yAll = yRows.length? {roi: (yRows.reduce((s,x)=>s+(x.cost||0),0) > 0)? yRows.reduce((s,x)=>s+(x.ret||0),0)/yRows.reduce((s,x)=>s+(x.cost||0),0)*100: null}: null;
 // 見出し：手動差し替え（override）＞ 朝固定pick（ルールv2・当日の日付が一致する場合）。固定pickが無い日に自動選定へは絶対に戻さない（準備中表示にする）
 const ov = overrideJson? ( (overrideJson.overrides||{})[raceDate] || overrideJson[raceDate] || null): null;

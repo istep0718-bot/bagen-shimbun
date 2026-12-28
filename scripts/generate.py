@@ -104,7 +104,7 @@ def history_snapshots(history: Any) -> List[Dict[str, Any]]:
 
 
 def day_summary(history: Any, date: str) -> Optional[Dict[str, Any]]:
-    snaps = [s for s in history_snapshots(history) if s.get("date") == date and s.get("settlement_complete")]
+    snaps = [s for s in history_snapshots(history) if s.get("date") == date and s.get("settlement_complete") and s.get("bet_eligible") is not False]  # 公式集計スコープ（見送り・ゲート外を除く）
     if not snaps:
         return None
     cost = sum(float(s.get("cost") or 0) for s in snaps)
@@ -132,7 +132,7 @@ def day_summary(history: Any, date: str) -> Optional[Dict[str, Any]]:
 
 
 def course_breakdown(history: Any, date: str) -> List[Dict[str, Any]]:
-    snaps = [s for s in history_snapshots(history) if s.get("date") == date and s.get("settlement_complete")]
+    snaps = [s for s in history_snapshots(history) if s.get("date") == date and s.get("settlement_complete") and s.get("bet_eligible") is not False]  # 公式集計スコープ（見送り・ゲート外を除く）
     by: Dict[str, Dict[str, Any]] = {}
     for s in snaps:
         c = s.get("course") or "不明"
@@ -346,7 +346,7 @@ def write_verify_slim(history: Any) -> None:
     try:
         snaps = history_snapshots(history)
         dates = sorted({s.get("date") for s in snaps if s.get("date")})[-3:]
-        keep = ("date","kind","course","race_no","name","post_time","settlement_complete",
+        keep = ("date","kind","course","race_no","name","post_time","settlement_complete","bet_eligible","skip_flag",
                 "cost","all_bet_return","race_profit","win_hit","result_finishes",
                 "settled_lines","post_odds")
         out = {}
@@ -373,6 +373,21 @@ def write_verify_slim(history: Any) -> None:
 def run_morning() -> int:
     today = today_jst()
     no_wait = os.environ.get("SHIMBUN_NO_WAIT") == "1"
+    # 朝刊は朝に確定し日中差し替えない。schedule遅延実行による上書き防止（手動triggerが先行した場合）
+    if os.environ.get("SHIMBUN_FORCE") != "1":
+        try:
+            existing = (load_daily_article().get("articles") or {}).get(today) or {}
+            pick_path = ROOT / "headline_pick.json"
+            pick_date = json.loads(pick_path.read_text(encoding="utf-8")).get("race_date") if pick_path.exists() else None
+            if existing.get("morning") and pick_date == today:
+                print(f"morning already published for {today}; skipping regeneration (headline fixed in the morning)")
+                try:
+                    write_verify_slim(fetch_json(HISTORY_URL))
+                except Exception as e:
+                    print(f"verify_slim refresh failed (continuing): {e}", file=sys.stderr)
+                return 0
+        except Exception as e:
+            print(f"morning idempotency check failed (continuing): {e}", file=sys.stderr)
     data = None
     for attempt in range(7):
         try:

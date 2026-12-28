@@ -204,7 +204,7 @@ def _build_evening_headline(
 def _compute_day_summary(history_data: Any, race_date: str) -> Dict[str, Any]:
     """当日全体の確定成績サマリ（参考枠・看板評価とは明確に分離）。"""
     day_recs = [r for r in _iter_history_records(history_data) if r.get("date") == race_date]
-    settled = [r for r in day_recs if r.get("settlement_complete") and r.get("result_finishes")]
+    settled = [r for r in day_recs if r.get("settlement_complete") and r.get("result_finishes") and r.get("bet_eligible") is not False]  # 公式集計スコープ
     unsettled = [r for r in day_recs if r not in settled]
 
     total_cost = sum(int(r.get("cost") or 0) for r in settled)
@@ -229,7 +229,8 @@ def _compute_day_summary(history_data: Any, race_date: str) -> Dict[str, Any]:
         "race_date": race_date,
         "total_races_in_history": len(day_recs),
         "settled_races": len(settled),
-        "unsettled_or_cancelled_races": len(unsettled),
+        "unsettled_or_cancelled_races": len([r for r in day_recs if not r.get("settlement_complete")]),
+        "excluded_skip_or_gate_races": len([r for r in day_recs if r.get("bet_eligible") is False]),
         "total_cost_yen": total_cost if settled else None,
         "total_return_yen": total_return if settled else None,
         "total_profit_yen": total_profit,
