@@ -1,53 +1,54 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-27T21:42:33+09:00",
-  "race_date": "2026-12-27",
-  "history_updated_at": "2026-12-27T21:39:09.990532+09:00",
+  "verified_at": "2026-12-28T22:01:03+09:00",
+  "race_date": "2026-12-28",
+  "history_updated_at": "2026-12-28T21:31:06.060941+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202655122706",
-    "race_label": "佐賀6R 中島記念 重賞",
+    "race_id": "202647122807",
+    "race_label": "笠松7R HBA組合長賞(C)",
     "kind": "地方",
-    "axis_no": 12,
-    "axis_name": "ケイアイアンタレス",
-    "axis_score": 29.59,
-    "axis_odds": 1.4,
-    "score_gap": 7.92,
-    "race_confidence_score": 95.0,
-    "tier": "A",
-    "stamp": "有力軸",
-    "suggested_title": "【有力軸】佐賀6R 中島記念 重賞 ◎ケイアイアンタレスが軸有力（指数差7.92）（低配当注意）",
+    "axis_no": 7,
+    "axis_name": "ヴェネラブル",
+    "axis_score": 23.5,
+    "axis_odds": 1.0,
+    "score_gap": 14.25,
+    "race_confidence_score": 90.5,
+    "tier": "S",
+    "stamp": "筆頭軸",
+    "suggested_title": "【筆頭軸】笠松7R HBA組合長賞(C) ◎ヴェネラブル、指数差14.25で抜けた評価（低配当注意）",
     "cautions": [
-      "単勝1.4倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
+      "単勝1.0倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る",
+      "レース格付けが「データ不足・様子見」：指数差の大きさとは別にデータ網羅性に留意"
     ],
     "tickets_lines": [
-      "3連複 3-6-12 (400円)",
-      "3連複 6-8-12 (400円)",
-      "3連単 12→6→3 (200円)",
-      "3連単 12→8→6 (200円)"
+      "3連複 5-7-8 (400円)",
+      "3連複 1-5-7 (300円)",
+      "3連単 7→5→8 (300円)",
+      "3連単 7→1→5 (200円)"
     ]
   },
   "result": {
     "settlement_status": "払戻確認済み・的中なし・精算完了",
-    "axis_finish_rank": 3,
+    "axis_finish_rank": 1,
     "top3": [
       {
         "rank": 1,
-        "horse_no": 4,
-        "name": "ミッキークレスト"
+        "horse_no": 7,
+        "name": "ヴェネラブル"
       },
       {
         "rank": 2,
-        "horse_no": 6,
-        "name": "テイエムサンレーヴ"
+        "horse_no": 2,
+        "name": "オルン"
       },
       {
         "rank": 3,
-        "horse_no": 12,
-        "name": "ケイアイアンタレス"
+        "horse_no": 3,
+        "name": "カツノアッパレ"
       }
     ],
     "cost_yen": 1200,
@@ -62,22 +63,23 @@
     "ticket_consistency": "differs_from_morning_pick"
   },
   "evaluation": {
-    "axis_eval": "3着（馬券圏内）",
+    "axis_eval": "1着",
     "ticket_eval": "全不的中",
-    "overall_verdict": "圏内・買い目全不的中"
+    "overall_verdict": "軸的中・買い目不的中"
   },
-  "evening_headline_suggestion": "◎ケイアイアンタレス、3着も買い目は−1,200円（回収率0.0%） ― 佐賀6R 中島記念 重賞",
+  "evening_headline_suggestion": "◎ヴェネラブル、1着も買い目は−1,200円（回収率0.0%） ― 笠松7R HBA組合長賞(C)、取りこぼし",
   "day_summary_reference": {
-    "race_date": "2026-12-27",
-    "total_races_in_history": 57,
-    "settled_races": 52,
-    "unsettled_or_cancelled_races": 5,
-    "total_cost_yen": 51600,
-    "total_return_yen": 22170,
-    "total_profit_yen": -29430,
-    "roi_pct": 43.0,
+    "race_date": "2026-12-28",
+    "total_races_in_history": 34,
+    "settled_races": 23,
+    "unsettled_or_cancelled_races": 0,
+    "excluded_skip_or_gate_races": 11,
+    "total_cost_yen": 23100,
+    "total_return_yen": 13230,
+    "total_profit_yen": -9870,
+    "roi_pct": 57.3,
     "axis_win_hits": 0,
-    "axis_top3_hits": 27,
-    "axis_top3_rate_pct": 51.9
+    "axis_top3_hits": 12,
+    "axis_top3_rate_pct": 52.2
   }
 }
