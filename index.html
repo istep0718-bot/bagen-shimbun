@@ -264,6 +264,8 @@ body{background:#fff;}
 <div class="a-meta" id="artMeta"></div>
 </section>
 
+<h2 class="sec">NEO厳選<span class="en">ネオ馬玄構成</span></h2>
+<div id="neoWrap"><p class="muted">集計中…</p></div>
 <h2 class="sec">本日の勝負レース<span class="en">本紙特選</span></h2>
 <div id="heroWrap"></div>
 <div class="picks" id="picksWrap"></div>
@@ -272,7 +274,7 @@ body{background:#fff;}
 <div id="ydayWrap"></div>
 
 <h2 class="sec">全レース・馬柱と買い目<span class="en">全レース</span></h2>
-<div class="sec-note">レース名を押すと馬柱（印グリッド）と買い目が開きます。本紙＝本番モデル、純粋・EV＝シャドウ検証中。各レース欄にP2 A厳選（スコア差1以上・軸オッズ1.8倍以上）・別枠（中央芝市場ベース）・シャドウ買い目（ALLOC_D／HYBRID／フロア傾斜）も併記。</div>
+<div class="sec-note">レース名を押すと馬柱と買い目。各欄にP2 A・別枠・シャドウ併記。</div>
 <div class="tabs" id="kindTabs"></div>
 <div id="skipSummary"></div>
 <div id="raceList"><div class="loading">紙面を印刷中…（データ取得中）</div></div>
@@ -339,10 +341,20 @@ return {gap,odds,ok,eligible:ok&&r.betEligible!==false&&!(r.guard&&r.guard.flag)
 }
 function p2aBlock(r){
 const x=p2aInfo(r);
-const gapS=x.gap==null?"算出不可":x.gap.toFixed(2);
-const oddsS=x.odds==null?"算出不可（オッズ欠測）":x.odds.toFixed(1)+"倍";
-const verdict=x.eligible?"★ P2 A厳選に該当":x.ok?"P2 A条件該当だが見送り・ゲート外で厳選対象外":"P2 A厳選条件外";
-return `<div class="shadowbox"><div class="t-head">${verdict}（本番軸＋本番相手）</div><div class="shadow-line">条件：スコア差1以上 かつ 軸単勝オッズ1.8倍以上。このレース：スコア差 ${gapS}／軸オッズ ${oddsS}。</div><div class="shadow-line"><span class="muted">検証1144R：全体回収率80.2%→差1以上882R（除外22.9%）88.5%→両条件589R（除外48.5%）94.1%。100%未満・前方検証中。表示・選別のみでモデル係数・順位・軸・本番買い目は不変。</span></div></div>`;
+const v=x.eligible?"★ P2 A該当":x.ok?"P2 A該当・見送り":"P2 A外";
+return `<div class="shadowbox"><b>${v}</b> 差${x.gap==null?"—":x.gap.toFixed(2)}／軸${x.odds==null?"—":x.odds.toFixed(1)+"倍"} <span class="muted">（条件 差1+・軸1.8倍+／589R・94.1%）</span></div>`;
+}
+function neoBlock(races){
+const yen=v=>v==null?"—":(v>=0?"+":"")+Math.round(v).toLocaleString()+"円";
+const cand=races.filter(r=>(r.grade==="注目レース"||r.grade==="超おすすめ"));
+const ok=r=>p2aInfo(r).eligible&&r.guard&&r.guard.ev!=null&&r.guard.ev>=0&&(r.guard.minProfit||0)>0&&(r.guard.trigami==null||r.guard.trigami<=5);
+const strict=cand.filter(ok).sort((a,b)=>b.guard.ev-a.guard.ev).slice(0,6);
+const rest=cand.filter(r=>!strict.includes(r)&&r.guard&&r.guard.ev!=null).sort((a,b)=>b.guard.ev-a.guard.ev).slice(0,3);
+const chip=r=>`<div class="shadowbox"><b>${esc(r.course)}${r.raceNo}R ${esc(r.name)}</b> ◎${esc(r.top5[0]?.name||"")}<br>期待値 <b>${yen(r.guard?.ev)}</b>／最低利益 ${yen(r.guard?.minProfit)}／トリガミ ${r.guard?.trigami==null?"—":Number(r.guard.trigami).toFixed(1)+"%"}</div>`;
+return `<div class="shadowbox"><b>厳選 ${strict.length}R</b>／見送り ${races.length-strict.length}R／全${races.length}R <span class="muted">（P2 A＋期待値プラス等、最大6。超おすすめは参考のみ）</span></div>`
++(strict.length?strict.map(chip).join(""):'<p class="muted">厳選0R。条件未達のため見送り。</p>')
++(rest.length?`<details><summary>候補（見送り・参考）</summary>${rest.map(chip).join("")}</details>`:"")
++`<details><summary>シャドウ・別枠</summary><p class="muted">ALLOC_D 595R・83.0%／HYBRID 523R・82.7%／中央芝市場別枠 154R・97.4%。各レース欄に実買い目。本番と合算しない。</p></details>`;
 }
 function isSpecial(r){
 return /(記念|ステークス|カップ|賞)$/.test(r.name || "") &&!/組$/.test(r.name || "");
@@ -656,6 +668,7 @@ if (hl.feature && pickJson.race.axis){ morning = {no: pickJson.race.axis.horse_n
 }
 else if (hasPick){ hero = confTop; }
 const exclude = [hero, subHero].filter(Boolean);
+$("#neoWrap").innerHTML=neoBlock(races);
 $("#heroWrap").innerHTML = hero? heroBlock(hero, morning) + (subHero? subHeroBlock(subHero): ""): '<p class="muted" style="padding:6px 0">本日の朝刊は準備中です</p>';
 $("#picksWrap").innerHTML = (ov || hasPick)? pickBlock("中央", races, exclude) + pickBlock("地方", races, exclude): "";
 const prevLabel = prevDate? (()=>{ const p=pD(prevDate); return p? `${p.mo}月${p.d}日`: prevDate;})(): "前日";
