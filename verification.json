@@ -1,85 +1,99 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-28T22:01:03+09:00",
-  "race_date": "2026-12-28",
-  "history_updated_at": "2026-12-28T21:31:06.060941+09:00",
+  "verified_at": "2026-12-29T21:55:30+09:00",
+  "race_date": "2026-12-29",
+  "history_updated_at": "2026-12-29T21:31:14.914340+09:00",
   "rule": "v2",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202647122807",
-    "race_label": "笠松7R HBA組合長賞(C)",
+    "race_id": "202650122904",
+    "race_label": "園田4R ニコン賞C3二",
     "kind": "地方",
-    "axis_no": 7,
-    "axis_name": "ヴェネラブル",
-    "axis_score": 23.5,
-    "axis_odds": 1.0,
-    "score_gap": 14.25,
-    "race_confidence_score": 90.5,
+    "axis_no": 9,
+    "axis_name": "モーニンググロリー",
+    "axis_score": 24.12,
+    "axis_odds": 1.1,
+    "score_gap": 11.97,
+    "race_confidence_score": 81.1,
     "tier": "S",
     "stamp": "筆頭軸",
-    "suggested_title": "【筆頭軸】笠松7R HBA組合長賞(C) ◎ヴェネラブル、指数差14.25で抜けた評価（低配当注意）",
+    "suggested_title": "【筆頭軸】園田4R ニコン賞C3二 ◎モーニンググロリー、指数差11.97で抜けた評価（低配当注意）",
     "cautions": [
-      "単勝1.0倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る",
-      "レース格付けが「データ不足・様子見」：指数差の大きさとは別にデータ網羅性に留意"
+      "単勝1.1倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
     ],
     "tickets_lines": [
-      "3連複 5-7-8 (400円)",
-      "3連複 1-5-7 (300円)",
-      "3連単 7→5→8 (300円)",
-      "3連単 7→1→5 (200円)"
+      "3連複 3-5-9 (600円)",
+      "3連複 1-3-9 (400円)",
+      "3連単 9→3→5 (100円)",
+      "3連単 9→1→3 (100円)"
     ]
   },
   "result": {
-    "settlement_status": "払戻確認済み・的中なし・精算完了",
+    "settlement_status": "払戻確認済み・精算完了",
     "axis_finish_rank": 1,
     "top3": [
       {
         "rank": 1,
-        "horse_no": 7,
-        "name": "ヴェネラブル"
+        "horse_no": 9,
+        "name": "モーニンググロリー"
       },
       {
         "rank": 2,
-        "horse_no": 2,
-        "name": "オルン"
+        "horse_no": 7,
+        "name": "アブラカタブラ"
       },
       {
         "rank": 3,
         "horse_no": 3,
-        "name": "カツノアッパレ"
+        "name": "イテマエバファロー"
       }
     ],
     "cost_yen": 1200,
-    "all_bet_return_yen": 0,
-    "race_profit_yen": -1200,
-    "roi_pct": 0.0,
+    "all_bet_return_yen": 6190,
+    "race_profit_yen": 4990,
+    "roi_pct": 515.8,
     "win_hit": false,
     "win_return_yen": 0,
     "settled_line_count": 4,
-    "hit_line_count": 0,
-    "hit_lines": [],
+    "hit_line_count": 2,
+    "hit_lines": [
+      {
+        "label": "3連複 3-7-9 (400円)",
+        "type": "trio",
+        "stake_yen": 400,
+        "return_yen": 4080,
+        "payout_per_100": 1020
+      },
+      {
+        "label": "3連単 9→7→3 (100円)",
+        "type": "trifecta",
+        "stake_yen": 100,
+        "return_yen": 2110,
+        "payout_per_100": 2110
+      }
+    ],
     "ticket_consistency": "differs_from_morning_pick"
   },
   "evaluation": {
     "axis_eval": "1着",
-    "ticket_eval": "全不的中",
-    "overall_verdict": "軸的中・買い目不的中"
+    "ticket_eval": "黒字",
+    "overall_verdict": "完全的中（軸1着・買い目黒字）"
   },
-  "evening_headline_suggestion": "◎ヴェネラブル、1着も買い目は−1,200円（回収率0.0%） ― 笠松7R HBA組合長賞(C)、取りこぼし",
+  "evening_headline_suggestion": "◎モーニンググロリー、1着で買い目も+4,990円（回収率515.8%） ― 園田4R ニコン賞C3二",
   "day_summary_reference": {
-    "race_date": "2026-12-28",
-    "total_races_in_history": 34,
-    "settled_races": 23,
+    "race_date": "2026-12-29",
+    "total_races_in_history": 71,
+    "settled_races": 46,
     "unsettled_or_cancelled_races": 0,
-    "excluded_skip_or_gate_races": 11,
-    "total_cost_yen": 23100,
-    "total_return_yen": 13230,
-    "total_profit_yen": -9870,
-    "roi_pct": 57.3,
+    "excluded_skip_or_gate_races": 25,
+    "total_cost_yen": 46500,
+    "total_return_yen": 28460,
+    "total_profit_yen": -18040,
+    "roi_pct": 61.2,
     "axis_win_hits": 0,
-    "axis_top3_hits": 12,
-    "axis_top3_rate_pct": 52.2
+    "axis_top3_hits": 30,
+    "axis_top3_rate_pct": 65.2
   }
 }
