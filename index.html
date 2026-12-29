@@ -328,7 +328,8 @@ finishes: r.result_finishes || null, settled: r.settled_lines || null, profit: r
 allocD: (r.alloc_d && r.alloc_d[0])? r.alloc_d[0]: null,
 hybrid: (r.hybrid_shadow_tickets && r.hybrid_shadow_tickets[0])? r.hybrid_shadow_tickets[0]: null,
 floorTilt: r.floor_tilt_shadow || null,
-p2aConc: (r.p2a_trio_conc_shadow && r.p2a_trio_conc_shadow[0])? r.p2a_trio_conc_shadow[0]: null
+p2aConc: (r.p2a_trio_conc_shadow && r.p2a_trio_conc_shadow[0])? r.p2a_trio_conc_shadow[0]: null,
+strictFixed: (r.strict_fixed===true?true:r.strict_fixed===false?false:null), strictFixedRank: r.strict_fixed_rank||null, strictFixedAt: r.strict_fixed_at||null
 };
 }
 
@@ -341,17 +342,21 @@ return {gap,odds,ok,strong,eligible:ok&&r.betEligible!==false&&!(r.guard&&r.guar
 }
 function p2aBlock(r){
 const x=p2aInfo(r);
-const v=x.eligible?"★ P2 A該当":x.ok?"P2 A該当・見送り":"P2 A外";
+const v=r.strictFixed===true?"★ 厳選（朝固定"+(r.strictFixedRank?" "+r.strictFixedRank+"/6":"")+"）":r.strictFixed===false?"厳選外（朝固定）":x.eligible?"★ P2 A該当（未固定・参考）":x.ok?"P2 A該当・見送り":"P2 A外";
 return `<div class="shadowbox"><b>${v}</b> 差${x.gap==null?"—":x.gap.toFixed(2)}／軸${x.odds==null?"—":x.odds.toFixed(1)+"倍"} <span class="muted">（厳選条件 差1+／882R・88.5%）</span></div>`;
 }
-function neoBlock(races){
+function neoBlock(races,data){
 const yen=v=>v==null?"—":(v>=0?"+":"")+Math.round(v).toLocaleString()+"円";
 const cand=races.filter(r=>(r.grade==="注目レース"||r.grade==="超おすすめ"));
 const ok=r=>p2aInfo(r).eligible; // 厳選判定は差>=1。期待値は表示のみ
-const strict=races.filter(ok).sort((a,b)=>(p2aInfo(b).gap||0)-(p2aInfo(a).gap||0)).slice(0,6);
+// 2026-12-29改: 朝固定ID（data.strict_fixed.today）を正とし日中再選別しない
+const fixed=data&&data.strict_fixed&&data.strict_fixed.today;
+let strict;
+if(fixed&&Array.isArray(fixed.race_ids)){const byId=new Map(races.map(r=>[String(r.id),r]));strict=fixed.race_ids.map(id=>byId.get(String(id))).filter(Boolean);}
+else{const flagged=races.filter(r=>r.strictFixed===true);strict=flagged.length?flagged.sort((a,b)=>(a.strictFixedRank||99)-(b.strictFixedRank||99)):races.filter(ok).sort((a,b)=>(p2aInfo(b).gap||0)-(p2aInfo(a).gap||0)).slice(0,6);}
 const rest=cand.filter(r=>!strict.includes(r)&&r.guard&&r.guard.ev!=null).sort((a,b)=>b.guard.ev-a.guard.ev).slice(0,3);
 const chip=r=>`<div class="shadowbox"><b>${esc(r.course)}${r.raceNo}R ${esc(r.name)}</b> ◎${esc(r.top5[0]?.name||"")}<br>期待値 <b>${yen(r.guard?.ev)}</b>／最低利益 ${yen(r.guard?.minProfit)}／トリガミ ${r.guard?.trigami==null?"—":Number(r.guard.trigami).toFixed(1)+"%"}</div>`;
-return `<div class="shadowbox"><b>厳選 ${strict.length}R</b>／見送り ${races.length-strict.length}R／全${races.length}R <span class="muted">（P2 A差1以上、最大6。期待値は表示のみ・超おすすめは参考のみ）</span></div>`
+return `<div class="shadowbox"><b>厳選 ${strict.length}R</b>／見送り ${races.length-strict.length}R／全${races.length}R <span class="muted">（${fixed?"朝固定 "+String(fixed.fixed_at||"").slice(11,16)+"・日中再選別なし":"未固定・参考"}／P2 A差1以上、最大6。期待値は表示のみ）</span></div>`
 +(strict.length?strict.map(chip).join(""):'<p class="muted">厳選0R。条件未達のため見送り。</p>')
 +(rest.length?`<details><summary>候補（見送り・参考）</summary>${rest.map(chip).join("")}</details>`:"")
 +`<details><summary>シャドウ・別枠</summary><p class="muted">ALLOC_D 595R・83.0%／HYBRID 523R・82.7%／中央芝市場別枠 154R・97.4%。各レース欄に実買い目。本番と合算しない。</p></details>`;
@@ -649,8 +654,10 @@ $("#hlMain").innerHTML = hl.mainHtml;
 const floor=infos.filter(x=>x.r.guard&&x.r.guard.flag==="floor_unmet_skip"),odds=infos.filter(x=>x.r.guard&&x.r.guard.flag==="odds_missing_floor_unverified"),gate=infos.filter(x=>!(x.r.guard&&x.r.guard.flag));
 const line=x=>`<div>⛔ ${esc(x.r.course)}${x.r.raceNo}R ${esc(x.r.name)} ― <b>${esc(x.s.label)}</b>：${esc(x.s.reason)}</div>`;
 const p2cond=races.filter(r=>p2aInfo(r).ok),p2elig=races.filter(r=>p2aInfo(r).eligible);
+const p2fixed=data.strict_fixed&&data.strict_fixed.today;
+const p2strict=(p2fixed&&Array.isArray(p2fixed.race_ids))?races.filter(r=>p2fixed.race_ids.map(String).includes(String(r.id))):p2elig;
 const p2line=r=>{const x=p2aInfo(r);return `<div>★ ${esc(r.course)}${r.raceNo}R ${esc(r.name)} ― スコア差${x.gap.toFixed(2)}${x.odds==null?"":"／軸"+x.odds.toFixed(1)+"倍"}</div>`;};
-$("#skipSummary").innerHTML=`<div class="shadowbox"><b>★ P2 A厳選（スコア差1以上）</b><br>本日全${races.length}鞍中、条件該当 ${p2cond.length}鞍／見送り・ゲート外を除く厳選対象 ${p2elig.length}鞍。検証1144R：全体80.2%→差1以上882R（除外22.9%）88.5%。軸1.8倍以上589R・94.1%は参考。100%未満・前方検証中、表示・選別のみで本番買い目は不変。${p2elig.length?p2elig.map(p2line).join(""):"<div>厳選対象レースはありません。</div>"}</div><div class="skipbox"><b>⛔ 見送りレース一覧（買わないレースと理由）</b><br>本日全${races.length}鞍中、買う ${races.length-infos.length}鞍／見送り ${infos.length}鞍（フロア未達 ${floor.length}鞍・オッズ欠測 ${odds.length}鞍・その他ゲート外 ${gate.length}鞍）。見送りの買い目は記録用で本精算に含まれません。${floor.map(line).join("")}${odds.map(line).join("")}${gate.length?`<div>その他ゲート外 ${gate.length}鞍の理由は各レース欄に記載。</div>`:""}</div>`;})();
+$("#skipSummary").innerHTML=`<div class="shadowbox"><b>★ P2 A厳選（スコア差1以上）</b><br>本日全${races.length}鞍中、条件該当 ${p2cond.length}鞍／朝固定厳選 ${p2strict.length}鞍（現在時点の厳選対象は参考 ${p2elig.length}鞍）。検証1144R：全体80.2%→差1以上882R（除外22.9%）88.5%。軸1.8倍以上589R・94.1%は参考。100%未満・前方検証中、表示・選別のみで本番買い目は不変。${p2strict.length?p2strict.map(p2line).join(""):"<div>厳選対象レースはありません。</div>"}</div><div class="skipbox"><b>⛔ 見送りレース一覧（買わないレースと理由）</b><br>本日全${races.length}鞍中、買う ${races.length-infos.length}鞍／見送り ${infos.length}鞍（フロア未達 ${floor.length}鞍・オッズ欠測 ${odds.length}鞍・その他ゲート外 ${gate.length}鞍）。見送りの買い目は記録用で本精算に含まれません。${floor.map(line).join("")}${odds.map(line).join("")}${gate.length?`<div>その他ゲート外 ${gate.length}鞍の理由は各レース欄に記載。</div>`:""}</div>`;})();
 const nChuo = races.filter(r=>r.kind==="中央").length, nChiho = races.filter(r=>r.kind==="地方").length;
 $("#hlLead").textContent = `本日は中央${nChuo}鞍・地方${nChiho}鞍。凍結モデル34.23の軸と買い目を中央と地方に分けて一面に並べた。馬柱の「純粋」「EV」列はシャドウ検証中につき実運用外の参考表示（紺色の列）。${hl.leadExtra? " " + hl.leadExtra: ""}`;
 $("#subheads").innerHTML = (!ov && !hasPick)? ""
@@ -669,7 +676,7 @@ if (hl.feature && pickJson.race.axis){ morning = {no: pickJson.race.axis.horse_n
 }
 else if (hasPick){ hero = confTop; }
 const exclude = [hero, subHero].filter(Boolean);
-$("#neoWrap").innerHTML=neoBlock(races);
+$("#neoWrap").innerHTML=neoBlock(races,data);
 $("#heroWrap").innerHTML = hero? heroBlock(hero, morning) + (subHero? subHeroBlock(subHero): ""): '<p class="muted" style="padding:6px 0">本日の朝刊は準備中です</p>';
 $("#picksWrap").innerHTML = (ov || hasPick)? pickBlock("中央", races, exclude) + pickBlock("地方", races, exclude): "";
 const prevLabel = prevDate? (()=>{ const p=pD(prevDate); return p? `${p.mo}月${p.d}日`: prevDate;})(): "前日";
