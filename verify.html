@@ -121,6 +121,73 @@ body{background:#fff;}
 .race{break-inside:avoid;}
 @page{margin:10mm;}
 }
+
+/* ===== 2026-12-30 見やすさ改修（情報削除なし・表示のみ） =====
+   診断: 本文13.5px/表11pxと小さく、余白が詰まり、目次がなく、
+   全セクションが同じ黒帯で走査しにくかった。文字・行間・余白・
+   タップ領域を拡大し、固定目次と開閉表示を足す。文言・数値は不変。 */
+html{scroll-behavior:smooth;}
+body{font-size:15px; line-height:1.7;}
+#frontpage{padding:0 16px 20px;}
+.toolstrip{position:sticky; top:0; z-index:50; background:#CFC5A9; padding:8px 10px; gap:8px;}
+.toolstrip button,.toolstrip a{font-size:13px; padding:8px 14px; min-height:40px; display:inline-flex; align-items:center; background:var(--paper-plate);}
+.jumpnav{max-width:1060px; margin:0 auto; padding:0 10px 8px; display:flex; gap:6px; flex-wrap:wrap; position:sticky; top:56px; z-index:49; background:#CFC5A9;}
+.jumpnav a{flex:1 1 auto; text-align:center; font-weight:900; font-size:13.5px; color:var(--paper); background:var(--ink); padding:9px 6px; text-decoration:none; min-height:42px; display:inline-flex; align-items:center; justify-content:center;}
+.jumpnav a:hover,.jumpnav a:focus-visible{background:var(--red);}
+.sec{font-size:clamp(19px,4.4vw,25px); padding:8px 12px; margin:30px 0 10px; scroll-margin-top:110px;}
+.sec-note{font-size:13px; line-height:1.7; padding:0 2px 6px;}
+.headline-lead{font-size:14.5px; line-height:1.85;}
+.subheads{font-size:14px;} .subheads td{padding:7px 10px; line-height:1.6;}
+.hero-meta{font-size:13px; line-height:1.7; padding-bottom:7px; margin-bottom:9px;}
+.uma{font-size:13.5px;}
+.uma th,.uma td{padding:6px 5px; line-height:1.45;}
+.uma th{font-size:12.5px;}
+.uma td.nm{font-size:14.5px; line-height:1.4;}
+.uma td.jk{font-size:12.5px;}
+.uma td.mk{font-size:19px; width:40px;}
+.uma tr:nth-child(even) td{background:rgba(255,255,255,.28);}
+.uma tr.axis td{background:rgba(179,39,30,.13); box-shadow:inset 0 2px 0 var(--red), inset 0 -2px 0 var(--red);}
+.grid-note{font-size:12.5px; line-height:1.75; margin-top:7px; padding:8px 10px; background:var(--paper-plate); border-left:4px solid var(--navy); color:var(--ink2);}
+.tickets{font-size:14px; line-height:1.65;}
+.tickets .t-head{font-size:15px; margin-bottom:6px;}
+.tickets li{padding:6px 8px; background:var(--paper-plate); margin-bottom:4px; border-bottom:none;}
+.tickets .cost{font-size:15px; margin-top:6px;}
+.muted{color:#4A4433; font-size:12.5px; line-height:1.7;}
+.pick{padding:10px 12px 14px;} .pick-race{font-size:19px;} .pick-axis{font-size:16.5px; margin:5px 0 8px;}
+table.yday{font-size:14px;} table.yday th,table.yday td{padding:8px 9px;} table.yday th{font-size:12.5px;}
+.tabs button{min-height:48px; font-size:16px;}
+.course-band{font-size:19px; padding:7px 12px; margin-top:22px;}
+.race{border:2px solid var(--ink); background:var(--paper-plate); padding:0; margin:10px 0;}
+.race-head{padding:12px; min-height:52px; gap:5px 10px;}
+.race-head .rname{font-size:17.5px;}
+.race-head .rmeta{font-size:12.8px;}
+.race-head::after{content:"開く ▾"; margin-left:auto; font-weight:900; font-size:12.5px; border:1.5px solid var(--ink); padding:3px 9px; background:var(--paper);}
+.race.open .race-head::after{content:"閉じる ▴";}
+.race-detail{padding:4px 12px 14px; border-top:1px dashed var(--rule-soft);}
+.result-line{font-size:14.5px; line-height:1.7; padding:8px 10px;}
+.shadowbox,.skipbox{font-size:13.8px; line-height:1.85; padding:12px 14px; margin:12px 0;}
+.shadow-line{margin:0; padding:9px 0; border-top:1px dotted var(--rule-soft);}
+.shadow-line:first-of-type{border-top:none;}
+.article{padding:12px 16px 14px; margin-top:16px;}
+.article .a-lead{font-size:14.5px; line-height:1.9;}
+.article .a-body p{font-size:14.5px; line-height:1.95; margin-top:10px;}
+.transparency,.disclaimer{font-size:13px; line-height:1.85; padding:11px 13px;}
+.risk-line{font-size:13px; line-height:1.75;}
+table.grid{font-size:14px;} table.grid th,table.grid td{padding:7px 8px !important;}
+.shadow-box .sb-body{font-size:14px; line-height:1.8; padding:10px 12px 12px;}
+.lines-list,.axis-row{font-size:14px; line-height:1.75;}
+a:focus-visible,button:focus-visible,.race-head:focus-visible{outline:3px solid var(--red); outline-offset:2px;}
+@media (max-width:760px){
+ body{font-size:14.5px;}
+ #frontpage{padding:0 10px 16px;}
+ .jumpnav{top:104px;} .sec{scroll-margin-top:160px;}
+ .uma{font-size:12.3px;} .uma th,.uma td{padding:5px 3px;}
+ .uma td.nm{font-size:13px;} .uma td.mk{font-size:16px; width:30px;} .uma td.ev{width:42px;}
+ .race-head .rname{font-size:16.5px;} .status{margin-left:0;}
+ table.yday,table.grid{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+}
+@media print{ .jumpnav{display:none!important;} .race{break-inside:avoid;} }
+
 </style>
 </head>
 <body>
@@ -132,6 +199,7 @@ body{background:#fff;}
 <a href="index.html">← 朝の予想号</a>
 </div>
 
+<nav class="jumpnav" aria-label="紙面目次"><a href="#sec-total">総合成績</a><a href="#sec-tickets">買い目別</a><a href="#sec-axis">軸の答え合わせ</a><a href="#sec-races">レース別</a></nav>
 <div id="frontpage">
 <header class="masthead">
 <div class="mh-top"><span id="metaDate">----年--月--日</span><span>夜刊・検証号</span><span>1部 無料（Web版）</span></div>
@@ -174,16 +242,16 @@ body{background:#fff;}
 <div class="a-meta" id="artMeta"></div>
 </section>
 
-<h2 class="sec">総合成績<span class="en">確定成績</span></h2>
+<h2 class="sec" id="sec-total">総合成績<span class="en">確定成績</span></h2>
 <div id="totalWrap"></div>
 
-<h2 class="sec">買い目別の結果<span class="en">券種ごと</span></h2>
+<h2 class="sec" id="sec-tickets">買い目別の結果<span class="en">券種ごと</span></h2>
 <div id="betTypeWrap"></div>
 
-<h2 class="sec">軸の答え合わせ<span class="en">軸の比較</span></h2>
+<h2 class="sec" id="sec-axis">軸の答え合わせ<span class="en">軸の比較</span></h2>
 <div id="axisWrap"></div>
 
-<h2 class="sec">レース別・結果検証<span class="en">全レース</span></h2>
+<h2 class="sec" id="sec-races">レース別・結果検証<span class="en">全レース</span></h2>
 <div class="tabs" id="kindTabs"></div>
 <div id="raceList"><div class="loading">検証面を印刷中…（データ取得中）</div></div>
 
