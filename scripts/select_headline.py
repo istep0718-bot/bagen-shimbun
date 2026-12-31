@@ -150,6 +150,10 @@ def adapt_race(raw: Dict[str, Any]) -> Dict[str, Any]:
     tickets = (
         {
             "pattern_type": tk0.get("pattern_type"),
+            "v35_line": tk0.get("v35_line"),
+            "v35_axis_boost": tk0.get("v35_axis_boost"),
+            "skip_flag": tk0.get("skip_flag"),
+            "skip_reason": tk0.get("skip_reason"),
             "cost_yen": tk0.get("cost_yen"),
             "lines": list(tk0.get("lines") or []),
         }
@@ -170,6 +174,14 @@ def adapt_race(raw: Dict[str, Any]) -> Dict[str, Any]:
     if pure is not None and top5:
         pure_match = pure.get("horse_no") == top5[0].get("horse_no")
 
+    v35_line = tk0.get("v35_line") if isinstance(tk0, dict) else None
+    v35_boost = tk0.get("v35_axis_boost") if isinstance(tk0, dict) else None
+    if v35_boost is None and raw.get("horses"):
+        h0 = raw["horses"][0]
+        if isinstance(h0, dict):
+            v35_boost = h0.get("v35_boost")
+    skip_flag = tk0.get("skip_flag") if isinstance(tk0, dict) else None
+
     return {
         "race_id": str(raw.get("id") or ""),
         "kind": kind,
@@ -183,6 +195,12 @@ def adapt_race(raw: Dict[str, Any]) -> Dict[str, Any]:
         "is_finished": bool(raw.get("is_finished")),
         "race_confidence_score": raw.get("race_confidence_score"),
         "race_grade": raw.get("race_grade") or "",
+        "bet_eligible": raw.get("bet_eligible"),
+        "v35_line": v35_line,
+        "v35_axis_boost": float(v35_boost) if v35_boost is not None else None,
+        "skip_flag": skip_flag,
+        "strict_fixed": raw.get("strict_fixed"),
+        "strict_fixed_rank": raw.get("strict_fixed_rank"),
         "is_special_legacy": is_special_legacy(raw),
         "feature_priority_v2": feature_priority_v2(raw, kind),
         "score_gap": gap,
@@ -417,8 +435,15 @@ def _v2_sort_key(item: Tuple[Dict[str, Any], str, str, bool]) -> Tuple[Any, ...]
 
 def _build_v2_title(race: Dict[str, Any], eff_tier: str, low_odds: bool) -> str:
     axis = race["top5"][0]
-    gap_str = f"{race['score_gap']:.2f}"
+    gap_str = f"{race['score_gap']:.2f}" if race.get("score_gap") is not None else "—"
     race_tag = f"{race['course']}{race['race_no']}R {race['name']}".strip()
+    v35_line = race.get("v35_line")
+    boost = race.get("v35_axis_boost")
+    if v35_line in ("L1", "L2") and boost is not None:
+        line_lbl = "Line2高配当3連複6点" if v35_line == "L2" else "Line1安定単複"
+        odds_s = f"単勝{float(axis['odds']):.1f}倍・" if axis.get("odds") is not None else ""
+        stamp_w = "筆頭軸" if eff_tier == "S" else ("有力軸" if eff_tier == "A" else "安定軸")
+        return f"【{stamp_w}】{race_tag} ◎{axis['name']}（{line_lbl}・{odds_s}v35ブースト{boost:.3f}倍）"
     suffix = "（低配当注意）" if low_odds else ""
     if eff_tier == "S":
         return f"【筆頭軸】{race_tag} ◎{axis['name']}、指数差{gap_str}で抜けた評価{suffix}"
@@ -466,28 +491,72 @@ def _featured_chuo_note(races: List[Dict[str, Any]], picked_race_id: Optional[st
     }
 
 
+def _evaluate_tier_v35(race: Dict[str, Any]) -> Tuple[str, str, bool]:
+    """v35 2ライン対象レース（L1/L2購入対象のみ）の看板Tier判定。"""
+    line = race.get("v35_line")
+    boost = float(race.get("v35_axis_boost") or 0.0)
+    if line == "L2":
+        if boost >= 1.035 or (boost >= 1.02 and race.get("feature_priority_v2", 0) > 0):
+            return ("S", "S", False)
+        return ("A", "A", False)
+    if line == "L1":
+        if boost >= 1.025:
+            return ("A", "A", False)
+        return ("B", "B", False)
+    return ("C", "C", False)
+
+
+def _v35_sort_key(item: Tuple[Dict[str, Any], str, str, bool]) -> Tuple[Any, ...]:
+    """v35一面見出しの選りすぐり順位: L2（高配当3連複6点）最優先 → 残差ブースト降順 → 重賞特別優先 → 指数差降順。"""
+    race, _eff_tier, _base_tier, _demoted = item
+    line_prio = 2 if race.get("v35_line") == "L2" else (1 if race.get("v35_line") == "L1" else 0)
+    boost = float(race.get("v35_axis_boost") or 0.0)
+    return (
+        -line_prio,
+        -round(boost, 4),
+        -race["feature_priority_v2"],
+        -_gap_or_neg_inf(race),
+        race["race_id"],
+    )
+
+
 def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> Dict[str, Any]:
-    """SPEC_v2.md に基づく一面見出し選定。"""
+    """一面見出し選定（v35 2ライン対応：見送りレースは完全除外し選りすぐりの1鞍を選ぶ）。"""
     picked_at = datetime.now(JST).isoformat(timespec="seconds")
     race_date = data.get("race_date") or ""
+    has_v35 = any(r.get("v35_line") is not None for r in races)
 
     eligible: List[Tuple[Dict[str, Any], str, str, bool]] = []
-    for r in races:
-        if len(r["top5"]) < 2 or r["score_gap"] is None:
-            continue
-        if r["score_gap"] < V2_GAP_FLOOR:
-            continue
-        eff_tier, base_tier, demoted = _evaluate_tier_v2(r)
-        eligible.append((r, eff_tier, base_tier, demoted))
-
-    eligible.sort(key=_v2_sort_key)
+    if has_v35:
+        for r in races:
+            if len(r["top5"]) < 2:
+                continue
+            # 見送り・ゲート外レースは絶対に一面トップに選ばない
+            if r.get("bet_eligible") is False or r.get("skip_flag"):
+                continue
+            if r.get("v35_line") not in ("L1", "L2"):
+                continue
+            eff_tier, base_tier, demoted = _evaluate_tier_v35(r)
+            eligible.append((r, eff_tier, base_tier, demoted))
+        eligible.sort(key=_v35_sort_key)
+    else:
+        for r in races:
+            if len(r["top5"]) < 2 or r["score_gap"] is None:
+                continue
+            if r.get("bet_eligible") is False or r.get("skip_flag"):
+                continue
+            if r["score_gap"] < V2_GAP_FLOOR:
+                continue
+            eff_tier, base_tier, demoted = _evaluate_tier_v2(r)
+            eligible.append((r, eff_tier, base_tier, demoted))
+        eligible.sort(key=_v2_sort_key)
 
     if not eligible:
         by_gap = sorted(races, key=lambda r: -_gap_or_neg_inf(r))
         max_ref = _candidate_brief(by_gap[0], tier="C") if by_gap else None
         return {
             "schema_version": "headline_pick.v2",
-            "rule": "v2",
+            "rule": "v35_2line" if has_v35 else "v2",
             "race_date": race_date,
             "data_generated_at": data.get("generated_at"),
             "picked_at": picked_at,
@@ -501,10 +570,18 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
                 "low_odds_caution": False,
                 "grade_caution": False,
                 "cautions": [
+                    "購入対象となるv35（Line1/Line2）該当レースが無いため、個別馬を一面看板に据えず当日総括見出しとする。"
+                    if has_v35 else
                     f"全対象レースが指数差下限（{V2_GAP_FLOOR:.1f}）未満のため、個別馬を一面看板に据えず当日総括見出しとする。"
                 ],
-                "selection_reason": f"全{len(races)}鞍で指数差{V2_GAP_FLOOR:.1f}以上なし（Tier C 総括）",
-                "suggested_title": f"【総括展望】{race_date} 全{len(races)}鞍は混戦模様 ― 凍結モデル34.23の結論",
+                "selection_reason": (
+                    f"全{len(races)}鞍でv35購入対象なし（全見送り・Tier C 総括）"
+                    if has_v35 else f"全{len(races)}鞍で指数差{V2_GAP_FLOOR:.1f}以上なし（Tier C 総括）"
+                ),
+                "suggested_title": (
+                    f"【総括展望】{race_date} 全{len(races)}鞍はv35条件外のため見送り ― オッズ確定待ち"
+                    if has_v35 else f"【総括展望】{race_date} 全{len(races)}鞍は混戦模様 ― 凍結モデル34.23の結論"
+                ),
             },
             "race": None,
             "max_gap_reference": max_ref,
@@ -524,13 +601,17 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
     pure_mismatch_caution = hero["pure_axis_match"] is False
 
     cautions: List[str] = []
-    if low_odds:
+    if low_odds and hero.get("v35_line") != "L1":
         cautions.append(
             f"単勝{float(axis_odds):.1f}倍（{V2_LOW_ODDS_THRESHOLD:.1f}倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る"
         )
-    if pure_mismatch_caution:
+    if pure_mismatch_caution and not has_v35:
         cautions.append(
             "純粋能力（オッズフリー1位）と本紙◎が不一致：オッズ由来の上乗せ寄与が大きい可能性あり"
+        )
+    if pure_mismatch_caution and has_v35 and hero.get("v35_line") == "L2":
+        cautions.append(
+            "オッズ1位と馬玄純粋ML1位が不一致（L2帯では妙味・回収率が出やすいパターン）"
         )
     if grade_caution:
         cautions.append(
@@ -539,20 +620,24 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
     if axis_odds is None:
         cautions.append("事前オッズ未取得の状態で選定されたレース")
 
-    reason_parts = [
-        f"Tier {eff_tier}（{TIER_META[eff_tier]['label']}）",
-        f"指数差{hero['score_gap']:.2f}",
-    ]
+    reason_parts = [f"Tier {eff_tier}（{TIER_META[eff_tier]['label']}）"]
+    if has_v35 and hero.get("v35_line"):
+        line_name = "Line2高配当3連複6点" if hero["v35_line"] == "L2" else "Line1安定単複"
+        reason_parts.append(f"v35 {line_name}")
+        if hero.get("v35_axis_boost") is not None:
+            reason_parts.append(f"残差ブースト{hero['v35_axis_boost']:.3f}倍")
+    if hero.get("score_gap") is not None:
+        reason_parts.append(f"指数差{hero['score_gap']:.2f}")
     if demoted:
         reason_parts.append(f"純粋軸不一致によりTier {base_tier}→{eff_tier}へ格下げ")
     if hero["feature_priority_v2"] == 2:
-        reason_parts.append("同Tier内の中央重賞・特別優先")
+        reason_parts.append("中央重賞・特別")
     elif hero["feature_priority_v2"] == 1:
-        reason_parts.append("同Tier内の地方重賞優先")
+        reason_parts.append("地方重賞")
 
     return {
         "schema_version": "headline_pick.v2",
-        "rule": "v2",
+        "rule": "v35_2line" if has_v35 else "v2",
         "race_date": race_date,
         "data_generated_at": data.get("generated_at"),
         "picked_at": picked_at,

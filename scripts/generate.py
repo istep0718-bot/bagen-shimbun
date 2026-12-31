@@ -235,12 +235,70 @@ def skip_note(races):
     return txt
 
 def p2a_note(races, data=None):
-    """P2 A厳選を朝刊本文に明記（2026-12-28 閣下承認・表示/選別のみ）。
+    """厳選欄の解説文（v35 2ライン優先・朝固定対応）。"""
+    fixed = ((data or {}).get("strict_fixed") or {}).get("today") or {}
+    fixed_races = fixed.get("races") if isinstance(fixed, dict) else None
+    has_v35 = any(((r.get("tickets") or [{}])[0] or {}).get("v35_line") is not None
+                  for r in races if r.get("tickets"))
+    if isinstance(fixed_races, list):
+        labels = []
+        for e in fixed_races:
+            if not isinstance(e, dict):
+                continue
+            line = e.get("v35_line")
+            boost = e.get("v35_boost_at_fix")
+            gap = e.get("gap_at_fix")
+            odds = e.get("axis_odds_at_fix")
+            parts = []
+            if line:
+                parts.append("L2高配当" if line == "L2" else "L1安定")
+            if boost is not None:
+                parts.append(f"ブースト{float(boost):.3f}x")
+            elif gap is not None:
+                parts.append(f"差{float(gap):.2f}")
+            if odds is not None:
+                parts.append(f"軸{float(odds):.1f}倍")
+            detail = f"（{'・'.join(parts)}）" if parts else ""
+            labels.append(f"{e.get('course')}{e.get('race_no')}R{detail}")
+        fixed_at = str(fixed.get("fixed_at") or "")[11:16]
+        if has_v35:
+            txt = (f"v35厳選（Line2高配当3連複6点を最優先＋残枠をLine1安定単複・残差ブースト順・最大6）は"
+                   f"朝{fixed_at}に固定し、本日全{len(races)}鞍中{len(labels)}鞍。見送りレースは一切含まない。")
+        else:
+            txt = (f"厳選（買うレース・最大6）は朝{fixed_at}に固定し、本日全{len(races)}鞍中{len(labels)}鞍。"
+                   "日中はオッズ変動で再選別しない。")
+        if labels:
+            txt += "厳選は" + "、".join(labels) + "。"
+        return txt
 
-    厳選条件＝スコア差1以上（本番軸＋本番相手）。軸1.8倍以上は参考サブ条件。
-    検証1144R ROI80.2%→差1以上882R（除外22.9%）88.5%。100%未満・前方検証中。
-    モデル係数・順位・軸・本番買い目は不変。見送り・ゲート外は厳選対象外。
-    """
+    # 朝固定前フォールバック（v35優先）
+    if has_v35:
+        elig = []
+        for r in races:
+            tk = (r.get("tickets") or [{}])[0] if r.get("tickets") else {}
+            if r.get("bet_eligible") is False or tk.get("skip_flag"):
+                continue
+            ln = tk.get("v35_line")
+            if ln not in ("L1", "L2"):
+                continue
+            boost = tk.get("v35_axis_boost")
+            t5 = r.get("top5") or []
+            odds = t5[0].get("odds") if t5 else None
+            prio = 2 if ln == "L2" else 1
+            elig.append((prio, float(boost or 0.0), r, ln, boost, odds))
+        elig.sort(key=lambda x: (-x[0], -x[1]))
+        labels = [
+            f"{r.get('course')}{r.get('race_no')}R（{'L2高配当' if ln == 'L2' else 'L1安定'}"
+            + (f"・ブースト{float(boost):.3f}x" if boost is not None else "")
+            + (f"・軸{float(odds):.1f}倍" if odds is not None else "") + "）"
+            for _, _, r, ln, boost, odds in elig[:6]
+        ]
+        txt = (f"v35厳選（Line2高配当最優先＋Line1安定・最大6）は本日全{len(races)}鞍中、"
+               f"購入対象{len(elig)}鞍（朝固定前・参考）。")
+        if labels:
+            txt += "上位候補は" + "、".join(labels) + "。"
+        return txt
+
     cond, elig = [], []
     for r in races:
         t5 = r.get("top5") or []
@@ -254,32 +312,7 @@ def p2a_note(races, data=None):
         tk = (r.get("tickets") or [{}])[0] if r.get("tickets") else {}
         if r.get("bet_eligible") is not False and not tk.get("skip_flag"):
             elig.append(label)
-    # 2026-12-29改: 朝固定IDがあればそれを正とし、日中再選別しない
-    fixed = ((data or {}).get("strict_fixed") or {}).get("today") or {}
-    fixed_races = fixed.get("races") if isinstance(fixed, dict) else None
-    if isinstance(fixed_races, list):
-        labels = []
-        for e in fixed_races:
-            if not isinstance(e, dict):
-                continue
-            gap = e.get("gap_at_fix")
-            odds = e.get("axis_odds_at_fix")
-            labels.append(
-                f"{e.get('course')}{e.get('race_no')}R（固定時差{float(gap):.2f}"
-                + (f"・軸{float(odds):.1f}倍" if odds is not None else "") + "）"
-                if gap is not None else f"{e.get('course')}{e.get('race_no')}R")
-        fixed_at = str(fixed.get("fixed_at") or "")[11:16]
-        txt = (f"P2 A厳選（本番軸＋本番相手、厳選条件はスコア差1以上・買うレース・最大6）は"
-               f"朝{fixed_at}に固定し、本日全{len(races)}鞍中{len(labels)}鞍。日中はオッズ変動で再選別しない。"
-               "検証1144Rでは全体回収率80.2%に対し差1以上882R（除外22.9%）で88.5%だったが、"
-               "100%未満で前方検証中。表示・選別のみでモデル・軸・本番買い目は変えていない。")
-        if labels:
-            txt += "厳選は" + "、".join(labels) + "。"
-        return txt
-    txt = (f"P2 A厳選（本番軸＋本番相手、厳選条件はスコア差1以上）は"
-           f"本日全{len(races)}鞍中、条件該当{len(cond)}鞍・見送り/ゲート外を除く厳選対象{len(elig)}鞍（朝固定前・参考）。"
-           "検証1144Rでは全体回収率80.2%に対し差1以上882R（除外22.9%）で88.5%だったが、"
-           "100%未満で前方検証中。表示・選別のみでモデル・軸・本番買い目は変えていない。")
+    txt = (f"厳選対象は本日全{len(races)}鞍中、条件該当{len(cond)}鞍・見送り除く{len(elig)}鞍（朝固定前・参考）。")
     if elig:
         txt += "厳選対象は" + "、".join(elig) + "。"
     return txt
