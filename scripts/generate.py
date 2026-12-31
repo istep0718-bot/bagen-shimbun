@@ -193,12 +193,20 @@ def track_bias_note(races):
 
 
 def skip_note(races):
-    """見送りレースと理由を記事本文に明記（2026-12-27 閣下指示・表示専用）。"""
-    floor, odds, gate = [], [], 0
+    """見送りレースと理由を記事本文に明記（v35 2ライン対応・表示専用）。"""
+    floor, odds, v35_skip, gate = [], [], [], 0
+    l1_cnt = l2_cnt = 0
     for r in races:
         tk = (r.get("tickets") or [{}])[0] if r.get("tickets") else {}
         flag = tk.get("skip_flag")
+        line = tk.get("v35_line")
         label = f"{r.get('course')}{r.get('race_no')}R"
+        if not flag and r.get("bet_eligible") is not False:
+            if line == "L1":
+                l1_cnt += 1
+            elif line == "L2":
+                l2_cnt += 1
+            continue
         if flag == "floor_unmet_skip":
             mp, ratio, req = tk.get("min_profit_est_yen"), tk.get("min_payout_ratio_est"), tk.get("floor_ratio_required")
             trig = tk.get("trigami_prob_pct_est")
@@ -207,19 +215,23 @@ def skip_note(races):
                 f"{'+' if isinstance(mp, (int, float)) and mp >= 0 else ''}{mp}円、"
                 f"トリガミ確率{trig}%）")
         elif flag == "odds_missing_floor_unverified":
-            odds.append(f"{label}（オッズ欠測：最低払戻を検証できず最低利益・トリガミ確率は算出不可）")
+            odds.append(f"{label}（オッズ欠測）")
+        elif flag and str(flag).startswith("v35_"):
+            v35_skip.append(f"{label}（{tk.get('skip_reason') or flag}）")
         elif r.get("bet_eligible") is False:
             gate += 1
-    total_skip = len(floor) + len(odds) + gate
+    total_skip = len(floor) + len(odds) + len(v35_skip) + gate
+    bought = len(races) - total_skip
     if not total_skip:
         return f"本日は見送りなし、全{len(races)}鞍が購入対象だ。"
-    txt = (f"見送りは全{len(races)}鞍中{total_skip}鞍"
-           f"（フロア未達{len(floor)}鞍・オッズ欠測{len(odds)}鞍・その他ゲート外{gate}鞍）。"
+    line_str = f"（Line1安定{l1_cnt}鞍・Line2高配当{l2_cnt}鞍）" if (l1_cnt or l2_cnt) else ""
+    txt = (f"購入対象は全{len(races)}鞍中{bought}鞍{line_str}、見送りは{total_skip}鞍"
+           f"（v35条件外{len(v35_skip)}鞍・オッズ欠測{len(odds)}鞍・フロア未達{len(floor)}鞍・その他{gate}鞍）。"
            "見送りレースの買い目は記録用表示で、本精算には含めない。")
     if floor:
-        txt += "フロア未達は" + "、".join(floor) + "。"
+        txt += "フロア未達は" + "、".join(floor[:8]) + "。"
     if odds:
-        txt += "オッズ欠測は" + "、".join(odds) + "。"
+        txt += f"オッズ欠測は{len(odds)}鞍（" + "、".join(odds[:6]) + ("ほか" if len(odds) > 6 else "") + "）。"
     return txt
 
 def p2a_note(races, data=None):
