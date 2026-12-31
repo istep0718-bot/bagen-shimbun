@@ -361,7 +361,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
             "指数差の小さい日は無理に軸を立てず、各レースの印の並びと買い目の妙味で読むのが本紙の姿勢だ。"
         )
         caution = central_turf_caution(data, races)
-        body = [p2, p2a_note(races, data), skip_note(races), "買い目はトリガミ対策レイヤー適用済み。さらにフロア確保＋本線傾斜（A型1.2倍・B型1.3倍下限、状態ベースEV・見送りフラグ）のトリガミ解決シャドウを全レースで検証中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
+        body = [p2, p2a_note(races, data), skip_note(races), "トリガミ対策はv35.1案A（Line2で本線3連複推定4.0倍未満のガチガチ戦は丸ごと見送り）を本番採用。さらに案B（推定6.0倍未満の安い目だけカット）をシャドウ並走計測中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
         return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
     pr = pick["race"]
@@ -431,7 +431,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
     p2 = "".join(p2_parts)
 
     caution = central_turf_caution(data, races)
-    body = [p1, p2, p2a_note(races, data), skip_note(races), "買い目はトリガミ対策レイヤー適用済み。さらにフロア確保＋本線傾斜（A型1.2倍・B型1.3倍下限、状態ベースEV・見送りフラグ）のトリガミ解決シャドウを全レースで検証中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
+    body = [p1, p2, p2a_note(races, data), skip_note(races), "トリガミ対策はv35.1案A（Line2で本線3連複推定4.0倍未満のガチガチ戦は丸ごと見送り）を本番採用。さらに案B（推定6.0倍未満の安い目だけカット）をシャドウ並走計測中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
     return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
 
