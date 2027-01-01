@@ -642,9 +642,9 @@
       }
     }
   },
-  "updated_at": "2027-01-01T09:10:09.149694+09:00",
+  "updated_at": "2027-01-01T12:43:57.589105+09:00",
   "verify_slim": {
-    "updated_at": "2027-01-01T09:01:09.954236+09:00",
+    "updated_at": "2027-01-01T12:32:22.965942+09:00",
     "snapshots": {
       "202647123001": {
         "date": "2026-12-30",
@@ -22288,18 +22288,46 @@
         "race_no": 1,
         "name": "2027幕開け賞(3歳)",
         "post_time": "11:00",
-        "settlement_complete": false,
-        "bet_eligible": true,
+        "settlement_complete": true,
+        "bet_eligible": false,
         "skip_flag": null,
-        "cost": 600,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "cost": 100,
+        "all_bet_return": 0,
+        "race_profit": -100,
+        "win_hit": false,
+        "result_finishes": [
+          7,
+          11,
+          1,
+          2,
+          5,
+          6,
+          4,
+          10,
+          3,
+          8,
+          12,
+          9
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 1-2-7 (100円)",
+            "type": "trio",
+            "horses": [
+              1,
+              2,
+              7
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 2.6,
+          "horse_no": 7,
+          "win_odds": 2.3,
           "popularity": 1
         },
         "surface": "ダート",
@@ -22314,7 +22342,7 @@
           },
           {
             "horse_no": 9,
-            "form_score": 0.0
+            "form_score": 0.5
           },
           {
             "horse_no": 2,
@@ -22325,7 +22353,7 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 10,
+            "horse_no": 6,
             "form_score": 0.0
           }
         ],
@@ -22411,18 +22439,46 @@
         "race_no": 2,
         "name": "お年玉賞(C3)",
         "post_time": "11:30",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "bet_eligible": false,
         "skip_flag": null,
         "cost": 100,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 0,
+        "race_profit": -100,
+        "win_hit": false,
+        "result_finishes": [
+          1,
+          11,
+          9,
+          4,
+          8,
+          10,
+          7,
+          2,
+          6,
+          5,
+          12,
+          3
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 1-6-11 (100円)",
+            "type": "trio",
+            "horses": [
+              1,
+              6,
+              11
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 1,
-          "win_odds": 3.6,
+          "win_odds": 2.1,
           "popularity": 1
         },
         "surface": "ダート",
@@ -22432,23 +22488,23 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 11,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 7,
-            "form_score": 1.0
-          },
-          {
             "horse_no": 6,
             "form_score": 0.0
           },
           {
-            "horse_no": 8,
+            "horse_no": 4,
             "form_score": 0.0
           },
           {
             "horse_no": 9,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 11,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 5,
             "form_score": 0.0
           }
         ],
@@ -22534,18 +22590,46 @@
         "race_no": 3,
         "name": "初詣賞(C2)",
         "post_time": "12:00",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "bet_eligible": false,
         "skip_flag": null,
         "cost": 100,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 0,
+        "race_profit": -100,
+        "win_hit": false,
+        "result_finishes": [
+          5,
+          3,
+          2,
+          10,
+          8,
+          7,
+          6,
+          1,
+          11,
+          12,
+          9,
+          4
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 2-10-11 (100円)",
+            "type": "trio",
+            "horses": [
+              2,
+              10,
+              11
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 2,
-          "win_odds": 2.1,
+          "win_odds": 1.3,
           "popularity": 1
         },
         "surface": "ダート",
@@ -22556,7 +22640,7 @@
           },
           {
             "horse_no": 10,
-            "form_score": 0.0
+            "form_score": 0.5
           },
           {
             "horse_no": 3,
@@ -22568,10 +22652,10 @@
           },
           {
             "horse_no": 11,
-            "form_score": 0.0
+            "form_score": 0.5
           },
           {
-            "horse_no": 12,
+            "horse_no": 8,
             "form_score": 0.0
           }
         ],
@@ -22657,18 +22741,45 @@
         "race_no": 1,
         "name": "2027ゴールデンダッシュ!(C)",
         "post_time": "12:15",
-        "settlement_complete": false,
+        "settlement_complete": true,
         "bet_eligible": false,
         "skip_flag": null,
         "cost": 100,
-        "all_bet_return": null,
-        "race_profit": null,
-        "win_hit": null,
-        "result_finishes": [],
-        "settled_lines": [],
+        "all_bet_return": 0,
+        "race_profit": -100,
+        "win_hit": false,
+        "result_finishes": [
+          10,
+          1,
+          9,
+          3,
+          2,
+          4,
+          8,
+          11,
+          7,
+          5,
+          6
+        ],
+        "settled_lines": [
+          {
+            "label": "3連複 1-3-7 (100円)",
+            "type": "trio",
+            "horses": [
+              1,
+              3,
+              7
+            ],
+            "stake_yen": 100,
+            "hit": false,
+            "finish_match": false,
+            "return_yen": 0,
+            "payout_per_100": null
+          }
+        ],
         "post_odds": {
           "horse_no": 7,
-          "win_odds": 1.7,
+          "win_odds": 2.0,
           "popularity": 1
         },
         "surface": "ダート",
@@ -22682,20 +22793,20 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 10,
-            "form_score": -3.68
-          },
-          {
             "horse_no": 1,
             "form_score": 0.0
           },
           {
-            "horse_no": 9,
-            "form_score": 0.5
+            "horse_no": 10,
+            "form_score": -3.68
+          },
+          {
+            "horse_no": 4,
+            "form_score": -3.55
           },
           {
             "horse_no": 2,
-            "form_score": -0.5
+            "form_score": 0.0
           }
         ],
         "frozen_prediction": {
@@ -22787,17 +22898,13 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 10,
-          "win_odds": 2.9,
+          "win_odds": 2.0,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
             "horse_no": 10,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 8,
             "form_score": 0.0
           },
           {
@@ -22809,12 +22916,16 @@
             "form_score": 0.0
           },
           {
+            "horse_no": 8,
+            "form_score": 0.0
+          },
+          {
             "horse_no": 6,
             "form_score": 0.0
           },
           {
-            "horse_no": 9,
-            "form_score": 0.0
+            "horse_no": 12,
+            "form_score": 0.5
           }
         ],
         "frozen_prediction": {
@@ -22909,26 +23020,22 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 4,
+          "win_odds": 1.4,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 2,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 4,
             "form_score": 0.0
           },
           {
-            "horse_no": 5,
+            "horse_no": 1,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 7,
             "form_score": 0.0
           },
           {
@@ -22936,8 +23043,12 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 7,
+            "horse_no": 5,
             "form_score": 0.0
+          },
+          {
+            "horse_no": 10,
+            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -23015,9 +23126,9 @@
         "name": "C29組",
         "post_time": "12:55",
         "settlement_complete": false,
-        "bet_eligible": false,
+        "bet_eligible": true,
         "skip_flag": null,
-        "cost": 100,
+        "cost": 800,
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
@@ -23025,21 +23136,25 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 9,
-          "win_odds": 1.0,
+          "win_odds": 1.2,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
             "horse_no": 9,
-            "form_score": 1.0
+            "form_score": 1.5
           },
           {
             "horse_no": 2,
-            "form_score": -0.5
+            "form_score": 0.0
           },
           {
             "horse_no": 7,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 4,
             "form_score": 0.0
           },
           {
@@ -23049,10 +23164,6 @@
           {
             "horse_no": 3,
             "form_score": 0.0
-          },
-          {
-            "horse_no": 10,
-            "form_score": -6.02
           }
         ],
         "frozen_prediction": {
@@ -23138,9 +23249,9 @@
         "name": "二鷹賞(C2)",
         "post_time": "13:05",
         "settlement_complete": false,
-        "bet_eligible": true,
+        "bet_eligible": false,
         "skip_flag": null,
-        "cost": 800,
+        "cost": 100,
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
@@ -23148,7 +23259,7 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 12,
-          "win_odds": 1.3,
+          "win_odds": 1.0,
           "popularity": 1
         },
         "surface": "ダート",
@@ -23158,15 +23269,7 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 7,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 1,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 3,
             "form_score": 0.0
           },
           {
@@ -23174,7 +23277,15 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 8,
+            "horse_no": 11,
+            "form_score": 1.0
+          },
+          {
+            "horse_no": 7,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 3,
             "form_score": 0.0
           }
         ],
@@ -23270,22 +23381,22 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 3,
+          "win_odds": 2.2,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 2,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 3,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 5,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 1,
             "form_score": 0.0
           },
           {
@@ -23293,11 +23404,11 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 5,
+            "horse_no": 2,
             "form_score": 0.0
           },
           {
-            "horse_no": 6,
+            "horse_no": 8,
             "form_score": 0.0
           }
         ],
@@ -23381,35 +23492,35 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 10,
-          "win_odds": 1.7,
+          "horse_no": 2,
+          "win_odds": 4.7,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 10,
+            "horse_no": 2,
             "form_score": 1.5
           },
           {
-            "horse_no": 4,
-            "form_score": 0.0
+            "horse_no": 12,
+            "form_score": 1.0
           },
           {
             "horse_no": 5,
             "form_score": 0.5
           },
           {
-            "horse_no": 8,
-            "form_score": -0.18
+            "horse_no": 11,
+            "form_score": 0.5
           },
           {
-            "horse_no": 7,
-            "form_score": 0.0
+            "horse_no": 10,
+            "form_score": 1.5
           },
           {
-            "horse_no": 3,
-            "form_score": -4.97
+            "horse_no": 1,
+            "form_score": -1.0
           }
         ],
         "frozen_prediction": {
@@ -23504,22 +23615,18 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 8,
-          "win_odds": 1.1,
+          "horse_no": 4,
+          "win_odds": 3.0,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 8,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 7,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 4,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 8,
             "form_score": 0.0
           },
           {
@@ -23527,11 +23634,15 @@
             "form_score": 0.0
           },
           {
+            "horse_no": 12,
+            "form_score": 0.0
+          },
+          {
             "horse_no": 6,
             "form_score": 0.0
           },
           {
-            "horse_no": 9,
+            "horse_no": 7,
             "form_score": 0.0
           }
         ],
@@ -23618,23 +23729,23 @@
         "name": "C3ー16",
         "post_time": "13:55",
         "settlement_complete": false,
-        "bet_eligible": false,
+        "bet_eligible": true,
         "skip_flag": null,
-        "cost": 100,
+        "cost": 800,
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 9,
+          "win_odds": 1.5,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
+            "horse_no": 9,
             "form_score": 0.0
           },
           {
@@ -23642,20 +23753,20 @@
             "form_score": 0.0
           },
           {
+            "horse_no": 7,
+            "form_score": 1.0
+          },
+          {
+            "horse_no": 10,
+            "form_score": 1.0
+          },
+          {
             "horse_no": 3,
             "form_score": 1.0
           },
           {
-            "horse_no": 4,
+            "horse_no": 1,
             "form_score": 0.0
-          },
-          {
-            "horse_no": 6,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 7,
-            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -23746,23 +23857,19 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 5,
-          "win_odds": 2.9,
+          "horse_no": 10,
+          "win_odds": 3.1,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 5,
-            "form_score": 0.0
+            "horse_no": 10,
+            "form_score": 1.0
           },
           {
             "horse_no": 3,
             "form_score": 0.0
-          },
-          {
-            "horse_no": 10,
-            "form_score": 1.0
           },
           {
             "horse_no": 8,
@@ -23773,8 +23880,12 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 7,
-            "form_score": 1.0
+            "horse_no": 1,
+            "form_score": -0.5
+          },
+          {
+            "horse_no": 5,
+            "form_score": 0.0
           }
         ],
         "frozen_prediction": {
@@ -23858,7 +23969,7 @@
         "settlement_complete": false,
         "bet_eligible": true,
         "skip_flag": null,
-        "cost": 800,
+        "cost": 600,
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
@@ -23866,7 +23977,7 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 10,
-          "win_odds": 1.4,
+          "win_odds": 1.8,
           "popularity": 1
         },
         "surface": "ダート",
@@ -23880,11 +23991,11 @@
             "form_score": 1.0
           },
           {
-            "horse_no": 5,
-            "form_score": 0.0
+            "horse_no": 7,
+            "form_score": 1.0
           },
           {
-            "horse_no": 12,
+            "horse_no": 5,
             "form_score": 0.0
           },
           {
@@ -23892,8 +24003,8 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 7,
-            "form_score": 1.0
+            "horse_no": 12,
+            "form_score": 0.0
           }
         ],
         "frozen_prediction": {
@@ -23989,7 +24100,7 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 1,
-          "win_odds": 1.0,
+          "win_odds": 1.9,
           "popularity": 1
         },
         "surface": "ダート",
@@ -23999,7 +24110,11 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 2,
+            "horse_no": 9,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 7,
             "form_score": 0.0
           },
           {
@@ -24011,11 +24126,7 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 5,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 7,
+            "horse_no": 2,
             "form_score": 0.0
           }
         ],
@@ -24100,7 +24211,7 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 11,
-          "win_odds": 1.5,
+          "win_odds": 1.4,
           "popularity": 1
         },
         "surface": "ダート",
@@ -24110,15 +24221,11 @@
             "form_score": 0.5
           },
           {
-            "horse_no": 12,
-            "form_score": 0.5
-          },
-          {
-            "horse_no": 4,
-            "form_score": 0.5
-          },
-          {
             "horse_no": 10,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 12,
             "form_score": 0.5
           },
           {
@@ -24126,8 +24233,12 @@
             "form_score": -4.3
           },
           {
-            "horse_no": 3,
-            "form_score": 0.75
+            "horse_no": 2,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 7,
+            "form_score": -2.35
           }
         ],
         "frozen_prediction": {
@@ -24222,18 +24333,18 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 8,
+          "horse_no": 1,
           "win_odds": 2.1,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 8,
+            "horse_no": 1,
             "form_score": 0.0
           },
           {
-            "horse_no": 1,
+            "horse_no": 8,
             "form_score": 0.0
           },
           {
@@ -24241,7 +24352,7 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 3,
+            "horse_no": 11,
             "form_score": 0.0
           },
           {
@@ -24249,7 +24360,7 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 11,
+            "horse_no": 3,
             "form_score": 0.0
           }
         ],
@@ -24332,44 +24443,44 @@
         "name": "C3ー14",
         "post_time": "15:05",
         "settlement_complete": false,
-        "bet_eligible": false,
+        "bet_eligible": true,
         "skip_flag": null,
-        "cost": 100,
+        "cost": 800,
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 3,
+          "win_odds": 1.5,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 1.0
+            "horse_no": 3,
+            "form_score": 0.0
           },
           {
             "horse_no": 2,
             "form_score": 1.0
           },
           {
-            "horse_no": 3,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 4,
             "form_score": 0.0
           },
           {
-            "horse_no": 5,
+            "horse_no": 7,
             "form_score": 0.0
           },
           {
-            "horse_no": 6,
-            "form_score": 0.0
+            "horse_no": 9,
+            "form_score": 1.0
+          },
+          {
+            "horse_no": 1,
+            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -24461,7 +24572,7 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 5,
-          "win_odds": 2.7,
+          "win_odds": 2.0,
           "popularity": 1
         },
         "surface": "ダート",
@@ -24471,24 +24582,24 @@
             "form_score": -2.24
           },
           {
-            "horse_no": 7,
-            "form_score": 0.0
+            "horse_no": 9,
+            "form_score": 0.5
           },
           {
-            "horse_no": 10,
-            "form_score": -2.04
-          },
-          {
-            "horse_no": 3,
-            "form_score": 1.0
+            "horse_no": 6,
+            "form_score": -0.5
           },
           {
             "horse_no": 11,
             "form_score": 1.0
           },
           {
-            "horse_no": 2,
-            "form_score": -0.5
+            "horse_no": 10,
+            "form_score": -2.04
+          },
+          {
+            "horse_no": 4,
+            "form_score": -4.06
           }
         ],
         "frozen_prediction": {
@@ -24574,25 +24685,21 @@
         "name": "六座頭賞(B1B2)",
         "post_time": "15:25",
         "settlement_complete": false,
-        "bet_eligible": true,
+        "bet_eligible": false,
         "skip_flag": null,
-        "cost": 600,
+        "cost": 100,
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 5,
-          "win_odds": 2.3,
+          "horse_no": 7,
+          "win_odds": 2.5,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
-          {
-            "horse_no": 5,
-            "form_score": 2.87
-          },
           {
             "horse_no": 7,
             "form_score": 8.96
@@ -24602,16 +24709,20 @@
             "form_score": 0.44
           },
           {
+            "horse_no": 1,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 11,
+            "form_score": 0.11
+          },
+          {
             "horse_no": 9,
             "form_score": -0.99
           },
           {
-            "horse_no": 8,
-            "form_score": 1.62
-          },
-          {
-            "horse_no": 1,
-            "form_score": 0.0
+            "horse_no": 6,
+            "form_score": 1.23
           }
         ],
         "frozen_prediction": {
@@ -24693,31 +24804,31 @@
         "name": "ゴーゴーギャロップ特別(C3)",
         "post_time": "15:35",
         "settlement_complete": false,
-        "bet_eligible": false,
+        "bet_eligible": true,
         "skip_flag": null,
-        "cost": 100,
+        "cost": 800,
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 9,
+          "win_odds": 1.1,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
+            "horse_no": 9,
+            "form_score": 1.0
+          },
+          {
+            "horse_no": 7,
             "form_score": 0.0
           },
           {
-            "horse_no": 2,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 3,
+            "horse_no": 10,
             "form_score": 0.0
           },
           {
@@ -24729,7 +24840,7 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 6,
+            "horse_no": 8,
             "form_score": 0.0
           }
         ],
@@ -24818,7 +24929,7 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 5,
-          "win_odds": 3.2,
+          "win_odds": 2.0,
           "popularity": 1
         },
         "surface": "ダート",
@@ -24828,11 +24939,7 @@
             "form_score": 0.0
           },
           {
-            "horse_no": 3,
-            "form_score": -4.93
-          },
-          {
-            "horse_no": 6,
+            "horse_no": 7,
             "form_score": 0.0
           },
           {
@@ -24840,8 +24947,12 @@
             "form_score": 1.0
           },
           {
-            "horse_no": 11,
-            "form_score": 0.5
+            "horse_no": 1,
+            "form_score": -0.5
+          },
+          {
+            "horse_no": 3,
+            "form_score": -4.93
           },
           {
             "horse_no": 10,
@@ -24936,35 +25047,35 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 2,
-          "win_odds": 3.8,
+          "horse_no": 4,
+          "win_odds": 2.6,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
+            "horse_no": 4,
+            "form_score": 7.07
+          },
+          {
             "horse_no": 2,
             "form_score": 9.1
-          },
-          {
-            "horse_no": 8,
-            "form_score": 5.79
-          },
-          {
-            "horse_no": 3,
-            "form_score": 2.92
           },
           {
             "horse_no": 10,
             "form_score": 3.5
           },
           {
-            "horse_no": 4,
-            "form_score": 7.07
-          },
-          {
             "horse_no": 5,
             "form_score": 3.79
+          },
+          {
+            "horse_no": 8,
+            "form_score": 5.79
+          },
+          {
+            "horse_no": 1,
+            "form_score": -0.76
           }
         ],
         "frozen_prediction": {
@@ -25063,35 +25174,35 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 9,
+          "win_odds": 2.6,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
+            "horse_no": 9,
             "form_score": 0.0
           },
           {
-            "horse_no": 2,
-            "form_score": 4.03
+            "horse_no": 7,
+            "form_score": 0.0
           },
           {
             "horse_no": 3,
             "form_score": 0.0
           },
           {
+            "horse_no": 2,
+            "form_score": 4.78
+          },
+          {
             "horse_no": 4,
             "form_score": 3.57
           },
           {
-            "horse_no": 5,
+            "horse_no": 1,
             "form_score": 0.0
-          },
-          {
-            "horse_no": 6,
-            "form_score": -2.26
           }
         ],
         "frozen_prediction": {
@@ -25177,43 +25288,43 @@
         "name": "今年もシャチウマウマ賞(C)",
         "post_time": "16:25",
         "settlement_complete": false,
-        "bet_eligible": true,
+        "bet_eligible": false,
         "skip_flag": null,
-        "cost": 800,
+        "cost": 100,
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 5,
-          "win_odds": 1.4,
+          "horse_no": 10,
+          "win_odds": 3.0,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 5,
-            "form_score": 0.75
-          },
-          {
             "horse_no": 10,
             "form_score": 0.5
           },
           {
-            "horse_no": 2,
-            "form_score": -0.5
+            "horse_no": 6,
+            "form_score": 0.5
           },
           {
             "horse_no": 8,
             "form_score": 1.5
           },
           {
-            "horse_no": 3,
-            "form_score": 0.0
+            "horse_no": 1,
+            "form_score": -0.5
           },
           {
-            "horse_no": 7,
+            "horse_no": 2,
+            "form_score": -0.5
+          },
+          {
+            "horse_no": 3,
             "form_score": 0.0
           }
         ],
@@ -25305,34 +25416,34 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 2.5,
+          "horse_no": 3,
+          "win_odds": 3.8,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 7.76
-          },
-          {
             "horse_no": 3,
             "form_score": 0.0
+          },
+          {
+            "horse_no": 1,
+            "form_score": 7.76
           },
           {
             "horse_no": 12,
             "form_score": 1.0
           },
           {
-            "horse_no": 11,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 5,
-            "form_score": 0.0
+            "horse_no": 2,
+            "form_score": 5.73
           },
           {
             "horse_no": 9,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 11,
             "form_score": 0.0
           }
         ],
@@ -25428,34 +25539,34 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 4,
+          "win_odds": 2.1,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 1.0
-          },
-          {
-            "horse_no": 2,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 3,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 4,
             "form_score": 0.0
           },
           {
-            "horse_no": 5,
+            "horse_no": 9,
+            "form_score": 1.0
+          },
+          {
+            "horse_no": 1,
+            "form_score": 1.0
+          },
+          {
+            "horse_no": 11,
             "form_score": 0.0
           },
           {
             "horse_no": 6,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 10,
             "form_score": 0.0
           }
         ],
@@ -25552,7 +25663,7 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 9,
-          "win_odds": 3.1,
+          "win_odds": 2.2,
           "popularity": 1
         },
         "surface": "ダート",
@@ -25562,7 +25673,11 @@
             "form_score": 0.5
           },
           {
-            "horse_no": 1,
+            "horse_no": 6,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 8,
             "form_score": 0.5
           },
           {
@@ -25570,15 +25685,11 @@
             "form_score": 0.5
           },
           {
-            "horse_no": 10,
-            "form_score": 0.5
-          },
-          {
             "horse_no": 4,
             "form_score": 0.5
           },
           {
-            "horse_no": 6,
+            "horse_no": 10,
             "form_score": 0.5
           }
         ],
@@ -25670,19 +25781,19 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 5,
-          "win_odds": 2.0,
+          "horse_no": 6,
+          "win_odds": 2.8,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 5,
-            "form_score": 1.0
-          },
-          {
             "horse_no": 6,
             "form_score": 0.0
+          },
+          {
+            "horse_no": 5,
+            "form_score": 1.0
           },
           {
             "horse_no": 3,
@@ -25781,34 +25892,34 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 5,
+          "win_odds": 4.4,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 2,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 3,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 4,
-            "form_score": 0.0
-          },
-          {
             "horse_no": 5,
             "form_score": 0.0
           },
           {
+            "horse_no": 7,
+            "form_score": 0.0
+          },
+          {
             "horse_no": 6,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 1,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 10,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 2,
             "form_score": 0.0
           }
         ],
@@ -25887,9 +25998,9 @@
         "name": "寿獅子賞(B)",
         "post_time": "17:35",
         "settlement_complete": false,
-        "bet_eligible": true,
+        "bet_eligible": false,
         "skip_flag": null,
-        "cost": 800,
+        "cost": 100,
         "all_bet_return": null,
         "race_profit": null,
         "win_hit": null,
@@ -25897,7 +26008,7 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 12,
-          "win_odds": 1.6,
+          "win_odds": 2.5,
           "popularity": 1
         },
         "surface": "ダート",
@@ -25907,24 +26018,24 @@
             "form_score": 2.0
           },
           {
-            "horse_no": 2,
+            "horse_no": 11,
+            "form_score": 1.5
+          },
+          {
+            "horse_no": 10,
+            "form_score": 0.5
+          },
+          {
+            "horse_no": 1,
+            "form_score": -0.5
+          },
+          {
+            "horse_no": 5,
             "form_score": 0.5
           },
           {
             "horse_no": 9,
             "form_score": 1.0
-          },
-          {
-            "horse_no": 11,
-            "form_score": 1.5
-          },
-          {
-            "horse_no": 8,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 5,
-            "form_score": 0.5
           }
         ],
         "frozen_prediction": {
@@ -26019,35 +26130,35 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 4,
+          "win_odds": 2.5,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
+            "horse_no": 4,
             "form_score": 1.0
+          },
+          {
+            "horse_no": 11,
+            "form_score": 1.0
+          },
+          {
+            "horse_no": 12,
+            "form_score": 0.0
           },
           {
             "horse_no": 2,
             "form_score": 0.0
           },
           {
-            "horse_no": 3,
-            "form_score": 1.0
-          },
-          {
-            "horse_no": 4,
-            "form_score": 1.0
-          },
-          {
-            "horse_no": 5,
+            "horse_no": 10,
             "form_score": 0.0
           },
           {
-            "horse_no": 6,
-            "form_score": 0.0
+            "horse_no": 1,
+            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -26143,7 +26254,7 @@
         "settled_lines": [],
         "post_odds": {
           "horse_no": 5,
-          "win_odds": 2.6,
+          "win_odds": 3.6,
           "popularity": 1
         },
         "surface": "ダート",
@@ -26153,19 +26264,19 @@
             "form_score": 1.0
           },
           {
-            "horse_no": 2,
-            "form_score": -0.5
+            "horse_no": 7,
+            "form_score": 1.0
           },
           {
             "horse_no": 6,
             "form_score": 0.0
           },
           {
-            "horse_no": 7,
-            "form_score": 1.0
+            "horse_no": 1,
+            "form_score": -0.5
           },
           {
-            "horse_no": 1,
+            "horse_no": 2,
             "form_score": -0.5
           },
           {
@@ -26245,18 +26356,22 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 2,
-          "win_odds": 1.0,
+          "horse_no": 8,
+          "win_odds": 1.9,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 2,
+            "horse_no": 8,
             "form_score": 0.0
           },
           {
-            "horse_no": 3,
+            "horse_no": 9,
+            "form_score": 1.0
+          },
+          {
+            "horse_no": 10,
             "form_score": 0.0
           },
           {
@@ -26264,16 +26379,12 @@
             "form_score": 1.0
           },
           {
-            "horse_no": 5,
+            "horse_no": 3,
             "form_score": 0.0
           },
           {
-            "horse_no": 7,
+            "horse_no": 2,
             "form_score": 0.0
-          },
-          {
-            "horse_no": 9,
-            "form_score": 1.0
           }
         ],
         "frozen_prediction": {
@@ -26360,35 +26471,35 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 3,
-          "win_odds": 4.3,
+          "horse_no": 10,
+          "win_odds": 1.8,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 3,
-            "form_score": -3.22
+            "horse_no": 10,
+            "form_score": -2.31
+          },
+          {
+            "horse_no": 9,
+            "form_score": 0.5
           },
           {
             "horse_no": 6,
             "form_score": 0.0
           },
           {
-            "horse_no": 10,
-            "form_score": -2.31
-          },
-          {
-            "horse_no": 2,
-            "form_score": -0.5
-          },
-          {
-            "horse_no": 1,
-            "form_score": -0.5
+            "horse_no": 11,
+            "form_score": 0.5
           },
           {
             "horse_no": 5,
             "form_score": 0.0
+          },
+          {
+            "horse_no": 3,
+            "form_score": -3.22
           }
         ],
         "frozen_prediction": {
@@ -26483,26 +26594,18 @@
         "result_finishes": [],
         "settled_lines": [],
         "post_odds": {
-          "horse_no": 1,
-          "win_odds": 1.0,
+          "horse_no": 6,
+          "win_odds": 3.8,
           "popularity": 1
         },
         "surface": "ダート",
         "last_top6": [
           {
-            "horse_no": 1,
+            "horse_no": 6,
             "form_score": 0.0
           },
           {
-            "horse_no": 2,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 3,
-            "form_score": 0.0
-          },
-          {
-            "horse_no": 4,
+            "horse_no": 9,
             "form_score": 0.0
           },
           {
@@ -26510,7 +26613,15 @@
             "form_score": -2.26
           },
           {
-            "horse_no": 6,
+            "horse_no": 7,
+            "form_score": 2.82
+          },
+          {
+            "horse_no": 12,
+            "form_score": 0.0
+          },
+          {
+            "horse_no": 1,
             "form_score": 0.0
           }
         ],
