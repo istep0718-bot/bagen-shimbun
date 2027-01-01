@@ -1,85 +1,92 @@
 {
   "schema_version": "verification.v2",
-  "verified_at": "2026-12-31T22:13:25+09:00",
-  "race_date": "2026-12-31",
-  "history_updated_at": "2026-12-31T22:01:14.069403+09:00",
-  "rule": "v2",
+  "verified_at": "2027-01-01T22:15:56+09:00",
+  "race_date": "2027-01-01",
+  "history_updated_at": "2027-01-01T22:00:49.425071+09:00",
+  "rule": "v35_2line",
   "verification_status": "settled",
   "include_in_headline_stats": true,
   "recalculation_performed": false,
   "morning_pick": {
-    "race_id": "202644123105",
-    "race_label": "大井5R C2四五六(C2五)",
+    "race_id": "202745010101",
+    "race_label": "川崎1R 2027幕開け賞(3歳)",
     "kind": "地方",
-    "axis_no": 9,
-    "axis_name": "オモイデノアトサキ",
-    "axis_score": 28.87,
-    "axis_odds": 1.5,
-    "score_gap": 12.24,
-    "race_confidence_score": 77.2,
-    "tier": "S",
-    "stamp": "筆頭軸",
-    "suggested_title": "【筆頭軸】大井5R C2四五六(C2五) ◎オモイデノアトサキ、指数差12.24で抜けた評価（低配当注意）",
-    "cautions": [
-      "単勝1.5倍（1.5倍以下の低配当帯）：◎が1着でも相手の拾い方次第で買い目収支は赤字になり得る",
-      "レース格付けが「データ不足・様子見」：指数差の大きさとは別にデータ網羅性に留意"
-    ],
+    "axis_no": 1,
+    "axis_name": "エストレヤドリーム",
+    "axis_score": 20.77,
+    "axis_odds": 2.6,
+    "score_gap": 0.36,
+    "race_confidence_score": 75.0,
+    "tier": "A",
+    "stamp": "有力軸",
+    "suggested_title": "【有力軸】川崎1R 2027幕開け賞(3歳) ◎エストレヤドリーム（Line2高配当3連複6点・単勝2.6倍・v35ブースト1.034倍）",
+    "cautions": [],
     "tickets_lines": [
-      "3連複 1-8-9 (700円)",
-      "3連複 1-6-9 (300円)",
-      "3連単 9→1→8 (100円)",
-      "3連単 9→6→1 (100円)"
+      "3連複 1-7-9 (100円)",
+      "3連複 1-2-7 (100円)",
+      "3連複 1-7-11 (100円)",
+      "3連複 1-2-9 (100円)",
+      "3連複 1-9-11 (100円)",
+      "3連複 1-2-11 (100円)"
     ]
   },
   "result": {
-    "settlement_status": "払戻確認済み・的中なし・精算完了",
-    "axis_finish_rank": 1,
+    "settlement_status": "払戻確認済み・精算完了",
+    "axis_finish_rank": 3,
     "top3": [
       {
         "rank": 1,
-        "horse_no": 9,
-        "name": "オモイデノアトサキ"
+        "horse_no": 7,
+        "name": "セイシンラージュ"
       },
       {
         "rank": 2,
-        "horse_no": 4,
-        "name": "ロイヤルカラット"
+        "horse_no": 11,
+        "name": "サラサガーデニア"
       },
       {
         "rank": 3,
-        "horse_no": 6,
-        "name": "ブラヴォケラトプス"
+        "horse_no": 1,
+        "name": "エストレヤドリーム"
       }
     ],
-    "cost_yen": 900,
-    "all_bet_return_yen": 0,
-    "race_profit_yen": -900,
-    "roi_pct": 0.0,
+    "cost_yen": 600,
+    "all_bet_return_yen": 1110,
+    "race_profit_yen": 510,
+    "roi_pct": 185.0,
     "win_hit": false,
     "win_return_yen": 0,
-    "settled_line_count": 4,
-    "hit_line_count": 0,
-    "hit_lines": [],
+    "settled_line_count": 6,
+    "hit_line_count": 1,
+    "hit_lines": [
+      {
+        "label": "3連複 1-7-11 (100円)",
+        "type": "trio",
+        "stake_yen": 100,
+        "return_yen": 1110,
+        "payout_per_100": 1110
+      }
+    ],
     "ticket_consistency": "differs_from_morning_pick"
   },
   "evaluation": {
-    "axis_eval": "1着",
-    "ticket_eval": "全不的中",
-    "overall_verdict": "軸的中・買い目不的中"
+    "axis_eval": "3着（馬券圏内）",
+    "ticket_eval": "黒字",
+    "overall_verdict": "圏内・収支黒字（相手拾い成功）"
   },
-  "evening_headline_suggestion": "◎オモイデノアトサキ、1着も買い目は−900円（回収率0.0%） ― 大井5R C2四五六(C2五)、取りこぼし",
+  "evening_headline_suggestion": "◎エストレヤドリーム、3着で買い目+510円（回収率185.0%） ― 川崎1R 2027幕開け賞(3歳)",
   "day_summary_reference": {
-    "race_date": "2026-12-31",
-    "total_races_in_history": 59,
-    "settled_races": 37,
+    "race_date": "2027-01-01",
+    "total_races_in_history": 36,
+    "settled_races": 8,
     "unsettled_or_cancelled_races": 0,
-    "excluded_skip_or_gate_races": 22,
-    "total_cost_yen": 36900,
-    "total_return_yen": 12190,
-    "total_profit_yen": -24710,
-    "roi_pct": 33.0,
-    "axis_win_hits": 0,
-    "axis_top3_hits": 24,
-    "axis_top3_rate_pct": 64.9
+    "excluded_skip_or_gate_races": 28,
+    "total_cost_yen": 5800,
+    "total_return_yen": 8920,
+    "total_profit_yen": 3120,
+    "roi_pct": 153.8,
+    "axis_win_hits": 2,
+    "axis_top3_hits": 6,
+    "axis_top3_rate_pct": 75.0
   }
 }
