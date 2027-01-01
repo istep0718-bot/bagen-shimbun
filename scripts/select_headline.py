@@ -527,6 +527,11 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
     has_v35 = any(r.get("v35_line") is not None for r in races)
 
     eligible: List[Tuple[Dict[str, Any], str, str, bool]] = []
+    strict_today = (data.get("strict_fixed") or {}).get("today") or {}
+    strict_ids = [str(x) for x in (strict_today.get("race_ids") or [])]
+    strict_rank = {rid: idx for idx, rid in enumerate(strict_ids)}
+    strict_aligned = False
+
     if has_v35:
         for r in races:
             if len(r["top5"]) < 2:
@@ -538,7 +543,22 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
                 continue
             eff_tier, base_tier, demoted = _evaluate_tier_v35(r)
             eligible.append((r, eff_tier, base_tier, demoted))
-        eligible.sort(key=_v35_sort_key)
+        # ネオ馬玄の「朝固定厳選6R」が確定しており購入可能レースが残っていれば、
+        # 必ず厳選6Rの中からさらに選りすぐりの1鞍を一面見出しに据える。
+        strict_eligible = [
+            item for item in eligible if str(item[0]["race_id"]) in strict_rank
+        ]
+        if strict_eligible:
+            strict_aligned = True
+            strict_eligible.sort(
+                key=lambda item: (
+                    _v35_sort_key(item),
+                    strict_rank.get(str(item[0]["race_id"]), 999),
+                )
+            )
+            eligible = strict_eligible
+        else:
+            eligible.sort(key=_v35_sort_key)
     else:
         for r in races:
             if len(r["top5"]) < 2 or r["score_gap"] is None:
@@ -569,6 +589,8 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
                 "tier_demoted_for_pure_mismatch": False,
                 "low_odds_caution": False,
                 "grade_caution": False,
+                "strict_fixed_aligned": False,
+                "strict_fixed_rank": None,
                 "cautions": [
                     "購入対象となるv35（Line1/Line2）該当レースが無いため、個別馬を一面看板に据えず当日総括見出しとする。"
                     if has_v35 else
@@ -594,6 +616,10 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
         }
 
     hero, eff_tier, base_tier, demoted = eligible[0]
+    hero_strict_rank = (
+        strict_rank[str(hero["race_id"])] + 1
+        if str(hero["race_id"]) in strict_rank else None
+    )
     axis = hero["top5"][0]
     axis_odds = axis.get("odds")
     low_odds = axis_odds is not None and float(axis_odds) <= V2_LOW_ODDS_THRESHOLD
@@ -621,6 +647,8 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
         cautions.append("事前オッズ未取得の状態で選定されたレース")
 
     reason_parts = [f"Tier {eff_tier}（{TIER_META[eff_tier]['label']}）"]
+    if strict_aligned and hero_strict_rank is not None:
+        reason_parts.append(f"厳選{hero_strict_rank}位筆頭")
     if has_v35 and hero.get("v35_line"):
         line_name = "Line2高配当3連複6点" if hero["v35_line"] == "L2" else "Line1安定単複"
         reason_parts.append(f"v35 {line_name}")
@@ -651,6 +679,8 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
             "low_odds_caution": low_odds,
             "grade_caution": grade_caution,
             "pure_mismatch_caution": pure_mismatch_caution,
+            "strict_fixed_aligned": strict_aligned,
+            "strict_fixed_rank": hero_strict_rank,
             "cautions": cautions,
             "selection_reason": " / ".join(reason_parts),
             "suggested_title": _build_v2_title(hero, eff_tier, low_odds),
