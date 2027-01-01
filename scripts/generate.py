@@ -150,32 +150,15 @@ def course_breakdown(history: Any, date: str) -> List[Dict[str, Any]]:
 
 
 def central_turf_caution(data: Dict[str, Any], races: List[Dict[str, Any]]) -> str:
-    """中央芝の低回収を正直に警告する定型文（表示専用・モデル不変）。
-
-    Gemini相談（2026-12-13）に基づく表示改善。数値は data.json の
-    CENTRAL_VALIDATION_V1 前方集計から拾い、取れない日は件数だけ述べる。
-    """
+    """中央芝の本番除外（裏シャドウ専用化）を明記する定型文（表示専用）。"""
     turf_today = [r for r in races if r.get("kind") == "中央" and r.get("surface") == "芝"]
     if not turf_today:
         return ""
-    super_turf = [r for r in turf_today if r.get("race_grade") == "超おすすめ"]
-    txt = f"なお中央芝は本モデルの低回収ゾーンで、本日は{len(turf_today)}鞍が該当する。"
-    try:
-        cv = (data.get("paper_betting") or {}).get("stats", {}).get("phase3_experiments", {}).get("experiments", {}).get("CENTRAL_VALIDATION_V1", {}).get("forward", {})
-        turf = (cv.get("中央芝") or {}).get("agg") or {}
-        dirt = (cv.get("中央ダート") or {}).get("agg") or {}
-        if turf.get("races") and dirt.get("races"):
-            txt += (f"前方検証（seedと合算なし）では中央芝{turf['races']}レース・回収率{fmt_num(turf.get('roi_pct'), 1)}%に対し、"
-                    f"中央ダートは{dirt['races']}レース・回収率{fmt_num(dirt.get('roi_pct'), 1)}%と条件差が大きい。")
-    except Exception:
-        pass
-    txt += "13頭以上・2000m以上・1400m以下の中央芝は特に慎重に読みたい。"
-    if super_turf:
-        names = "、".join(f"{r.get('course')}{r.get('race_no')}R" for r in super_turf[:3])
-        txt += f"{names}の「超おすすめ」表示も、中央芝では過去実績が低調なため「モデル上位（低信頼度注意）」と読み替えてほしい。"
-        txt += "別枠検証として、中央芝154Rで回収率97.4%だった市場ベース参考買い目（1人気軸－2〜6人気相手の3連複10点）も本家サイトに併記している。本番買い目とは別枠で、利益保証はない。"
-    txt += "本番34.23は凍結のまま、これは表示上の警告であり買い目の変更ではない。"
-    return txt
+    return (
+        f"なお中央芝（本日{len(turf_today)}鞍）は市場効率が高く残差優位が未確認のため、"
+        "v36.1では本番購入から自動除外し、裏シャドウ監視専用としている。"
+        "本番資金は残差エッジを確認済みの地方ダート・中央ダートに集中させる運用だ。"
+    )
 
 # ---------------------------------------------------------------- 朝刊
 
@@ -193,7 +176,7 @@ def track_bias_note(races):
 
 
 def skip_note(races):
-    """見送りレースと理由を記事本文に明記（v35 2ライン対応・表示専用）。"""
+    """見送りレースと理由を記事本文に明記（v36 2ライン＋中央芝除外対応・表示専用）。"""
     floor, odds, v35_skip, gate = [], [], [], 0
     l1_cnt = l2_cnt = 0
     for r in races:
@@ -216,7 +199,7 @@ def skip_note(races):
                 f"トリガミ確率{trig}%）")
         elif flag == "odds_missing_floor_unverified":
             odds.append(f"{label}（オッズ欠測）")
-        elif flag and str(flag).startswith("v35_"):
+        elif flag and str(flag).startswith(("v35_", "v36_")):
             v35_skip.append(f"{label}（{tk.get('skip_reason') or flag}）")
         elif r.get("bet_eligible") is False:
             gate += 1
@@ -226,7 +209,7 @@ def skip_note(races):
         return f"本日は見送りなし、全{len(races)}鞍が購入対象だ。"
     line_str = f"（Line1安定{l1_cnt}鞍・Line2高配当{l2_cnt}鞍）" if (l1_cnt or l2_cnt) else ""
     txt = (f"購入対象は全{len(races)}鞍中{bought}鞍{line_str}、見送りは{total_skip}鞍"
-           f"（v35条件外{len(v35_skip)}鞍・オッズ欠測{len(odds)}鞍・フロア未達{len(floor)}鞍・その他{gate}鞍）。"
+           f"（v36条件外{len(v35_skip)}鞍・オッズ欠測{len(odds)}鞍・フロア未達{len(floor)}鞍・その他{gate}鞍）。"
            "見送りレースの買い目は記録用表示で、本精算には含めない。")
     if floor:
         txt += "フロア未達は" + "、".join(floor[:8]) + "。"
