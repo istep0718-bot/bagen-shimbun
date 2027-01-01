@@ -198,6 +198,9 @@ def adapt_race(raw: Dict[str, Any]) -> Dict[str, Any]:
         "bet_eligible": raw.get("bet_eligible"),
         "v35_line": v35_line,
         "v35_axis_boost": float(v35_boost) if v35_boost is not None else None,
+        "drift_warning": bool(raw.get("drift_warning") or (isinstance(tk0, dict) and tk0.get("drift_warning"))),
+        "axis_early_odds": (tk0.get("axis_early_odds") if isinstance(tk0, dict) else None) or raw.get("axis_early_odds"),
+        "axis_drift_pct": (tk0.get("axis_drift_pct") if isinstance(tk0, dict) else None) or raw.get("axis_drift_pct"),
         "skip_flag": skip_flag,
         "strict_fixed": raw.get("strict_fixed"),
         "strict_fixed_rank": raw.get("strict_fixed_rank"),
@@ -440,10 +443,10 @@ def _build_v2_title(race: Dict[str, Any], eff_tier: str, low_odds: bool) -> str:
     v35_line = race.get("v35_line")
     boost = race.get("v35_axis_boost")
     if v35_line in ("L1", "L2") and boost is not None:
-        line_lbl = "Line2高配当3連複6点" if v35_line == "L2" else "Line1安定単複"
+        line_lbl = "Line2高配当3連複6点" if v35_line == "L2" else "Line1安定単勝"
         odds_s = f"単勝{float(axis['odds']):.1f}倍・" if axis.get("odds") is not None else ""
         stamp_w = "筆頭軸" if eff_tier == "S" else ("有力軸" if eff_tier == "A" else "安定軸")
-        return f"【{stamp_w}】{race_tag} ◎{axis['name']}（{line_lbl}・{odds_s}v35ブースト{boost:.3f}倍）"
+        return f"【{stamp_w}】{race_tag} ◎{axis['name']}（{line_lbl}・{odds_s}v36ブースト{boost:.3f}倍）"
     suffix = "（低配当注意）" if low_odds else ""
     if eff_tier == "S":
         return f"【筆頭軸】{race_tag} ◎{axis['name']}、指数差{gap_str}で抜けた評価{suffix}"
@@ -645,13 +648,17 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
         )
     if axis_odds is None:
         cautions.append("事前オッズ未取得の状態で選定されたレース")
+    if hero.get("drift_warning"):
+        dp = hero.get("axis_drift_pct")
+        dp_s = f"（朝比+{float(dp):.1f}%上昇）" if dp is not None else ""
+        cautions.append(f"⚠ 嫌われ軸警告{dp_s}：朝オッズより売られておらず直前気配に要注意")
 
     reason_parts = [f"Tier {eff_tier}（{TIER_META[eff_tier]['label']}）"]
     if strict_aligned and hero_strict_rank is not None:
         reason_parts.append(f"厳選{hero_strict_rank}位筆頭")
     if has_v35 and hero.get("v35_line"):
-        line_name = "Line2高配当3連複6点" if hero["v35_line"] == "L2" else "Line1安定単複"
-        reason_parts.append(f"v35 {line_name}")
+        line_name = "Line2高配当3連複6点" if hero["v35_line"] == "L2" else "Line1安定単勝"
+        reason_parts.append(f"v36 {line_name}")
         if hero.get("v35_axis_boost") is not None:
             reason_parts.append(f"残差ブースト{hero['v35_axis_boost']:.3f}倍")
     if hero.get("score_gap") is not None:

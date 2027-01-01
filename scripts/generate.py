@@ -376,7 +376,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
             "指数差の小さい日は無理に軸を立てず、各レースの印の並びと買い目の妙味で読むのが本紙の姿勢だ。"
         )
         caution = central_turf_caution(data, races)
-        body = [p2, p2a_note(races, data), skip_note(races), "トリガミ対策はv35.1案A（Line2で本線3連複推定4.0倍未満のガチガチ戦は丸ごと見送り）を本番採用。さらに案B（推定6.0倍未満の安い目だけカット）をシャドウ並走計測中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
+        body = [p2, p2a_note(races, data), skip_note(races), "v36方針: Line1は1.3〜1.6倍の単勝500円のみ（薄利・複勝トリガミ排除）、Line2は案A（本線3連複推定4.0倍未満のガチガチ戦は丸ごと見送り）を本番採用。案B（推定6.0倍未満カット）・嫌われ軸（ドリフト）回避・純粋ML乖離穴馬はシャドウ並走計測中。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
         return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
     pr = pick["race"]
@@ -403,7 +403,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
         f"中央{len(chuo)}鞍・地方{len(chiho)}鞍の全{total}鞍の中で、"
     )
     lead = (
-        f"本日の一面は{pr.get('course')}{pr.get('race_no')}R・{pr.get('name')}。凍結モデル34.23は{axis.get('horse_no')}番{axis.get('name')}を本命に据えた。"
+        f"本日の一面は{pr.get('course')}{pr.get('race_no')}R・{pr.get('name')}。馬玄v36は{axis.get('horse_no')}番{axis.get('name')}を本命に据えた。"
         f"指数{fmt_num(axis.get('score'))}、信頼度{fmt_num(pr.get('race_confidence_score'), 1)}。"
         f"{day_ctx}2番手との指数差{fmt_num(gap)}は{'当日最大の開きとなった' if is_max_gap else '看板に立つ開きとなった'}。"
     )
@@ -446,7 +446,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
     p2 = "".join(p2_parts)
 
     caution = central_turf_caution(data, races)
-    body = [p1, p2, p2a_note(races, data), skip_note(races), "トリガミ対策はv35.1案A（Line2で本線3連複推定4.0倍未満のガチガチ戦は丸ごと見送り）を本番採用。さらに案B（推定6.0倍未満の安い目だけカット）をシャドウ並走計測中（本番買い目は不変）。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
+    body = [p1, p2, p2a_note(races, data), skip_note(races), "v36方針: Line1は1.3〜1.6倍の単勝500円のみ（薄利・複勝トリガミ排除）、Line2は案A（本線3連複推定4.0倍未満のガチガチ戦は丸ごと見送り）を本番採用。案B（推定6.0倍未満カット）・嫌われ軸（ドリフト）回避・純粋ML乖離穴馬はシャドウ並走計測中。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
     return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
 
