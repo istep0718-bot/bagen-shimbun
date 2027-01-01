@@ -234,17 +234,31 @@ def skip_note(races):
         txt += f"オッズ欠測は{len(odds)}鞍（" + "、".join(odds[:6]) + ("ほか" if len(odds) > 6 else "") + "）。"
     return txt
 
+def _strict_tier_tag(rank):
+    if rank == 1:
+        return "💎ダイヤモンド1位"
+    if rank == 2:
+        return "🥇ゴールド2位"
+    if rank == 3:
+        return "🥈シルバー3位"
+    if isinstance(rank, int) and 4 <= rank <= 6:
+        return f"🥉ブロンズ{rank}位"
+    return ""
+
+
 def p2a_note(races, data=None):
-    """厳選欄の解説文（v35 2ライン優先・朝固定対応）。"""
+    """厳選欄の解説文（v35 2ライン優先・朝固定対応・4段階ランク表示）。"""
     fixed = ((data or {}).get("strict_fixed") or {}).get("today") or {}
     fixed_races = fixed.get("races") if isinstance(fixed, dict) else None
     has_v35 = any(((r.get("tickets") or [{}])[0] or {}).get("v35_line") is not None
                   for r in races if r.get("tickets"))
     if isinstance(fixed_races, list):
         labels = []
-        for e in fixed_races:
+        for idx, e in enumerate(fixed_races, 1):
             if not isinstance(e, dict):
                 continue
+            rk = e.get("rank") or idx
+            tier_tag = _strict_tier_tag(rk)
             line = e.get("v35_line")
             boost = e.get("v35_boost_at_fix")
             gap = e.get("gap_at_fix")
@@ -259,7 +273,8 @@ def p2a_note(races, data=None):
             if odds is not None:
                 parts.append(f"軸{float(odds):.1f}倍")
             detail = f"（{'・'.join(parts)}）" if parts else ""
-            labels.append(f"{e.get('course')}{e.get('race_no')}R{detail}")
+            prefix = f"【{tier_tag}】" if tier_tag else ""
+            labels.append(f"{prefix}{e.get('course')}{e.get('race_no')}R{detail}")
         fixed_at = str(fixed.get("fixed_at") or "")[11:16]
         if has_v35:
             txt = (f"v35厳選（Line2高配当3連複6点を最優先＋残枠をLine1安定単複・残差ブースト順・最大6）は"
@@ -288,10 +303,10 @@ def p2a_note(races, data=None):
             elig.append((prio, float(boost or 0.0), r, ln, boost, odds))
         elig.sort(key=lambda x: (-x[0], -x[1]))
         labels = [
-            f"{r.get('course')}{r.get('race_no')}R（{'L2高配当' if ln == 'L2' else 'L1安定'}"
+            f"【{_strict_tier_tag(idx)}】{r.get('course')}{r.get('race_no')}R（{'L2高配当' if ln == 'L2' else 'L1安定'}"
             + (f"・ブースト{float(boost):.3f}x" if boost is not None else "")
             + (f"・軸{float(odds):.1f}倍" if odds is not None else "") + "）"
-            for _, _, r, ln, boost, odds in elig[:6]
+            for idx, (_, _, r, ln, boost, odds) in enumerate(elig[:6], 1)
         ]
         txt = (f"v35厳選（Line2高配当最優先＋Line1安定・最大6）は本日全{len(races)}鞍中、"
                f"購入対象{len(elig)}鞍（朝固定前・参考）。")
