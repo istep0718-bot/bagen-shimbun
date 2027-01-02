@@ -429,7 +429,7 @@ def build_morning_article(pick: Dict[str, Any], data: Dict[str, Any], history: A
     p2 = "".join(p2_parts)
 
     caution = central_turf_caution(data, races)
-    body = [p1, p2, p2a_note(races, data), skip_note(races), "v36方針: Line1は1.3〜1.6倍の単勝500円のみ（薄利・複勝トリガミ排除）、Line2は案A（本線3連複推定4.0倍未満のガチガチ戦は丸ごと見送り）を本番採用。案B（推定6.0倍未満カット）・嫌われ軸（ドリフト）回避・純粋ML乖離穴馬はシャドウ並走計測中。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
+    body = [p1, p2, p2a_note(races, data), skip_note(races), "v36.4方針: F7新モデル（近走着順百分位追加）へ刷新し、Line2は案A+B合体（本線>=4.0倍かつ推定7.5倍未満のトリガミ・薄利カット＋朝比+19.7%超上昇の嫌われ軸自動回避）、さらに中央ダート全頭数対象のLine3（Boost単勝・最大2頭×300円）を本番昇格。慢性赤字のLine1（1.3〜1.6単勝）と中央芝は本番見送り・裏シャドウ監視へ集約。"] + ([caution] if caution else []) + ([track_bias_note(races)] if track_bias_note(races) else []) + [prev_paragraph()]
     return {"title": title, "lead": lead, "body": body, "generated_at": now_jst().isoformat()}
 
 
