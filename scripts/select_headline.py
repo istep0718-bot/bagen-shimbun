@@ -553,10 +553,12 @@ def select_v2(races: List[Dict[str, Any]], data: Dict[str, Any], top_k: int) -> 
         ]
         if strict_eligible:
             strict_aligned = True
+            # ネオ馬玄の朝固定厳選ランク（💎1位→🥇2位→🥈3位…）を最優先して
+            # 新聞一面見出し馬とネオ馬玄💎1位のズレを防ぐ
             strict_eligible.sort(
                 key=lambda item: (
-                    _v35_sort_key(item),
                     strict_rank.get(str(item[0]["race_id"]), 999),
+                    _v35_sort_key(item),
                 )
             )
             eligible = strict_eligible
