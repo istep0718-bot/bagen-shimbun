@@ -5,7 +5,8 @@ on:
     paths:
       - 'trigger/**'
   schedule:
-    - cron: '7 23 * * *'   # 朝刊 08:00 JST
+    - cron: '7 23 * * *'   # 朝刊速報 08:07 JST
+    - cron: '45 1 * * *'   # 実発売オッズ確定版 10:45 JST（朝刊が未固定なら正式版へ更新）
     - cron: '37 12 * * *'  # 夜刊 21:37 JST
   workflow_dispatch:
     inputs:
@@ -39,7 +40,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "7 23 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "7 23 * * *" ] || [ "${{ github.event.schedule }}" = "45 1 * * *" ]; then
             echo "mode=morning" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event_name }}" = "push" ] && [ "$(TZ=Asia/Tokyo date +%H)" -lt 12 ]; then
             echo "mode=morning" >> "$GITHUB_OUTPUT"

@@ -473,21 +473,28 @@ def write_verify_slim(history: Any) -> None:
 def run_morning() -> int:
     today = today_jst()
     no_wait = os.environ.get("SHIMBUN_NO_WAIT") == "1"
-    # 朝刊は朝に確定し日中差し替えない。schedule遅延実行による上書き防止（手動triggerが先行した場合）
-    if os.environ.get("SHIMBUN_FORCE") != "1":
+    prev_was_aligned = False
+    already_published = False
+    try:
+        existing = (load_daily_article().get("articles") or {}).get(today) or {}
+        pick_path = ROOT / "headline_pick.json"
+        if existing.get("morning") and pick_path.exists():
+            prev_pick = json.loads(pick_path.read_text(encoding="utf-8"))
+            if prev_pick.get("race_date") == today:
+                already_published = True
+                prev_was_aligned = bool((prev_pick.get("headline") or {}).get("strict_fixed_aligned"))
+    except Exception as e:
+        print(f"morning idempotency check failed (continuing): {e}", file=sys.stderr)
+
+    # すでに実発売オッズ確定版の朝刊（strict_fixed_aligned=True）を発行済みなら絶対に再生成しない
+    if os.environ.get("SHIMBUN_FORCE") != "1" and already_published and prev_was_aligned:
+        print(f"morning already published & fixed with live strict_fixed for {today}; skipping regeneration")
         try:
-            existing = (load_daily_article().get("articles") or {}).get(today) or {}
-            pick_path = ROOT / "headline_pick.json"
-            pick_date = json.loads(pick_path.read_text(encoding="utf-8")).get("race_date") if pick_path.exists() else None
-            if existing.get("morning") and pick_date == today:
-                print(f"morning already published for {today}; skipping regeneration (headline fixed in the morning)")
-                try:
-                    write_verify_slim(fetch_json(HISTORY_URL))
-                except Exception as e:
-                    print(f"verify_slim refresh failed (continuing): {e}", file=sys.stderr)
-                return 0
+            write_verify_slim(fetch_json(HISTORY_URL))
         except Exception as e:
-            print(f"morning idempotency check failed (continuing): {e}", file=sys.stderr)
+            print(f"verify_slim refresh failed (continuing): {e}", file=sys.stderr)
+        return 0
+
     data = None
     for attempt in range(7):
         try:
@@ -506,6 +513,14 @@ def run_morning() -> int:
     if not data:
         print("ERROR: today's data.json is not available; aborting without changes.", file=sys.stderr)
         return 1
+
+    # 朝8時速報が既に出ており、まだ data.json 側の実発売オッズ厳選が未固定なら差し替えない
+    sf_today = ((data.get("strict_fixed") or {}).get("today") or {})
+    if os.environ.get("SHIMBUN_FORCE") != "1" and already_published and not prev_was_aligned:
+        if not (isinstance(sf_today, dict) and isinstance(sf_today.get("race_ids"), list)):
+            print(f"morning preview already published for {today} and strict_fixed not ready yet; skipping")
+            return 0
+        print(f"promoting morning preview -> live-sales-odds strict_fixed edition for {today}")
     tmp = Path("/tmp/shimbun-data.json")
     tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     out = ROOT / "headline_pick.json"
